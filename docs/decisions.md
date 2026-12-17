@@ -239,6 +239,16 @@ Objekts die Einheit, nach der sie die Anlage V ausfüllt. Damit der Bereichsname
 Objekten passt, heißt „Wohnen“ jetzt „Wohnen & Immobilien“ (Slug `housing` bleibt). Unabhängig
 geprüft von einem zweiten Agenten, der dieselbe Variante gewählt hat.
 
+## E25 Jede Frist nennt das Ereignis, mit dem sie beginnt
+
+Eine Aufbewahrungsfrist (E6) besteht aus einer Dauer und einem benannten Startereignis, nicht
+nur aus einer Dauer ab Belegdatum. Startereignisse sind etwa Belegdatum, Ende des
+Kalenderjahres, Abnahme oder Ende des Verhältnisses. Beispiel: Eine Handwerkerrechnung vom
+15.06.2026 wird als Beleg zwei Jahre ab Ende des Kalenderjahres aufbewahrt (bis 31.12.2028);
+die Gewährleistung aus der Abnahme am 10.07.2026 läuft fünf Jahre (bis 10.07.2031). E6 nimmt
+das spätere Ende. Die Arten tragen Dauer und Startereignis; das Datum bleibt eine Sicht.
+Vorbild ist der Auslöser der Aufbewahrung in MoReq2010 (`docs/entwurf/vorbilder.md`).
+
 ## Offene Fragen
 
 Offene Fragen und geplante Arbeit stehen als Issues im Repository:

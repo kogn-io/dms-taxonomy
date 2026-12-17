@@ -1,0 +1,192 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix dms:     <https://w3id.org/kognio/dms/> .
+@prefix prv:     <https://w3id.org/kognio/dms/private/> .
+
+# Modul "Privat": Lebensbereiche eines Privathaushalts (Mieter, kein Wohneigentum).
+# Gliederungsprinzip: Funktion bzw. Lebensbereich. Dokumenttyp, Gegenpartei,
+# Steuerbezug und Status sind eigene Facetten, keine Äste dieses Baums.
+# Stand: Entwurf, nur Top-Ebene.
+
+dms:private
+    a skos:ConceptScheme ;
+    skos:prefLabel "Private Household"@en , "Privathaushalt"@de ;
+    skos:definition
+        "Areas of life by which the documents of a private household are filed. Usable by any household, with or without self-employment."@en ,
+        "Lebensbereiche, nach denen die Dokumente eines Privathaushalts abgelegt werden. Nutzbar für jeden Haushalt, mit oder ohne Selbstständigkeit."@de ;
+    dcterms:title "Private Household"@en , "Privathaushalt"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-17"^^xsd:date ;
+    skos:hasTopConcept
+        prv:identity , prv:family , prv:housing , prv:work-income , prv:finance ,
+        prv:insurance , prv:health , prv:provision-estate , prv:taxes , prv:education ,
+        prv:mobility , prv:communication-media , prv:possessions , prv:leisure .
+
+prv:identity
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P01" ;
+    skos:prefLabel "Identity & Civil Status"@en , "Identität & Personenstand"@de ;
+    skos:definition
+        "Documents that establish who a person is and what their civil status is."@en ,
+        "Dokumente, die belegen, wer eine Person ist und welchen Personenstand sie hat."@de ;
+    skos:scopeNote
+        "E.g. ID card, passport, residence permit, birth certificate, marriage certificate, name change, registration with the residents' office."@en ,
+        "Z. B. Personalausweis, Reisepass, Aufenthaltstitel, Geburtsurkunde, Heiratsurkunde, Namensänderung, Meldebescheinigung."@de .
+
+prv:family
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P02" ;
+    skos:prefLabel "Family & Relationships"@en , "Familie & Beziehungen"@de ;
+    skos:definition
+        "Documents arising from relationships between people, regardless of the form of the relationship."@en ,
+        "Dokumente aus Beziehungen zwischen Menschen, unabhängig von der Form der Beziehung."@de ;
+    skos:scopeNote
+        "E.g. child benefit, parental allowance, childcare, custody, maintenance, prenuptial or cohabitation agreements, care of relatives. The structure does not depend on marriage: who belongs to the household is recorded as actors, not as categories."@en ,
+        "Z. B. Kindergeld, Elterngeld, Kita, Sorgerecht, Unterhalt, Ehe- oder Partnerschaftsvertrag, Pflege von Angehörigen. Die Struktur hängt nicht von einer Ehe ab: wer zum Haushalt gehört, wird über Akteure erfasst, nicht über Kategorien."@de .
+
+prv:housing
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P03" ;
+    skos:prefLabel "Housing"@en , "Wohnen"@de ;
+    skos:definition
+        "Documents about the rented home and its running costs."@en ,
+        "Dokumente zur gemieteten Wohnung und ihren laufenden Kosten."@de ;
+    skos:scopeNote
+        "E.g. tenancy agreement, handover protocol, rent adjustments, service charge statements, electricity and heating, removals, tradespeople in the home."@en ,
+        "Z. B. Mietvertrag, Übergabeprotokoll, Mietanpassungen, Nebenkostenabrechnung, Strom und Heizung, Umzug, Handwerker in der Wohnung."@de .
+
+prv:work-income
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P04" ;
+    skos:prefLabel "Work & Income"@en , "Arbeit & Einkommen"@de ;
+    skos:definition
+        "Documents about earning a living as an employee and about income replacement benefits."@en ,
+        "Dokumente zum Erwerb als Arbeitnehmer und zu Lohnersatzleistungen."@de ;
+    skos:scopeNote
+        "E.g. employment contract, payslips, references, applications, unemployment benefit, citizen's income. Self-employment is filed in the business modules."@en ,
+        "Z. B. Arbeitsvertrag, Gehaltsabrechnungen, Zeugnisse, Bewerbungen, Arbeitslosengeld, Bürgergeld. Selbstständige Tätigkeit wird in den Geschäftsmodulen abgelegt."@de .
+
+prv:finance
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P05" ;
+    skos:prefLabel "Finances & Assets"@en , "Finanzen & Vermögen"@de ;
+    skos:definition
+        "Documents about accounts, credit and investments."@en ,
+        "Dokumente zu Konten, Krediten und Geldanlagen."@de ;
+    skos:scopeNote
+        "E.g. current account, credit card, loans, securities account, savings plans, credit report (SCHUFA)."@en ,
+        "Z. B. Girokonto, Kreditkarte, Kredite, Depot, Sparpläne, SCHUFA-Auskunft."@de .
+
+prv:insurance
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P06" ;
+    skos:prefLabel "Insurance"@en , "Versicherungen"@de ;
+    skos:definition
+        "Insurance that cannot be assigned to a single other area of life."@en ,
+        "Versicherungen, die sich keinem einzelnen anderen Lebensbereich zuordnen lassen."@de ;
+    skos:scopeNote
+        "Draft rule: an insurance belongs to the area it protects (health insurance under Health, car insurance under Mobility, contents insurance under Housing). This area keeps the rest, e.g. personal liability, legal expenses, accident. An overview of all policies comes from the document type facet. Still open, see docs/decisions.md."@en ,
+        "Entwurfsregel: eine Versicherung gehört zu dem Bereich, den sie absichert (Krankenversicherung zu Gesundheit, Kfz-Versicherung zu Mobilität, Hausrat zu Wohnen). Hier bleibt der Rest, z. B. Haftpflicht, Rechtsschutz, Unfall. Den Überblick über alle Policen liefert die Facette Dokumenttyp. Noch offen, siehe docs/decisions.md."@de .
+
+prv:health
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P07" ;
+    skos:prefLabel "Health"@en , "Gesundheit"@de ;
+    skos:definition
+        "Documents about health, medical care and health insurance."@en ,
+        "Dokumente zu Gesundheit, medizinischer Versorgung und Krankenversicherung."@de ;
+    skos:scopeNote
+        "E.g. health insurance membership, medical findings, vaccination record, prescriptions, invoices from doctors, sick notes."@en ,
+        "Z. B. Mitgliedschaft Krankenkasse, Befunde, Impfpass, Rezepte, Arztrechnungen, Arbeitsunfähigkeitsbescheinigungen."@de .
+
+prv:provision-estate
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P08" ;
+    skos:prefLabel "Retirement Provision & Estate"@en , "Vorsorge & Nachlass"@de ;
+    skos:definition
+        "Documents that provide for old age, incapacity and death."@en ,
+        "Dokumente, die für Alter, Handlungsunfähigkeit und Tod vorsorgen."@de ;
+    skos:scopeNote
+        "E.g. pension information, private and occupational pensions, powers of attorney, advance healthcare directive, will, inheritance."@en ,
+        "Z. B. Renteninformation, private und betriebliche Altersvorsorge, Vorsorgevollmacht, Patientenverfügung, Testament, Erbschaft."@de .
+
+prv:taxes
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P09" ;
+    skos:prefLabel "Taxes"@en , "Steuern"@de ;
+    skos:definition
+        "Documents of the exchange with the tax office itself."@en ,
+        "Dokumente des Austauschs mit dem Finanzamt selbst."@de ;
+    skos:scopeNote
+        "E.g. tax returns, tax assessments, objections, tax ID. Receipts that are only relevant to taxes stay in their area of life and are marked with the tax facet."@en ,
+        "Z. B. Steuererklärungen, Steuerbescheide, Einsprüche, Steuer-ID. Belege, die nur steuerlich relevant sind, bleiben in ihrem Lebensbereich und bekommen die Steuer-Markierung."@de .
+
+prv:education
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P10" ;
+    skos:prefLabel "Education"@en , "Bildung"@de ;
+    skos:definition
+        "Documents about school, studies and further training."@en ,
+        "Dokumente zu Schule, Studium und Weiterbildung."@de ;
+    skos:scopeNote
+        "E.g. school reports, degree certificates, enrolment, student grants (BAföG), course certificates."@en ,
+        "Z. B. Schulzeugnisse, Abschlusszeugnisse, Immatrikulation, BAföG, Kursbescheinigungen."@de .
+
+prv:mobility
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P11" ;
+    skos:prefLabel "Mobility"@en , "Mobilität"@de ;
+    skos:definition
+        "Documents about vehicles, driving and travel."@en ,
+        "Dokumente zu Fahrzeugen, Fahren und Reisen."@de ;
+    skos:scopeNote
+        "E.g. driving licence, vehicle registration, car insurance, workshop invoices, public transport subscriptions, fines, travel bookings."@en ,
+        "Z. B. Führerschein, Fahrzeugschein, Kfz-Versicherung, Werkstattrechnungen, ÖPNV-Abo, Bußgeldbescheide, Reisebuchungen."@de .
+
+prv:communication-media
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P12" ;
+    skos:prefLabel "Communication & Media"@en , "Kommunikation & Medien"@de ;
+    skos:definition
+        "Documents about telecommunications, internet and media services."@en ,
+        "Dokumente zu Telekommunikation, Internet und Mediendiensten."@de ;
+    skos:scopeNote
+        "E.g. mobile and landline contracts, internet access, broadcasting fee, streaming and newspaper subscriptions."@en ,
+        "Z. B. Mobilfunk- und Festnetzverträge, Internetanschluss, Rundfunkbeitrag, Streaming- und Zeitungsabos."@de .
+
+prv:possessions
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P13" ;
+    skos:prefLabel "Possessions & Purchases"@en , "Besitz & Anschaffungen"@de ;
+    skos:definition
+        "Documents about acquiring and owning durable goods."@en ,
+        "Dokumente zu Erwerb und Besitz langlebiger Güter."@de ;
+    skos:scopeNote
+        "E.g. purchase receipts, warranty cards, manuals, repairs, sales of used items. Vehicles go under Mobility."@en ,
+        "Z. B. Kaufbelege, Garantiescheine, Bedienungsanleitungen, Reparaturen, Verkauf gebrauchter Dinge. Fahrzeuge gehören zu Mobilität."@de .
+
+prv:leisure
+    a skos:Concept ;
+    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:notation "P14" ;
+    skos:prefLabel "Leisure & Civic Engagement"@en , "Freizeit & Engagement"@de ;
+    skos:definition
+        "Documents about leisure activities, memberships and voluntary commitment."@en ,
+        "Dokumente zu Freizeit, Mitgliedschaften und freiwilligem Engagement."@de ;
+    skos:scopeNote
+        "E.g. club memberships, donation receipts, honorary posts, gym, hobbies."@en ,
+        "Z. B. Vereinsmitgliedschaften, Spendenquittungen, Ehrenamt, Fitnessstudio, Hobbys."@de .

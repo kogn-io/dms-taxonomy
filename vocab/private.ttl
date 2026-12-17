@@ -4,7 +4,7 @@
 @prefix dms:     <https://w3id.org/kognio/dms/> .
 @prefix prv:     <https://w3id.org/kognio/dms/private/> .
 
-# Modul "Privat": Lebensbereiche eines Privathaushalts (Mieter, kein Wohneigentum).
+# Modul "Privat": Lebensbereiche eines Privathaushalts.
 # Gliederungsprinzip: Funktion bzw. Lebensbereich. Dokumenttyp, Gegenpartei,
 # Steuerbezug und Status sind eigene Facetten, keine Äste dieses Baums.
 # Stand: Entwurf, nur Top-Ebene.
@@ -51,13 +51,13 @@ prv:housing
     a skos:Concept ;
     skos:inScheme dms:private ; skos:topConceptOf dms:private ;
     skos:notation "P03" ;
-    skos:prefLabel "Housing"@en , "Wohnen"@de ;
+    skos:prefLabel "Housing & Property"@en , "Wohnen & Immobilien"@de ;
     skos:definition
-        "Documents about the rented home and its running costs."@en ,
-        "Dokumente zur gemieteten Wohnung und ihren laufenden Kosten."@de ;
+        "Documents about the home one lives in and about real estate one owns, whether lived in, let or used for business, with their running costs."@en ,
+        "Dokumente zur bewohnten Wohnung und zu eigenen Immobilien, ob selbst bewohnt, vermietet oder betrieblich genutzt, mit ihren laufenden Kosten."@de ;
     skos:scopeNote
-        "E.g. tenancy agreement, handover protocol, rent adjustments, service charge statements, electricity and heating, removals, tradespeople in the home."@en ,
-        "Z. B. Mietvertrag, Übergabeprotokoll, Mietanpassungen, Nebenkostenabrechnung, Strom und Heizung, Umzug, Handwerker in der Wohnung."@de .
+        "E.g. tenancy agreement (as tenant or landlord), handover protocol, rent adjustments, service charge statements, electricity and heating, removals, tradespeople, purchase contract, land register, property tax, buildings insurance. A property stays here when its use changes; the use is a facet. Mortgage loans go under Finances & Assets."@en ,
+        "Z. B. Mietvertrag (als Mieter oder Vermieter), Übergabeprotokoll, Mietanpassungen, Nebenkostenabrechnung, Strom und Heizung, Umzug, Handwerker, Kaufvertrag, Grundbuch, Grundsteuer, Wohngebäudeversicherung. Eine Immobilie bleibt hier, wenn sich ihre Verwendung ändert; die Verwendung ist eine Facette. Baudarlehen gehören zu Finanzen & Vermögen."@de .
 
 prv:work-income
     a skos:Concept ;
@@ -80,8 +80,8 @@ prv:finance
         "Documents about accounts, credit and investments."@en ,
         "Dokumente zu Konten, Krediten und Geldanlagen."@de ;
     skos:scopeNote
-        "E.g. current account, credit card, loans, securities account, savings plans, credit report (SCHUFA)."@en ,
-        "Z. B. Girokonto, Kreditkarte, Kredite, Depot, Sparpläne, SCHUFA-Auskunft."@de .
+        "E.g. current account, credit card, loans, securities account, savings plans, credit report (SCHUFA). Tangible assets stay with the area of their kind: real estate under Housing & Property, vehicles under Mobility, other durable goods under Possessions & Purchases. This also applies to tangible assets held as an investment: gold as a bar or coin goes under Possessions & Purchases, gold as a security or claim (ETC, certificate, gold account) here."@en ,
+        "Z. B. Girokonto, Kreditkarte, Kredite, Depot, Sparpläne, SCHUFA-Auskunft. Sachwerte bleiben im Bereich ihrer Art: Immobilien unter Wohnen & Immobilien, Fahrzeuge unter Mobilität, andere langlebige Güter unter Besitz & Anschaffungen. Das gilt auch für Sachwerte als Geldanlage: Gold als Barren oder Münze liegt unter Besitz & Anschaffungen, Gold als Wertpapier oder Forderung (ETC, Zertifikat, Goldkonto) hier."@de .
 
 prv:insurance
     a skos:Concept ;
@@ -92,8 +92,8 @@ prv:insurance
         "Insurance that cannot be assigned to a single other area of life."@en ,
         "Versicherungen, die sich keinem einzelnen anderen Lebensbereich zuordnen lassen."@de ;
     skos:scopeNote
-        "Draft rule: an insurance belongs to the area it protects (health insurance under Health, car insurance under Mobility, contents insurance under Housing). This area keeps the rest, e.g. personal liability, legal expenses, accident. An overview of all policies comes from the document type facet. Still open, see docs/decisions.md."@en ,
-        "Entwurfsregel: eine Versicherung gehört zu dem Bereich, den sie absichert (Krankenversicherung zu Gesundheit, Kfz-Versicherung zu Mobilität, Hausrat zu Wohnen). Hier bleibt der Rest, z. B. Haftpflicht, Rechtsschutz, Unfall. Den Überblick über alle Policen liefert die Facette Dokumenttyp. Noch offen, siehe docs/decisions.md."@de .
+        "An insurance belongs to the area it protects (health insurance under Health, car insurance under Mobility, contents insurance under Housing & Property). This area keeps the rest, e.g. personal liability, legal expenses, accident. An overview of all policies comes from the document type facet. See E21 in docs/decisions.md."@en ,
+        "Eine Versicherung gehört zu dem Bereich, den sie absichert (Krankenversicherung zu Gesundheit, Kfz-Versicherung zu Mobilität, Hausrat zu Wohnen & Immobilien). Hier bleibt der Rest, z. B. Haftpflicht, Rechtsschutz, Unfall. Den Überblick über alle Policen liefert die Facette Dokumenttyp. Siehe E21 in docs/decisions.md."@de .
 
 prv:health
     a skos:Concept ;
@@ -176,8 +176,8 @@ prv:possessions
         "Documents about acquiring and owning durable goods."@en ,
         "Dokumente zu Erwerb und Besitz langlebiger Güter."@de ;
     skos:scopeNote
-        "E.g. purchase receipts, warranty cards, manuals, repairs, sales of used items. Vehicles go under Mobility."@en ,
-        "Z. B. Kaufbelege, Garantiescheine, Bedienungsanleitungen, Reparaturen, Verkauf gebrauchter Dinge. Fahrzeuge gehören zu Mobilität."@de .
+        "E.g. purchase receipts, warranty cards, manuals, repairs, sales of used items. Vehicles go under Mobility. Tangible assets held as an investment (bullion bars or coins, art, collector coins, watches) also belong here, with purchase receipt, certificate of authenticity, appraisal and sale; the intention to invest does not change the area."@en ,
+        "Z. B. Kaufbelege, Garantiescheine, Bedienungsanleitungen, Reparaturen, Verkauf gebrauchter Dinge. Fahrzeuge gehören zu Mobilität. Hierher gehören auch Sachwerte, die als Geldanlage gehalten werden (Anlagegold in Barren oder Münzen, Kunst, Sammlermünzen, Uhren), samt Kaufbeleg, Echtheitsnachweis, Gutachten und Verkauf; die Absicht der Wertanlage ändert den Bereich nicht."@de .
 
 prv:leisure
     a skos:Concept ;

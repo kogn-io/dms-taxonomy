@@ -6,7 +6,7 @@ digraph ablage {
   h  [label="Haushalt Beispiel\n(Person A: Einzelunternehmerin,\nPerson B: angestellt)", fillcolor="#fff6c8", color="#b8a000"];
   g  [label="Beispiel GmbH\n(eigener Rechtsträger)", fillcolor="#fff6c8", color="#b8a000"];
 
-  h_wo [label="Wohnen"];         h -> h_wo;
+  h_wo [label="Wohnen & Immobilien"];         h -> h_wo;
   h_wo1 [label="Mietwohnung Lindenweg"]; h_wo -> h_wo1;
   h_wo2 [label="Mietvertrag · Nebenkosten/2026 ·\nHausratversicherung", shape=note, fillcolor="#ffffff"]; h_wo1 -> h_wo2;
 

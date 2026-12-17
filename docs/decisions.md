@@ -81,9 +81,10 @@ Jedes Dokument hat genau einen physischen Ablageort; das Ding gehört in den Pfa
 (Organisation / Bereich / Ding / Zeit). Ein Dokument erbt seinen Ort vom Ding oder Verhältnis, an
 dem es hängt: Die Kfz-Police liegt beim Auto, die Handwerkerrechnung beim Gebäude (entscheidet #1).
 Nur Dokumente ohne Ding bekommen ihren Bereich direkt. Der Bereich eines Dings folgt aus seiner
-Verwendung, nicht aus seiner Art: Eine Immobilie kann bewohnt oder vermietet sein. Offen ist, ob
-Eigentum wie Immobilien grundsätzlich unter Vermögen eingeordnet wird und die Verwendung nur ein
-Merkmal ist, und was bei einem Wechsel der Verwendung mit dem Ordner geschieht.
+Art (E24).
+
+Geändert am 2026-12-17: Vorher folgte der Bereich aus der Verwendung, und offen war, ob Eigentum
+unter Vermögen gehört. Beides entscheidet E24.
 
 ## E12 Zeit im Ordner bedeutet Belegdatum
 
@@ -188,6 +189,55 @@ Eine Versicherung liegt bei dem Ding, das sie absichert. Die Berufsgenossenschaf
 Unfallversicherung der Beschäftigten) steht deshalb unter „Personal“, nicht unter
 „Versicherungen“. Der Bereich „Versicherungen“ nimmt Policen ohne eigenes Ding auf (Haftpflicht,
 Rechtsschutz).
+
+## E22 Gestaltungsfristen sind eine eigene Klasse, keine Pflicht
+
+Eine Frist zum Kündigen, Widerrufen, Widersprechen oder Einspruch-Einlegen ist ein Recht mit
+Ablaufdatum, keine Pflicht. Sie bekommt eine eigene Klasse neben der Leistung. Wie eine Leistung
+hat sie eine Richtung (Berechtigter, Verpflichteter, A6), aber keinen Betrag und keine
+Erfüllung. Grund: Eine versäumte Pflicht bleibt offen und wird gemahnt; ist eine Gestaltungsfrist
+versäumt, ist das Recht verfallen, ohne dass etwas offen bleibt (der Mobilfunkvertrag läuft
+weiter, der Bescheid wird bestandskräftig). Als Unterart der Pflicht würde jede Auswertung sie
+fälschlich als überfällig führen. Damit ein Kalender beide Arten von Terminen in einer Liste
+zeigt, bekommen Leistung und Gestaltungsfrist eine gemeinsame Oberklasse „Termin“.
+
+## E23 Das Vokabular trägt die Regel für eigene Ordner
+
+Ob ein neues Ding einen eigenen Ordner bekommt, wo er liegt und wie er heißt, folgt aus seiner
+Art, nicht aus der Einschätzung eines Agenten. Jede Art von Ding trägt dazu drei Angaben als
+eigene Eigenschaften (nicht im Text der `skos:scopeNote`, damit `tools/build.py` sie prüfen
+kann): ob sie einen eigenen Ordner bildet, in welchem Bereich er liegt und welches Merkmal aus
+dem Dokument ihn benennt (beim Fahrzeug Marke und Modell). Arten ohne eigenen Ordner gehen in
+den Belegstapel (E17). Fehlt das benennende Merkmal im Dokument, gibt es keinen abgeleiteten
+Ersatznamen; wie dann nachgefragt wird, ist Ablauf.
+
+Die Pfadregel aus E14 (Rechtsträger / Bereich / Ding / Verhältnis / Vorgang / Zeit) ist eine
+feste Zitierreihenfolge: Aus den Facetten eines Dokuments entsteht in dieser Reihenfolge genau
+ein Ablageort, so wie eine Bibliothek aus Notation und Autorzeichen eine Signatur bildet.
+Vorbild ist die Trennung von Inhaltserschließung (beliebig viele Facetten) und Aufstellung (ein
+Platz). Weil unsere Ordner über Jahre wachsen, liegt der Aktenplan der Verwaltung noch näher als
+die Bibliothek; er wird bei der Prüfung der Vorbilder (xdomea) zuerst angesehen.
+
+## E24 Eigentum ist kein Bereich, der Ordner zieht nicht um
+
+Ein Ding liegt im Bereich seiner Art, gleich ob es dem Rechtsträger gehört, gemietet oder
+geleast ist: Eigenheim und Mietwohnung unter „Wohnen & Immobilien“, gekauftes und geleastes Auto
+unter „Mobilität“. Eigentum ist die Beziehung „gehört“, die Verwendung (selbst bewohnt,
+vermietet, betrieblich) eine Facette mit Anteil und Zeitraum (E13, A3). Ändert sich die
+Verwendung, bekommt die Facette einen neuen Zeitraum; der Ordner bleibt, wie es E15 für
+Dokumente verlangt. „Finanzen & Vermögen“ nimmt nur Geldverhältnisse auf (Konten, Kredite,
+Depots, Beteiligungen); eine Vermögensübersicht ist eine Sicht über „gehört“. Das gilt auch für
+Sachwerte, die als Geldanlage gehalten werden (Anlagegold, Kunst, Sammlermünzen, Uhren): Sie
+liegen unter „Besitz & Anschaffungen“, weil die Absicht der Wertanlage wie die Verwendung nicht
+den Bereich bestimmt; unter „Finanzen & Vermögen“ liegt nur, was eine Forderung oder ein
+Wertpapier ist (Gold-ETC, Zertifikat, Goldkonto).
+
+Grund: Ein Bereich aus dem Eigentum trennt Gleiches (gekauftes und geleastes Auto) und zwingt
+beim Restkauf zum Umzug; ein Bereich aus der Verwendung scheitert an gemischter Nutzung (Haus zu
+85 % bewohnt, zu 15 % betrieblich) und widerspricht E19. Für eine Vermieterin ist der Ordner des
+Objekts die Einheit, nach der sie die Anlage V ausfüllt. Damit der Bereichsname zu vermieteten
+Objekten passt, heißt „Wohnen“ jetzt „Wohnen & Immobilien“ (Slug `housing` bleibt). Unabhängig
+geprüft von einem zweiten Agenten, der dieselbe Variante gewählt hat.
 
 ## Offene Fragen
 

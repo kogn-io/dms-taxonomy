@@ -67,10 +67,11 @@ cat <<'EOF'
 <h2>6. Annahmen und offene Punkte</h2>
 <ul>
 <li>Pfadregel (E14): Rechtsträger / Bereich / Ding / Verhältnis am Ding / Jahr oder Monat. Der Bereich folgt aus der Art des Dings.</li>
-<li>[Annahme] Gestaltungsfristen sind eine eigene Klasse, keine Pflicht.</li>
-<li>Offen: Regel, nach der ein neues Ding seinen Ordner ohne Rückfrage bekommt; sonst fragt das automatische Einsortieren bei jeder Datei nach (Hinweis der Büro-Agent-Session).</li>
+<li>Gestaltungsfristen sind eine eigene Klasse, keine Pflicht; gemeinsame Oberklasse mit der Leistung ist „Termin“ (E22).</li>
+<li>Neue Dinge bekommen ihren Ordner ohne Rückfrage: Jede Art sagt, ob sie einen eigenen Ordner bildet, in welchem Bereich er liegt und welches Merkmal ihn benennt; die Pfadregel ist eine feste Zitierreihenfolge (E23).</li>
 <li>Entschieden nach der <a href="simulation.html">Simulation</a>: Belegstapel (E17), Aufbewahrung (E6), Zeitgliederung am Dokumenttyp (E12), dazu E15–E20.</li>
 <li>Eine Versicherung liegt bei dem Ding, das sie absichert; die Berufsgenossenschaft steht unter „Personal“ (E21).</li>
+<li>Eigentum ist kein Bereich: Ein Ding liegt im Bereich seiner Art; ändert sich die Verwendung, bekommt die Facette einen neuen Zeitraum, der Ordner bleibt (E24).</li>
 <li>Vorbilder noch nicht geprüft: RiC-O, xdomea, MoReq2010, PIMO; Wiederverwendung von schema.org, DCTERMS, PROV-O, EN 16931.</li>
 </ul>
 </body></html>

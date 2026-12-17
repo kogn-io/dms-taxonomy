@@ -82,3 +82,10 @@ Die Turtle-Dateien in `vocab/` sind die maßgebliche Fassung. Externe Editoren w
 [Intentional Arrangement SKOS](https://github.com/jesstalisman-ia/intentional-arrangement-skos)
 eignen sich zum Prüfen, Visualisieren und für Crosswalks; das Ergebnis wird als Turtle
 zurückgeschrieben.
+
+## Lizenz
+
+- Vokabulare in `vocab/`: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+  (`vocab/LICENSE`); jedes Schema nennt das als `dcterms:license`.
+- Code in `tools/` und `site/`: [Apache-2.0](https://www.apache.org/licenses/LICENSE-2.0)
+  (`LICENSE`).

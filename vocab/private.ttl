@@ -18,6 +18,7 @@ rec:private
     dcterms:title "Private Household"@en , "Privathaushalt"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         prv:identity , prv:family , prv:housing , prv:work-income , prv:finance ,
         prv:insurance , prv:health , prv:provision-estate , prv:taxes , prv:education ,

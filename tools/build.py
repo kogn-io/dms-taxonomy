@@ -11,6 +11,7 @@ Checks (build fails on any error):
   - top concepts have no broader concept; concepts without broader are top concepts
   - no cycles in the broader hierarchy
   - notations are unique within a scheme
+  - every scheme states dcterms:license
 """
 import html
 import json
@@ -19,7 +20,7 @@ import sys
 from pathlib import Path
 
 from rdflib import Graph, Literal
-from rdflib.namespace import RDF, SKOS
+from rdflib.namespace import DCTERMS, RDF, SKOS
 
 ROOT = Path(__file__).resolve().parent.parent
 VOCAB = ROOT / "vocab"
@@ -71,6 +72,8 @@ def validate(g):
         for lang in LANGS:
             if len(pl.get(lang, [])) != 1:
                 errors.append(f"{local(s)}: scheme needs exactly one prefLabel@{lang}")
+        if (s, DCTERMS.license, None) not in g:
+            errors.append(f"{local(s)}: scheme needs dcterms:license")
     for c in sorted(concepts):
         name = local(str(c))
         sch = set(g.objects(c, SKOS.inScheme))

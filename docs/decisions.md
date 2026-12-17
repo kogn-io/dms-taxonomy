@@ -174,6 +174,21 @@ Der Haushalt bündelt die natürlichen Personen, damit gemeinsame Dinge (ein Hau
 einen Ort haben. Jedes Ding und Verhältnis nennt seine Beteiligten; so lässt sich bei Auszug
 oder Trennung bestimmen, was wohin gehört. Den Umzug selbst führt ein Agent aus; das ist Ablauf.
 
+## E21 Verhältnisarten nach Gegenstand gegliedert, Rechtsgrund als Merkmal
+
+Das Vokabular der Verhältnisarten gliedert nach dem Gegenstand, um den es geht (Wohnen,
+Mobilität, Versicherungen, Arbeit, Geld, Kunden …), nicht nach dem Rechtsgrund. Der Rechtsgrund
+(Vertrag, Mitgliedschaft, Gesetz, Verwaltungsakt) ist ein Merkmal jeder Verhältnisart. Beispiel:
+Kfz-Versicherung und Kfz-Steuer stehen beide beim Fahrzeug, die eine mit Rechtsgrund Vertrag,
+die andere mit Rechtsgrund Gesetz. Grund: Der Bereich im Ablagebaum folgt aus der Art des Dings
+(E14); eine Gliederung nach Rechtsgrund würde zusammengehörige Verhältnisse trennen und einen
+zweiten Baum neben den Bereichen aufmachen. Nach dem Rechtsgrund bleibt filterbar.
+
+Eine Versicherung liegt bei dem Ding, das sie absichert. Die Berufsgenossenschaft (gesetzliche
+Unfallversicherung der Beschäftigten) steht deshalb unter „Personal“, nicht unter
+„Versicherungen“. Der Bereich „Versicherungen“ nimmt Policen ohne eigenes Ding auf (Haftpflicht,
+Rechtsschutz).
+
 ## Offene Fragen
 
 Offene Fragen und geplante Arbeit stehen als Issues im Repository:

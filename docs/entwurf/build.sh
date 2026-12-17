@@ -57,7 +57,7 @@ cat <<'EOF'
 <li><b>Ansprüche und Richtung (K2):</b> der alte Topf „Fristen und Pflichten“ ist geteilt in Leistung (Pflicht ↔ Anspruch, mit Schuldner und Gläubiger) und Gestaltungsfrist (Kündigung, Einspruch). Ausgangsrechnung und Erstattung sind jetzt abbildbar.</li>
 <li><b>„Beleg für“ aufgeteilt (K3):</b> begründet, ändert, beendet, erfüllt, betrifft.</li>
 <li><b>Aufbewahrung (K4):</b> am Dokument abgeleitet aus Dokumenttyp, Verwendung und Laufzeit des Dings, nicht nur aus dem Dokumenttyp.</li>
-<li><b>Verhältnisarten (W2):</b> gegliedert nach Gegenstand, Rechtsgrund als Merkmal.</li>
+<li><b>Verhältnisarten (W2, E21):</b> gegliedert nach Gegenstand, Rechtsgrund als Merkmal.</li>
 <li><b>Gegenpartei (W3):</b> nur noch Akteurskategorien; Rollen wie „Vermieter“ folgen aus dem Verhältnis.</li>
 <li><b>W4:</b> Zeitraum an Dokument, Verhältnis und Vorgang; Bezüge zwischen Dokumenten (ersetzt, Nachtrag zu, Antwort auf).</li>
 <li><b>W6:</b> Akteursmerkmale (Gewerbe, umsatzsteuerpflichtig …) lösen Pflichten aus, seit A4 über ein gesetzliches Verhältnis.</li>
@@ -70,7 +70,7 @@ cat <<'EOF'
 <li>[Annahme] Gestaltungsfristen sind eine eigene Klasse, keine Pflicht.</li>
 <li>Offen: Regel, nach der ein neues Ding seinen Ordner ohne Rückfrage bekommt; sonst fragt das automatische Einsortieren bei jeder Datei nach (Hinweis der Büro-Agent-Session).</li>
 <li>Entschieden nach der <a href="simulation.html">Simulation</a>: Belegstapel (E17), Aufbewahrung (E6), Zeitgliederung am Dokumenttyp (E12), dazu E15–E20.</li>
-<li>Offen: Gliederung der Verhältnisarten (W2) ist hier nur vorgeschlagen.</li>
+<li>Eine Versicherung liegt bei dem Ding, das sie absichert; die Berufsgenossenschaft steht unter „Personal“ (E21).</li>
 <li>Vorbilder noch nicht geprüft: RiC-O, xdomea, MoReq2010, PIMO; Wiederverwendung von schema.org, DCTERMS, PROV-O, EN 16931.</li>
 </ul>
 </body></html>

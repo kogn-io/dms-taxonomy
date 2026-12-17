@@ -95,7 +95,12 @@ VALUE_SCHEME = {
     ONT.ground: "legal-ground",
     ONT.usage: "usage",
     ONT.waivedByUsage: "usage",
+    ONT.documentType: "doctype",
 }
+# Facet schemes: their top concepts are no areas of the filing tree (E1, E14).
+FACET_SCHEMES = {"doctype", "usage", "start-event", "legal-ground", "retention-category"}
+INSTANCE_CLASSES = (ONT.Actor, ONT.LegalEntity, ONT.Item, ONT.Relationship, ONT.DatedEvent, ONT.Performance,
+                    ONT.FormativeDeadline, ONT.KeyDate, ONT.Proceeding, ONT.Record, ONT.UsageAssignment)
 # Instance class -> class of its kind.
 KIND_CLASS = {
     ONT.Item: ONT.ItemKind,
@@ -133,10 +138,10 @@ def validate_ontology(g):
                 errors.append(f"{name}: ontology needs exactly one rdfs:label@{lang}")
         if (o, DCTERMS.license, None) not in g:
             errors.append(f"{name}: ontology needs dcterms:license")
-    # Every ont: subject must be a defined term (catches dangling links in the alignment file).
-    for s in set(g.subjects()):
-        if str(s).startswith(str(ONT)) and s not in terms:
-            errors.append(f"{local(str(s))}: used as subject but not defined as class or property in the ontology")
+    # Every ont: term in use must be defined (catches typos and dangling links in the alignment file).
+    used = {x for t3 in g for x in t3 if isinstance(x, URIRef) and str(x).startswith(str(ONT))}
+    for x in sorted(used - terms):
+        errors.append(f"ont:{term_name(x)}: used but not defined as class or property in the ontology")
     for t in sorted(terms):
         name = "ont:" + str(t)[len(str(ONT)):]
         for p, what in ((RDFS.label, "rdfs:label"), (RDFS.comment, "rdfs:comment")):
@@ -177,8 +182,9 @@ def validate_ontology(g):
 
     def check_area(c, name):
         for a in g.objects(c, ONT.folderArea):
-            if (a, SKOS.topConceptOf, None) not in g:
-                errors.append(f"{name}: ont:folderArea must be an area (a top concept), not {local(str(a))}")
+            schemes = {str(x) for x in g.objects(a, SKOS.topConceptOf)}
+            if not schemes or any(x[len(BASE):] in FACET_SCHEMES for x in schemes):
+                errors.append(f"{name}: ont:folderArea must be an area (a top concept of a module), not {local(str(a))}")
 
     # Item kinds (E23): own folder, area, naming feature.
     for c in sorted(g.subjects(RDF.type, ONT.ItemKind)):
@@ -243,9 +249,9 @@ def validate_ontology(g):
     for c in g.subjects(SKOS.inScheme, URIRef(BASE + "retention-category")):
         if (c, RDF.type, ONT.RetentionCategory) not in g:
             errors.append(f"{local(str(c))}: concept of rec:retention-category must be an ont:RetentionCategory")
-    for c, o in g.subject_objects(ONT.suggestedRetentionCategory):
+    for c, o in list(g.subject_objects(ONT.suggestedRetentionCategory)) + list(g.subject_objects(ONT.retentionCategory)):
         if (o, RDF.type, ONT.RetentionCategory) not in g:
-            errors.append(f"{local(str(c))}: ont:suggestedRetentionCategory must be a retention category")
+            errors.append(f"{local(str(c))}: retention category link must point to an ont:RetentionCategory")
     for p, slug in VALUE_SCHEME.items():
         for s_, o in g.subject_objects(p):
             if not in_scheme(o, slug):
@@ -373,6 +379,12 @@ def ontology_terms(g):
             "comment": first(labels(g, t, RDFS.comment)),
         }
     return terms
+
+
+def no_instances(g):
+    """The public vocabularies hold only kinds and terms, never concrete things (E10)."""
+    return [f"{local(str(s))}: instance of ont:{term_name(c)} not allowed in vocab/ (E10)"
+            for c in INSTANCE_CLASSES for s in g.subjects(RDF.type, c)]
 
 
 def to_data(g, scheme_files, ontology_files):
@@ -556,7 +568,7 @@ def check_examples(g):
 def main():
     g, scheme_files, ontology_files, errors = load()
     if not errors:
-        errors = validate(g) or check_examples(g)
+        errors = validate(g) + no_instances(g) or check_examples(g)
     if errors:
         print("Validation failed:", file=sys.stderr)
         for e in errors:

@@ -15,6 +15,7 @@
 # PROV-O), sonst skos:closeMatch. Kein Bezug: Gegenstand, Verhältnis, Leistung, Gestaltungsfrist,
 # Stichtag, Verwendungszuordnung (Eigenbau). „begründet“ ist bewusst nicht prov:wasGeneratedBy:
 # PROV beschreibt Herkunft, nicht Rechtswirkung.
+# Anlage zu ist bewusst nicht dcterms:isPartOf: die Anlage bleibt an ihrem eigenen Ort (E15).
 # Der eine Ablageort (E11) hat in RiC-O keine Entsprechung, daher keine Gleichsetzung.
 # Stand: Entwurf.
 
@@ -42,7 +43,7 @@ ont:DatedEvent      rdfs:subClassOf rico:Event .
 ont:ownedBy         skos:closeMatch rico:hasOrHadOwner .
 ont:concernsItem    skos:closeMatch rico:affectsOrAffected .
 ont:replaces        rdfs:subPropertyOf dcterms:replaces , prov:wasRevisionOf .
-ont:attachmentOf    rdfs:subPropertyOf dcterms:isPartOf .
+ont:attachmentOf    rdfs:subPropertyOf dcterms:relation .
 ont:repliesTo       rdfs:subPropertyOf dcterms:references .
 ont:refersTo        rdfs:subPropertyOf dcterms:references .
 ont:supplements     rdfs:subPropertyOf dcterms:relation .

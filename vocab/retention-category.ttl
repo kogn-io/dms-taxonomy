@@ -70,7 +70,7 @@ rc:other-tax-document
         "Any other document that matters for taxation and falls under no other category."@en ,
         "Jede sonstige für die Besteuerung bedeutsame Unterlage, die unter keine andere Kategorie fällt."@de ;
     skos:scopeNote
-        "E.g. papers a tax audit would ask for. Statutory period of six years from the end of the calendar year of arising. The period does not end while an assessment is still open (§ 147 Abs. 3 Satz 5 AO), a further binding under E6."@en ,
-        "Z. B. Unterlagen, die eine Außenprüfung anfordern würde. Gesetzliche Frist sechs Jahre ab Ende des Kalenderjahres der Entstehung. Die Frist läuft nicht ab, solange eine Steuerfestsetzung offen ist (§ 147 Abs. 3 Satz 5 AO), eine weitere Bindung nach E6."@de ;
+        "E.g. papers a tax audit would ask for. Statutory period of six years from the end of the calendar year of arising. For all categories the period does not end while the assessment period of a tax the document matters for has not yet expired (§ 147 Abs. 3 Satz 5 AO); that is a further binding under E6."@en ,
+        "Z. B. Unterlagen, die eine Außenprüfung anfordern würde. Gesetzliche Frist sechs Jahre ab Ende des Kalenderjahres der Entstehung. Für alle Kategorien läuft die Frist nicht ab, solange die Festsetzungsfrist einer Steuer, für die die Unterlage von Bedeutung ist, noch nicht abgelaufen ist (§ 147 Abs. 3 Satz 5 AO); das ist eine weitere Bindung nach E6."@de ;
     ont:duration "P6Y"^^xsd:duration ; ont:startEvent se:calendar-year-end ;
     ont:legalBasis "§ 147 Abs. 1 Nr. 5, Abs. 3, 4 AO" .

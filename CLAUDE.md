@@ -10,6 +10,8 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
 ## Struktur
 
 - `vocab/*.ttl`: die Vokabulare, Turtle, maßgebliche Quelle. Eine Datei je `skos:ConceptScheme`.
+  Dateiname = Slug des Schemas (`vocab/<schema>.ttl`), weil die w3id-Weiterleitung Turtle
+  allgemein dorthin führt; einzige Ausnahme ist `facet-doctype.ttl` für `rec:doctype`.
 - `tools/build.py`: prüft die Vokabulare und erzeugt `_site/` (Viewer, `data.json`, eine Seite je
   Konzept unter seinem IRI-Pfad, Kopie der Turtle-Dateien).
 - `site/`: statischer Viewer (HTML, CSS, JavaScript ohne Abhängigkeiten).

@@ -327,7 +327,8 @@ Dauer und Verhältnisart einen benannten Wertebereich brauchen. Die Ausnahme ein
 als `ont:waivedByUsage` an der Stichtagsart (E26), nicht je Instanz. Das ist nur ein Merker: Die
 Zeitbedingung des § 23 EStG (durchgehend oder im Verkaufsjahr und den zwei Vorjahren selbst
 bewohnt) und die Mischnutzung (Anteil, Zeitraum an der Verwendungszuordnung) wertet das
-Ablagesystem aus. Beispielarten (Fahrzeug, Kfz-Versicherung) stehen in `docs/entwurf/beispiele/`
+Ablagesystem aus. Eine wiederkehrende Leistung (Hauptuntersuchung) ist je Fälligkeit eine eigene Instanz; ihr
+Startdatum ist die Erfüllung der vorigen, das Fälligkeitsdatum bleibt abgeleitet. Beispielarten (Fahrzeug, Kfz-Versicherung) stehen in `docs/entwurf/beispiele/`
 und gehören mit #2 in `vocab/`.
 
 ## Offene Fragen

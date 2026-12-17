@@ -47,10 +47,16 @@ Frist nur am Dokumenttyp.
 
 ## E7 IRIs
 
-Basis `https://w3id.org/kognio/dms/`, je Modul ein Pfad (`private/`, `doctype/`, …).
-Die Slugs sind englisch und sprachneutral lesbar; Labels gibt es auf Deutsch und Englisch.
-Die w3id-Weiterleitung wird beantragt, sobald die Struktur stabil ist. Jedes Konzept hat auf
-der Page eine eigene Seite unter seinem Pfad als Ziel dieser Weiterleitung.
+Basis `https://w3id.org/kognio/records/`, je Konzeptschema ein Pfad (`private/`, `doctype/`, …),
+Konzepte unter `records/<schema>/<slug>`. Die Ontologie der zweiten Schicht (E9) liegt unter
+`https://w3id.org/kognio/records/ontology#`. Die Slugs sind englisch und sprachneutral lesbar;
+Labels gibt es auf Deutsch und Englisch. Jedes Konzept hat auf der Page eine eigene Seite unter
+seinem Pfad als Ziel der w3id-Weiterleitung, die über den gemeinsamen Namensraum `kognio` läuft.
+
+Die Basis hieß zuerst `kognio/dms/`. „DMS“ benennt aber eine Software-Gattung; „Record“ im Sinn
+von ISO 15489 und RiC ist der medienunabhängige Nachweis, unabhängig davon, ob er als Dokument,
+Mail oder Bild vorliegt, und passt zum Alignment mit RiC-O. Der Name des Repositorys ist davon
+unabhängig.
 
 ## E8 Turtle ist die Quelle, die Page wird erzeugt
 

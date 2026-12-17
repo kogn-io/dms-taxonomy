@@ -38,7 +38,8 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
 
 ## IRIs
 
-- Basis `https://w3id.org/kognio/dms/`; Schema `dms:<modul>`, Konzepte `dms:<modul>/<slug>`.
+- Basis `https://w3id.org/kognio/records/` (Präfix `rec:`); Schema `rec:<modul>`, Konzepte
+  `rec:<modul>/<slug>`. Die Ontologie liegt unter `https://w3id.org/kognio/records/ontology#` (E7).
 - Slugs englisch, klein, mit Bindestrich (`work-income`). Notationen (`P01`) sind
   Sortierschlüssel, keine Identität.
 - Bis Version 1.0 (Feldversuch) dürfen Konzepte umbenannt, verschoben und gelöscht werden.

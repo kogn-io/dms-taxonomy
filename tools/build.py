@@ -25,7 +25,7 @@ ROOT = Path(__file__).resolve().parent.parent
 VOCAB = ROOT / "vocab"
 SITE_SRC = ROOT / "site"
 OUT = ROOT / "_site"
-BASE = "https://w3id.org/kognio/dms/"
+BASE = "https://w3id.org/kognio/records/"
 LANGS = ("de", "en")
 
 

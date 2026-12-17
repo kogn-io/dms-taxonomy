@@ -5,7 +5,7 @@ Deutschland. Die Taxonomie ist zweisprachig (Deutsch, Englisch) und unabhängig 
 bestimmten Dokumentenmanagementsystem.
 
 **Viewer:** https://kogn-io.github.io/dms-taxonomy/
-**Basis-IRI:** `https://w3id.org/kognio/dms/` (Weiterleitung bei w3id noch nicht beantragt)
+**Basis-IRI:** `https://w3id.org/kognio/records/` (Weiterleitung bei w3id noch nicht beantragt)
 
 > Status: Entwurf im Feldversuch. Bis Version 1.0 können sich IRIs, Notationen und Struktur
 > ohne Übergang ändern; erst ab 1.0 werden Konzepte nur noch stillgelegt, nicht entfernt.

@@ -1,15 +1,15 @@
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-@prefix dms:     <https://w3id.org/kognio/dms/> .
-@prefix prv:     <https://w3id.org/kognio/dms/private/> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix prv:     <https://w3id.org/kognio/records/private/> .
 
 # Modul "Privat": Lebensbereiche eines Privathaushalts.
 # Gliederungsprinzip: Funktion bzw. Lebensbereich. Dokumenttyp, Gegenpartei,
 # Steuerbezug und Status sind eigene Facetten, keine Äste dieses Baums.
 # Stand: Entwurf, nur Top-Ebene.
 
-dms:private
+rec:private
     a skos:ConceptScheme ;
     skos:prefLabel "Private Household"@en , "Privathaushalt"@de ;
     skos:definition
@@ -25,7 +25,7 @@ dms:private
 
 prv:identity
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P01" ;
     skos:prefLabel "Identity & Civil Status"@en , "Identität & Personenstand"@de ;
     skos:definition
@@ -37,7 +37,7 @@ prv:identity
 
 prv:family
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P02" ;
     skos:prefLabel "Family & Relationships"@en , "Familie & Beziehungen"@de ;
     skos:definition
@@ -49,7 +49,7 @@ prv:family
 
 prv:housing
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P03" ;
     skos:prefLabel "Housing & Property"@en , "Wohnen & Immobilien"@de ;
     skos:definition
@@ -61,7 +61,7 @@ prv:housing
 
 prv:work-income
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P04" ;
     skos:prefLabel "Work & Income"@en , "Arbeit & Einkommen"@de ;
     skos:definition
@@ -73,7 +73,7 @@ prv:work-income
 
 prv:finance
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P05" ;
     skos:prefLabel "Finances & Assets"@en , "Finanzen & Vermögen"@de ;
     skos:definition
@@ -85,7 +85,7 @@ prv:finance
 
 prv:insurance
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P06" ;
     skos:prefLabel "Insurance"@en , "Versicherungen"@de ;
     skos:definition
@@ -97,7 +97,7 @@ prv:insurance
 
 prv:health
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P07" ;
     skos:prefLabel "Health"@en , "Gesundheit"@de ;
     skos:definition
@@ -109,7 +109,7 @@ prv:health
 
 prv:provision-estate
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P08" ;
     skos:prefLabel "Retirement Provision & Estate"@en , "Vorsorge & Nachlass"@de ;
     skos:definition
@@ -121,7 +121,7 @@ prv:provision-estate
 
 prv:taxes
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P09" ;
     skos:prefLabel "Taxes"@en , "Steuern"@de ;
     skos:definition
@@ -133,7 +133,7 @@ prv:taxes
 
 prv:education
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P10" ;
     skos:prefLabel "Education"@en , "Bildung"@de ;
     skos:definition
@@ -145,7 +145,7 @@ prv:education
 
 prv:mobility
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P11" ;
     skos:prefLabel "Mobility"@en , "Mobilität"@de ;
     skos:definition
@@ -157,7 +157,7 @@ prv:mobility
 
 prv:communication-media
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P12" ;
     skos:prefLabel "Communication & Media"@en , "Kommunikation & Medien"@de ;
     skos:definition
@@ -169,7 +169,7 @@ prv:communication-media
 
 prv:possessions
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P13" ;
     skos:prefLabel "Possessions & Purchases"@en , "Besitz & Anschaffungen"@de ;
     skos:definition
@@ -181,7 +181,7 @@ prv:possessions
 
 prv:leisure
     a skos:Concept ;
-    skos:inScheme dms:private ; skos:topConceptOf dms:private ;
+    skos:inScheme rec:private ; skos:topConceptOf rec:private ;
     skos:notation "P14" ;
     skos:prefLabel "Leisure & Civic Engagement"@en , "Freizeit & Engagement"@de ;
     skos:definition

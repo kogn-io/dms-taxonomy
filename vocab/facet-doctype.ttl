@@ -1,15 +1,15 @@
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
-@prefix dms:     <https://w3id.org/kognio/dms/> .
-@prefix dt:      <https://w3id.org/kognio/dms/doctype/> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix dt:      <https://w3id.org/kognio/records/doctype/> .
 
 # Gemeinsame Facette "Dokumenttyp": was für ein Dokument es ist, unabhängig vom
 # Lebensbereich. Wird von allen Modulen genutzt (privat und geschäftlich).
 # Aufbewahrungsfristen hängen später am Dokumenttyp, nicht am Ordner.
 # Stand: Entwurf.
 
-dms:doctype
+rec:doctype
     a skos:ConceptScheme ;
     skos:prefLabel "Document Type"@en , "Dokumenttyp"@de ;
     skos:definition
@@ -24,46 +24,46 @@ dms:doctype
         dt:manual .
 
 dt:contract
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Contract"@en , "Vertrag"@de ;
     skos:definition "A binding agreement between parties, including its amendments."@en ,
         "Eine verbindliche Vereinbarung zwischen Parteien, einschließlich ihrer Änderungen."@de .
 
 dt:policy
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:broader dt:contract ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:contract ;
     skos:prefLabel "Insurance Policy"@en , "Versicherungsschein"@de ;
     skos:altLabel "Police"@de ;
     skos:definition "The document confirming an insurance contract and its terms."@en ,
         "Das Dokument, das einen Versicherungsvertrag und seine Bedingungen bestätigt."@de .
 
 dt:general-terms
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:broader dt:contract ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:contract ;
     skos:prefLabel "General Terms and Conditions"@en , "Allgemeine Geschäftsbedingungen"@de ;
     skos:altLabel "AGB"@de , "T&C"@en ;
     skos:definition "Standard terms that form part of a contract."@en ,
         "Vorformulierte Bedingungen, die Teil eines Vertrags werden."@de .
 
 dt:invoice
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Invoice"@en , "Rechnung"@de ;
     skos:definition "A demand for payment for goods or services."@en ,
         "Eine Zahlungsaufforderung für Waren oder Leistungen."@de .
 
 dt:reminder
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:broader dt:invoice ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:invoice ;
     skos:prefLabel "Payment Reminder"@en , "Mahnung"@de ;
     skos:definition "A request to pay an overdue invoice."@en ,
         "Eine Aufforderung, eine fällige Rechnung zu bezahlen."@de .
 
 dt:receipt
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Receipt"@en , "Zahlungsbeleg"@de ;
     skos:altLabel "Quittung"@de , "Kassenbon"@de ;
     skos:definition "Proof that a payment was made."@en ,
         "Ein Nachweis, dass eine Zahlung geleistet wurde."@de .
 
 dt:statement
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Statement"@en , "Abrechnung"@de ;
     skos:definition "A periodic account of amounts, balances or consumption."@en ,
         "Eine periodische Aufstellung von Beträgen, Salden oder Verbräuchen."@de ;
@@ -71,7 +71,7 @@ dt:statement
         "Z. B. Kontoauszug, Gehaltsabrechnung, Nebenkostenabrechnung, Jahresabrechnung Strom."@de .
 
 dt:notice
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Official Notice"@en , "Bescheid"@de ;
     skos:definition "A binding decision by an authority, usually open to objection."@en ,
         "Eine verbindliche Entscheidung einer Behörde, meist mit Rechtsbehelf."@de ;
@@ -79,26 +79,26 @@ dt:notice
         "Z. B. Steuerbescheid, Leistungsbescheid, Bußgeldbescheid."@de .
 
 dt:application
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Application"@en , "Antrag"@de ;
     skos:definition "A request submitted to obtain a decision or service."@en ,
         "Ein eingereichtes Ersuchen um eine Entscheidung oder Leistung."@de .
 
 dt:certificate
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Certificate"@en , "Bescheinigung"@de ;
     skos:altLabel "Nachweis"@de , "Zeugnis"@de ;
     skos:definition "A document confirming a fact, qualification or status."@en ,
         "Ein Dokument, das eine Tatsache, Qualifikation oder einen Status bestätigt."@de .
 
 dt:civil-record
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Civil Status Record"@en , "Urkunde"@de ;
     skos:definition "An official record of a civil status event such as birth, marriage or death."@en ,
         "Eine amtliche Beurkundung eines Personenstandsfalls wie Geburt, Eheschließung oder Tod."@de .
 
 dt:identity-document
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Identity Document"@en , "Ausweisdokument"@de ;
     skos:definition "A document identifying a person or authorising them to do something."@en ,
         "Ein Dokument, das eine Person ausweist oder zu etwas berechtigt."@de ;
@@ -106,20 +106,20 @@ dt:identity-document
         "Z. B. Personalausweis, Reisepass, Führerschein, Gesundheitskarte."@de .
 
 dt:correspondence
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Correspondence"@en , "Korrespondenz"@de ;
     skos:definition "Letters and messages exchanged with a counterparty."@en ,
         "Briefe und Nachrichten, die mit einer Gegenpartei ausgetauscht werden."@de .
 
 dt:termination
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:broader dt:correspondence ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:correspondence ;
     skos:prefLabel "Termination Notice"@en , "Kündigung"@de ;
     skos:definition "A declaration ending a contract, and its confirmation."@en ,
         "Eine Erklärung, die einen Vertrag beendet, und ihre Bestätigung."@de ;
     skos:related dt:contract .
 
 dt:manual
-    a skos:Concept ; skos:inScheme dms:doctype ; skos:topConceptOf dms:doctype ;
+    a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Manual"@en , "Anleitung"@de ;
     skos:altLabel "Bedienungsanleitung"@de , "Garantieschein"@de ;
     skos:definition "Product information supplied with a purchase, including warranty terms."@en ,

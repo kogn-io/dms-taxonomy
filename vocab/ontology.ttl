@@ -145,8 +145,8 @@ ont:PerformanceKind
     rdfs:subClassOf ont:TermKind ;
     rdfs:label "Performance kind"@en , "Leistungsart"@de ;
     rdfs:comment
-        "Kind of performance (payment, vehicle inspection). For recurring performances it states duration and start event of the cycle."@en ,
-        "Art einer Leistung (Zahlung, Hauptuntersuchung). Bei wiederkehrenden Leistungen nennt sie Dauer und Startereignis des Zyklus."@de .
+        "Kind of performance (payment, vehicle inspection). For recurring performances it states duration and start event of the cycle; each due date is its own performance whose start date is the fulfilment of the previous one (E31)."@en ,
+        "Art einer Leistung (Zahlung, Hauptuntersuchung). Bei wiederkehrenden Leistungen nennt sie Dauer und Startereignis des Zyklus; je Fälligkeit gibt es eine eigene Leistung, deren Startdatum die Erfüllung der vorigen ist (E31)."@de .
 
 ont:FormativeDeadlineKind
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -278,8 +278,8 @@ ont:establishes
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "establishes"@en , "begründet"@de ;
     rdfs:comment
-        "The record establishes a relationship, a performance (invoice → payment duty, E15) or a legal entity or feature (A5)."@en ,
-        "Das Dokument begründet ein Verhältnis, eine Leistung (Rechnung → Zahlungspflicht, E15) oder einen Rechtsträger bzw. ein Merkmal (A5)."@de ;
+        "The record establishes a relationship, a performance (invoice → payment duty, E15) or a legal entity (A5; features belong to #6)."@en ,
+        "Das Dokument begründet ein Verhältnis, eine Leistung (Rechnung → Zahlungspflicht, E15) oder einen Rechtsträger (A5; Merkmale gehören zu #6)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:LegalEntity ) ] .
 
@@ -287,8 +287,8 @@ ont:amends
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "amends"@en , "ändert"@de ;
     rdfs:comment
-        "The record amends a relationship, a performance or a legal entity or feature."@en ,
-        "Das Dokument ändert ein Verhältnis, eine Leistung oder einen Rechtsträger bzw. ein Merkmal."@de ;
+        "The record amends a relationship, a performance or a legal entity."@en ,
+        "Das Dokument ändert ein Verhältnis, eine Leistung oder einen Rechtsträger."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:LegalEntity ) ] .
 
@@ -296,8 +296,8 @@ ont:terminates
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "terminates"@en , "beendet"@de ;
     rdfs:comment
-        "The record terminates a relationship, a performance or a legal entity or feature."@en ,
-        "Das Dokument beendet ein Verhältnis, eine Leistung oder einen Rechtsträger bzw. ein Merkmal."@de ;
+        "The record terminates a relationship, a performance or a legal entity."@en ,
+        "Das Dokument beendet ein Verhältnis, eine Leistung oder einen Rechtsträger."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:LegalEntity ) ] .
 

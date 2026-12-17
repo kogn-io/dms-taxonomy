@@ -19,7 +19,7 @@ ordnet nur nach Lebensbereich bzw. Funktion; alles andere ist eine eigene Achse.
 |---|---|---|
 | Bereich / Funktion | Worum geht es? | `vocab/private.ttl` (später weitere Module) |
 | Dokumenttyp | Was für ein Dokument ist es? | `vocab/facet-doctype.ttl` |
-| Gegenpartei | Von wem / an wen? | Instanzdaten, keine Taxonomie |
+| Gegenpartei | Mit wem besteht das Verhältnis? | Rolle am Verhältnis, Akteure sind Instanzdaten (E27) |
 | Steuerbezug | Für welche Anlage bzw. welches Konto relevant? | geplant |
 | Verwendung | Privat, betrieblich, Vermietung, mit Anteil? | geplant (E13, E19) |
 | Status / Frist | Aktiv, abgeschlossen, aufbewahren bis? | geplant (E6, E25) |

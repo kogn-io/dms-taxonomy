@@ -9,6 +9,9 @@ Gliederung nach Funktionen); Dokumenttyp, Gegenpartei, Steuerbezug und Status si
 
 Folgen: „Behörden“ ist eine Gegenpartei, „Verträge & Abos“ ein Dokumenttyp, „Archiv“ ein Status.
 
+Präzisiert durch E27: Die Gegenpartei ist eine Rolle am Verhältnis; als Facette am Dokument ist
+sie eine abgeleitete Sicht. „Behörde“ ist eine Akteurskategorie.
+
 ## E2 Module: privater Kern, Geschäft als Kern plus Erweiterungen
 
 Der private Teil muss ohne Selbstständigkeit nutzbar sein. Der Geschäftsteil wird nicht für
@@ -43,7 +46,8 @@ nicht: Eine Umsatzsteuer-Voranmeldung hinge sonst an der unbefristeten Steuerpfl
 ist abgeleitet (eine Sicht), kein gespeicherter Wert.
 
 Geändert am 2026-12-17 nach der Simulation (`docs/entwurf/simulation.html`); vorher hing die
-Frist nur am Dokumenttyp.
+Frist nur am Dokumenttyp. Präzisiert durch E29: Die gesetzliche Frist hängt an der
+Aufbewahrungskategorie, die der Dokumenttyp nur vorschlägt.
 
 ## E7 IRIs
 
@@ -255,6 +259,63 @@ Kalenderjahres, Abnahme oder Ende des Verhältnisses. Beispiel: Eine Handwerkerr
 die Gewährleistung aus der Abnahme am 10.07.2026 läuft fünf Jahre (bis 10.07.2031). E6 nimmt
 das spätere Ende. Die Arten tragen Dauer und Startereignis; das Datum bleibt eine Sicht.
 Vorbild ist der Auslöser der Aufbewahrung in MoReq2010 (`docs/entwurf/vorbilder.md`).
+
+## E26 Stichtage sind eine dritte Art von Termin
+
+Manche Fristen verpflichten zu nichts und lassen kein Recht verfallen, sondern ändern ab einem
+Datum eine Rechtsfolge: Ein am 15.03.2020 gekauftes Grundstück ist bei Verkauf ab dem
+16.03.2030 steuerfrei (Haltefrist nach § 23 EStG), vorher ist der Gewinn zu versteuern.
+Ähnlich sind die Wartezeit einer Versicherung und das Ende einer Probezeit. Sie werden eine
+eigene Unterklasse von „Termin“ (E22), neben Leistung und Gestaltungsfrist, mit Dauer und
+Startereignis wie E25. Ein Stichtag ist nie überfällig oder verfallen. Er hängt an der Art des
+Gegenstands und kann je Fall entfallen (Eigennutzung). Verjährung gehört nicht dazu, sie ist das
+Ende einer Leistung. Für die Aufbewahrung zählt ein Stichtag nicht. Verworfen: nur eine
+Eigenschaft der Gegenstandsart, weil der Kalender dann eine zweite Quelle bräuchte und die
+Ausnahme im Einzelfall keinen Ort hätte.
+
+## E27 Die Gegenpartei ist eine Rolle am Verhältnis
+
+Gegenpartei ist die Beziehung eines Verhältnisses (bzw. einer Leistung oder Frist) zu einem
+Akteur, weder Klasse noch Konzept noch eigene Facette. Die Facette „Gegenpartei“ am Dokument
+(E1) ist eine Sicht über das Verhältnis. Akteur ist jede Partei, eigene wie fremde;
+Rechtsträger (E14) ist eine Unterklasse, weil die eigene GmbH Gegenpartei der Geschäftsführerin
+sein kann (E18). Konkrete Akteure bleiben Instanzdaten (E3). Der Absender eines Dokuments ist
+eine eigene Angabe: Schreibt ein Makler zur Kfz-Versicherung, bleibt der Versicherer die
+Gegenpartei. Verworfen: eine Facette „Gegenpartei-Art“ am Dokument, weil sie die
+Verhältnisarten (E21) doppelt und nie sagt, wer die Gegenpartei ist.
+
+## E28 Akteure können eine externe Kennung tragen
+
+Damit ein Agent „Allianz“ und „Allianz SE“ als denselben Versicherer erkennt, definiert die
+Ontologie am Akteur eine Eigenschaft für externe Kennungen, vor allem Wikidata (CC0), wahlweise
+LEI. Die Werte sind Instanzdaten, Organisationen stehen nie im Repo (E3). Die Arten von
+Gegenparteien (Versicherer, Krankenkasse, Kammer) bekommen mit #6 einen Verweis auf die passende
+Wikidata-Klasse; welche Art eine Organisation ist, bestimmt das eigene Vokabular, weil Wikidata
+darin uneinheitlich ist. Amtliche Listen (GKV-Spitzenverband, BaFin) sind nicht offen
+nachnutzbar, GLEIF kennt keine Kammern und Behörden. Recherche in #10.
+
+## E29 Gesetzliche Fristen hängen an der Aufbewahrungskategorie
+
+Das Gesetz bemisst die Frist nach der Funktion eines Dokuments in der Buchführung, nicht nach
+seinem Typ: Eine Rechnung ist Buchungsbeleg (8 Jahre ab Ende des Kalenderjahres), die Mahnung
+dazu Geschäftsbrief (6 Jahre), außer die Mahngebühr wird gebucht. Ein eigenes Vokabular
+„Aufbewahrungskategorie“ (Buch, Buchungsbeleg, Geschäftsbrief, sonstige Unterlage,
+Rechnung über Grundstücksleistung an Private …) trägt Dauer, Startereignis (E25) und
+Rechtsgrundlage. Der Dokumenttyp schlägt eine Standardkategorie nur vor; die Pflicht greift je
+nach Verwendung (E13), privat meist nicht. Eine Verlängerung durch eine noch offene
+Steuerfestsetzung (Ablaufhemmung, § 147 Abs. 3 AO) ist eine weitere Bindung nach E6.
+Verworfen: Frist direkt am Dokumenttyp, weil sie bei Mahnungen und Sammeltypen falsch wäre.
+Recherche: `docs/entwurf/fristen.md`.
+
+## E30 Ontologie und Alignment liegen in `vocab/`
+
+Die Ontologie (`…/records/ontology`) und die Alignment-Datei zu RiC-O, PROV-O und DCTERMS
+(`…/records/alignment`) liegen als `vocab/ontology.ttl` und `vocab/alignment.ttl` neben den
+Schemas. Regel: eine Datei je `skos:ConceptScheme` oder `owl:Ontology`, Dateiname = letztes
+Segment der IRI; `tools/build.py` prüft das. So bleibt die w3id-Weiterleitung eine allgemeine
+Regel, `vocab/LICENSE` gilt ohne Zusatz, und die Prüfung sieht Ontologie und Schemas in einem
+Graphen. `vocab/facet-doctype.ttl` wird dafür in `doctype.ttl` umbenannt; `ontology`,
+`alignment` und `vocab` sind als Schema-Slug ausgeschlossen.
 
 ## Offene Fragen
 

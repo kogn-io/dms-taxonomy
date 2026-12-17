@@ -93,6 +93,27 @@ selbst bewohnten Haus, die anteilig betrieblich genutzt wird. Für die Aufbewahr
 längste Frist aller Verwendungen; E6 wird daraufhin überarbeitet. Buchhaltung im Einzelnen
 (Anteile, Gewinnermittlungsart, Steuerzeiträume, Konten) ist ein eigenes Thema (#4).
 
+## E14 Oberste Ablageebene ist der Rechtsträger
+
+Der Ablagebaum teilt sich oben nach Rechtsträger, nicht nach privat und geschäftlich. Eine
+Privatperson, ein Freiberufler und ein Einzelunternehmer sind dieselbe natürliche Person und
+teilen sich einen Stamm. Einen eigenen Stamm bekommt jede juristische Person (GmbH, UG, AG,
+eingetragener Verein) und jede rechtsfähige Personengesellschaft (GbR, OHG, KG,
+Partnerschaftsgesellschaft). Der Stamm der natürlichen Personen ist der Haushalt; er ist kein
+Rechtsträger, sondern bündelt die Personen, damit gemeinsame Verträge einen Ort haben.
+
+Unter dem Stamm folgt der Bereich, abgeleitet aus der Art des Dings, darunter das Ding und
+die Verhältnisse, die daran hängen: Haushalt › Mobilität › Auto › Kfz-Versicherung. So liegt
+alles zu einem Ding an einer Stelle. Ein gemischt genutztes Fahrzeug liegt einmal im Baum; ob
+und zu welchem Anteil es betrieblich ist, sagt die Facette Verwendung (E13). Was Freiberufler und Gewerbetreibende unterscheidet (Gewerbeanmeldung,
+Buchführungspflicht), sind Pflichten, die von Merkmalen des Akteurs abhängen, kein eigener
+Stamm. Die Module der Taxonomie (E2) bleiben: Sie sagen, welche Arten für wen relevant sind,
+nicht, wo ein Ordner liegt.
+
+Offen: wohin laufende Belege eines Dings kommen, die die Buchhaltung als Stapel braucht
+(etwa Tankbelege), und wie ein Ablagesystem einem Prüfer nur die betrieblichen Unterlagen
+zeigt.
+
 ## Offene Fragen
 
 Offene Fragen und geplante Arbeit stehen als Issues im Repository:

@@ -1,0 +1,37 @@
+digraph ablage {
+  graph [rankdir=LR, fontname="Sans", fontsize=12, nodesep=0.15, ranksep=0.5];
+  node  [shape=folder, style="filled", fontname="Sans", fontsize=11, fillcolor="#dce8f7", color="#3b6ea8"];
+  edge  [color="#888888", arrowhead=none];
+
+  h  [label="Haushalt Beispiel\n(Person A: Einzelunternehmerin,\nPerson B: angestellt)", fillcolor="#fff6c8", color="#b8a000"];
+  g  [label="Beispiel GmbH\n(eigener Rechtsträger)", fillcolor="#fff6c8", color="#b8a000"];
+
+  h_wo [label="Wohnen"];         h -> h_wo;
+  h_wo1 [label="Mietwohnung Lindenweg"]; h_wo -> h_wo1;
+  h_wo2 [label="Mietvertrag · Nebenkosten/2026 ·\nHausratversicherung", shape=note, fillcolor="#ffffff"]; h_wo1 -> h_wo2;
+
+  h_mo [label="Mobilität"];       h -> h_mo;
+  h_mo1 [label="Auto\n(Verwendung 60 % betrieblich:\nFacette, kein Ordner)"]; h_mo -> h_mo1;
+  h_mo2 [label="Kaufvertrag · Kfz-Versicherung ·\nKfz-Steuer · Parkschaden · Werkstatt/2026", shape=note, fillcolor="#ffffff"]; h_mo1 -> h_mo2;
+
+  h_ar [label="Arbeit"];          h -> h_ar;
+  h_ar1 [label="Arbeitsvertrag Person B ·\nLohnabrechnungen/2026", shape=note, fillcolor="#ffffff"]; h_ar -> h_ar1;
+
+  h_ku [label="Kunden"];          h -> h_ku;
+  h_ku1 [label="Kunde K"];        h_ku -> h_ku1;
+  h_ku2 [label="Angebot · Ausgangsrechnungen/2026", shape=note, fillcolor="#ffffff"]; h_ku1 -> h_ku2;
+
+  h_st [label="Steuern"];         h -> h_st;
+  h_st1 [label="Einkommensteuer 2025 ·\nUmsatzsteuer/2026", shape=note, fillcolor="#ffffff"]; h_st -> h_st1;
+
+  h_rk [label="Restkorb", fillcolor="#f0f0f0", color="#999999"]; h -> h_rk;
+
+  g_mo [label="Mobilität"];       g -> g_mo;
+  g_mo1 [label="Firmenwagen ·\nLeasingvertrag", shape=note, fillcolor="#ffffff"]; g_mo -> g_mo1;
+  g_ge [label="Gesellschaft"];    g -> g_ge;
+  g_ge1 [label="Gesellschaftsvertrag ·\nHandelsregister · Jahresabschluss/2025", shape=note, fillcolor="#ffffff"]; g_ge -> g_ge1;
+  g_ku [label="Kunden"];          g -> g_ku;
+
+  regel [shape=box, style="rounded,filled", fillcolor="white", color="#d2691e", fontcolor="#333333",
+         label="Pfadregel (E14):\nRechtsträger / Bereich (aus der Art des Dings) /\nDing / Verhältnis am Ding / Jahr oder Monat\n\nVersicherung, Steuer, Schaden hängen am Ding,\nnicht an einem Bereich „Versicherungen“"];
+}

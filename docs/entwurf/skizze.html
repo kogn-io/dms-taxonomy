@@ -1,422 +1,984 @@
 <!doctype html><html lang="de"><head><meta charset="utf-8"><title>Skizze Zielmodell</title>
-<style>body{font-family:sans-serif;max-width:1200px;margin:2em auto;line-height:1.45;color:#222}svg{max-width:100%;height:auto}h2{margin-top:2em}.k{display:inline-block;padding:0 .4em;border-radius:4px}</style></head><body>
-<h1>Skizze: Ablage plus „Was folgt daraus?“</h1>
-<p>Farben: <span class="k" style="background:#dce8f7">blau = bestehend (Ablage)</span>
-<span class="k" style="background:#dff3e6">grün = neu, erste Stufe</span>
-<span class="k" style="background:#f0f0f0">grau gestrichelt = neu, später</span>
-<span class="k" style="background:#ffe1cc">orange = Frist/Pflicht mit Datum</span></p>
-<h2>1. Das Modell: welche Vokabulare es gibt und wie sie zusammenhängen</h2>
-<p>Das steht im öffentlichen Repo: nur <b>Arten</b> (z. B. „Kfz-Versicherung“), keine echten Verträge.</p>
-<svg width="1560pt" height="534pt"
- viewBox="0.00 0.00 1560.00 534.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 530)">
+<style>body{font-family:sans-serif;max-width:1200px;margin:2em auto;line-height:1.45;color:#222}svg{max-width:100%;height:auto}h2{margin-top:2em}.k{display:inline-block;padding:0 .4em;border-radius:4px}li{margin:.2em 0}</style></head><body>
+<h1>Skizze Zielmodell, Stand 2. Fassung</h1>
+<p>Farben: <span class="k" style="background:#dce8f7">blau = Arten (SKOS) und Dokumente</span>
+<span class="k" style="background:#dff3e6">grün = Dinge</span>
+<span class="k" style="background:#fff6c8">gelb = Rechtsträger</span>
+<span class="k" style="background:#ffe1cc">orange = Pflicht</span>
+<span class="k" style="background:#d8f0d0">hellgrün = Anspruch</span>
+<span class="k" style="background:#f3dcf3">lila = Gestaltungsfrist</span></p>
+
+<h2>1. Drei Schichten</h2>
+<p>Im öffentlichen Repo stehen die <b>Arten</b> (Schicht 1, SKOS) und die <b>Ontologie</b> (Schicht 2: welche
+Dinge es gibt, welche Beziehungen erlaubt sind, geprüft per SHACL). Die echten Dinge (Schicht 3) legt nur der
+Agent an; jedes verweist per „hat Art“ auf ein Konzept aus Schicht 1.</p>
+<svg width="2404pt" height="671pt"
+ viewBox="0.00 0.00 2404.00 671.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 667)">
 <title>modell</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-530 1556,-530 1556,4 -4,4"/>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-667 2400,-667 2400,4 -4,4"/>
 <g id="clust1" class="cluster">
-<title>cluster_alt</title>
-<path fill="white" stroke="#3b6ea8" stroke-dasharray="5,2" d="M1269,-181C1269,-181 1532,-181 1532,-181 1538,-181 1544,-187 1544,-193 1544,-193 1544,-506 1544,-506 1544,-512 1538,-518 1532,-518 1532,-518 1269,-518 1269,-518 1263,-518 1257,-512 1257,-506 1257,-506 1257,-193 1257,-193 1257,-187 1263,-181 1269,-181"/>
-<text text-anchor="middle" x="1400.5" y="-504.4" font-family="Sans" font-size="12.00" fill="#3b6ea8">Bestehend: Ablage (wohin mit dem Dokument?)</text>
+<title>cluster_inst</title>
+<path fill="white" stroke="#999999" stroke-dasharray="5,2" d="M12,-574C12,-574 371,-574 371,-574 377,-574 383,-580 383,-586 383,-586 383,-643 383,-643 383,-649 377,-655 371,-655 371,-655 12,-655 12,-655 6,-655 0,-649 0,-643 0,-643 0,-586 0,-586 0,-580 6,-574 12,-574"/>
+<text text-anchor="middle" x="191.5" y="-641.4" font-family="Sans" font-size="12.00" fill="#777777">Schicht 3: Instanzen (legt der Agent an, nie im öffentlichen Repo)</text>
 </g>
 <g id="clust2" class="cluster">
-<title>cluster_neu</title>
-<path fill="white" stroke="#2e8b57" stroke-dasharray="5,2" d="M317,-8C317,-8 1523.5,-8 1523.5,-8 1529.5,-8 1535.5,-14 1535.5,-20 1535.5,-20 1535.5,-161 1535.5,-161 1535.5,-167 1529.5,-173 1523.5,-173 1523.5,-173 317,-173 317,-173 311,-173 305,-167 305,-161 305,-161 305,-20 305,-20 305,-14 311,-8 317,-8"/>
-<text text-anchor="middle" x="920.25" y="-159.4" font-family="Sans" font-size="12.00" fill="#2e8b57">Neu, erste Stufe: Was folgt daraus?</text>
+<title>cluster_onto</title>
+<path fill="white" stroke="#2e8b57" stroke-dasharray="5,2" d="M113.5,-245C113.5,-245 2376,-245 2376,-245 2382,-245 2388,-251 2388,-257 2388,-257 2388,-554 2388,-554 2388,-560 2382,-566 2376,-566 2376,-566 113.5,-566 113.5,-566 107.5,-566 101.5,-560 101.5,-554 101.5,-554 101.5,-257 101.5,-257 101.5,-251 107.5,-245 113.5,-245"/>
+<text text-anchor="middle" x="1244.75" y="-552.4" font-family="Sans" font-size="12.00" fill="#2e8b57">Schicht 2: Ontologie (RDFS/OWL + SHACL, öffentliches Repo): welche Dinge es gibt und wie sie verbunden sind</text>
 </g>
 <g id="clust3" class="cluster">
-<title>cluster_spaeter</title>
-<path fill="white" stroke="#999999" stroke-dasharray="5,2" d="M20,-37C20,-37 195,-37 195,-37 201,-37 207,-43 207,-49 207,-49 207,-106 207,-106 207,-112 201,-118 195,-118 195,-118 20,-118 20,-118 14,-118 8,-112 8,-106 8,-106 8,-49 8,-49 8,-43 14,-37 20,-37"/>
-<text text-anchor="middle" x="107.5" y="-104.4" font-family="Sans" font-size="12.00" fill="#777777">Neu, später</text>
+<title>cluster_arten</title>
+<path fill="white" stroke="#3b6ea8" stroke-dasharray="5,2" d="M584,-8C584,-8 2085,-8 2085,-8 2091,-8 2097,-14 2097,-20 2097,-20 2097,-225 2097,-225 2097,-231 2091,-237 2085,-237 2085,-237 584,-237 584,-237 578,-237 572,-231 572,-225 572,-225 572,-20 572,-20 572,-14 578,-8 584,-8"/>
+<text text-anchor="middle" x="1334.5" y="-223.4" font-family="Sans" font-size="12.00" fill="#3b6ea8">Schicht 1: Arten (SKOS, öffentliches Repo)</text>
 </g>
-<!-- bereich -->
+<!-- inst -->
 <g id="node1" class="node">
-<title>bereich</title>
-<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1522,-489C1522,-489 1278,-489 1278,-489 1272,-489 1266,-483 1266,-477 1266,-477 1266,-445 1266,-445 1266,-439 1272,-433 1278,-433 1278,-433 1522,-433 1522,-433 1528,-433 1534,-439 1534,-445 1534,-445 1534,-477 1534,-477 1534,-483 1528,-489 1522,-489"/>
-<text text-anchor="middle" x="1400" y="-476.2" font-family="Sans" font-size="11.00">Bereich</text>
-<text text-anchor="middle" x="1400" y="-464.2" font-family="Sans" font-size="11.00">(genau einer je Dokument = Ordner)</text>
-<text text-anchor="middle" x="1400" y="-452.2" font-family="Sans" font-size="11.00">Privathaushalt: Wohnen, Mobilität, Gesundheit …</text>
-<text text-anchor="middle" x="1400" y="-440.2" font-family="Sans" font-size="11.00">Geschäft&#45;Kern: Kunden, Buchhaltung … (geplant)</text>
+<title>inst</title>
+<path fill="#f0f0f0" stroke="#999999" stroke-width="1.2" d="M280,-626C280,-626 103,-626 103,-626 97,-626 91,-620 91,-614 91,-614 91,-594 91,-594 91,-588 97,-582 103,-582 103,-582 280,-582 280,-582 286,-582 292,-588 292,-594 292,-594 292,-614 292,-614 292,-620 286,-626 280,-626"/>
+<text text-anchor="middle" x="191.5" y="-613.2" font-family="Sans" font-size="11.00">unser Auto, Mietvertrag Lindenweg,</text>
+<text text-anchor="middle" x="191.5" y="-601.2" font-family="Sans" font-size="11.00">Kfz&#45;Versicherung bei X, Kunde K,</text>
+<text text-anchor="middle" x="191.5" y="-589.2" font-family="Sans" font-size="11.00">Rechnung 2026&#45;014 …</text>
 </g>
-<!-- doctype -->
+<!-- verh -->
+<g id="node5" class="node">
+<title>verh</title>
+<path fill="#dff3e6" stroke="#2e8b57" stroke-width="1.2" d="M718.5,-380C718.5,-380 674.5,-380 674.5,-380 668.5,-380 662.5,-374 662.5,-368 662.5,-368 662.5,-356 662.5,-356 662.5,-350 668.5,-344 674.5,-344 674.5,-344 718.5,-344 718.5,-344 724.5,-344 730.5,-350 730.5,-356 730.5,-356 730.5,-368 730.5,-368 730.5,-374 724.5,-380 718.5,-380"/>
+<text text-anchor="middle" x="696.5" y="-365.2" font-family="Sans" font-size="11.00">Verhältnis</text>
+<text text-anchor="middle" x="696.5" y="-353.2" font-family="Sans" font-size="11.00">von … bis</text>
+</g>
+<!-- inst&#45;&gt;verh -->
+<g id="edge9" class="edge">
+<title>inst&#45;&gt;verh</title>
+<path fill="none" stroke="#555555" d="M375.53,-574C378.05,-573.03 380.54,-572.03 383,-571 383.76,-570.68 384.5,-570.37 385.25,-570.05"/>
+<polygon fill="#555555" stroke="#555555" points="386.82,-573.18 394.61,-566 384.04,-566.76 386.82,-573.18"/>
+<text text-anchor="middle" x="477.5" y="-561" font-family="Sans" font-size="10.00" fill="#333333">ist Instanz von</text>
+</g>
+<!-- traeger -->
 <g id="node2" class="node">
-<title>doctype</title>
-<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1510.5,-347C1510.5,-347 1289.5,-347 1289.5,-347 1283.5,-347 1277.5,-341 1277.5,-335 1277.5,-335 1277.5,-323 1277.5,-323 1277.5,-317 1283.5,-311 1289.5,-311 1289.5,-311 1510.5,-311 1510.5,-311 1516.5,-311 1522.5,-317 1522.5,-323 1522.5,-323 1522.5,-335 1522.5,-335 1522.5,-341 1516.5,-347 1510.5,-347"/>
-<text text-anchor="middle" x="1400" y="-332.2" font-family="Sans" font-size="11.00">Dokumenttyp</text>
-<text text-anchor="middle" x="1400" y="-320.2" font-family="Sans" font-size="11.00">Rechnung, Bescheid, Versicherungsschein …</text>
+<title>traeger</title>
+<path fill="#dff3e6" stroke="#2e8b57" stroke-width="1.2" d="M1636,-411C1636,-411 1478,-411 1478,-411 1472,-411 1466,-405 1466,-399 1466,-399 1466,-379 1466,-379 1466,-373 1472,-367 1478,-367 1478,-367 1636,-367 1636,-367 1642,-367 1648,-373 1648,-379 1648,-379 1648,-399 1648,-399 1648,-405 1642,-411 1636,-411"/>
+<text text-anchor="middle" x="1557" y="-398.2" font-family="Sans" font-size="11.00">Rechtsträger</text>
+<text text-anchor="middle" x="1557" y="-386.2" font-family="Sans" font-size="11.00">natürliche Person | Gesellschaft</text>
+<text text-anchor="middle" x="1557" y="-374.2" font-family="Sans" font-size="11.00">(Haushalt bündelt Personen)</text>
+</g>
+<!-- leistung -->
+<g id="node6" class="node">
+<title>leistung</title>
+<path fill="#dff3e6" stroke="#2e8b57" stroke-width="1.2" d="M2033.5,-449C2033.5,-449 1890.5,-449 1890.5,-449 1884.5,-449 1878.5,-443 1878.5,-437 1878.5,-437 1878.5,-417 1878.5,-417 1878.5,-411 1884.5,-405 1890.5,-405 1890.5,-405 2033.5,-405 2033.5,-405 2039.5,-405 2045.5,-411 2045.5,-417 2045.5,-417 2045.5,-437 2045.5,-437 2045.5,-443 2039.5,-449 2033.5,-449"/>
+<text text-anchor="middle" x="1962" y="-436.2" font-family="Sans" font-size="11.00">Leistung</text>
+<text text-anchor="middle" x="1962" y="-424.2" font-family="Sans" font-size="11.00">Pflicht ↔ Anspruch</text>
+<text text-anchor="middle" x="1962" y="-412.2" font-family="Sans" font-size="11.00">fällig, Betrag, wiederkehrend</text>
+</g>
+<!-- traeger&#45;&gt;leistung -->
+<g id="edge20" class="edge">
+<title>traeger&#45;&gt;leistung</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M1648.19,-397.5C1713.74,-403.68 1802.18,-412.02 1868.3,-418.26"/>
+<polygon fill="#555555" stroke="#555555" points="1868.02,-421.75 1878.3,-419.2 1868.67,-414.78 1868.02,-421.75"/>
+<text text-anchor="middle" x="1762.5" y="-425" font-family="Sans" font-size="10.00" fill="#333333">Merkmal löst aus</text>
+<text text-anchor="middle" x="1762.5" y="-414" font-family="Sans" font-size="10.00" fill="#333333">(USt&#45;VA)</text>
+</g>
+<!-- akteur -->
+<g id="node3" class="node">
+<title>akteur</title>
+<path fill="#dff3e6" stroke="#2e8b57" stroke-width="1.2" d="M2368,-342C2368,-342 2222,-342 2222,-342 2216,-342 2210,-336 2210,-330 2210,-330 2210,-318 2210,-318 2210,-312 2216,-306 2222,-306 2222,-306 2368,-306 2368,-306 2374,-306 2380,-312 2380,-318 2380,-318 2380,-330 2380,-330 2380,-336 2374,-342 2368,-342"/>
+<text text-anchor="middle" x="2295" y="-327.2" font-family="Sans" font-size="11.00">Akteur (Gegenseite)</text>
+<text text-anchor="middle" x="2295" y="-315.2" font-family="Sans" font-size="11.00">Zoll, Versicherer X, Kunde K …</text>
+</g>
+<!-- gegenstand -->
+<g id="node4" class="node">
+<title>gegenstand</title>
+<path fill="#dff3e6" stroke="#2e8b57" stroke-width="1.2" d="M1193,-458C1193,-458 1041,-458 1041,-458 1035,-458 1029,-452 1029,-446 1029,-446 1029,-434 1029,-434 1029,-428 1035,-422 1041,-422 1041,-422 1193,-422 1193,-422 1199,-422 1205,-428 1205,-434 1205,-434 1205,-446 1205,-446 1205,-452 1199,-458 1193,-458"/>
+<text text-anchor="middle" x="1117" y="-443.2" font-family="Sans" font-size="11.00">Gegenstand</text>
+<text text-anchor="middle" x="1117" y="-431.2" font-family="Sans" font-size="11.00">Verwendung: Anteil + Zeitraum</text>
+</g>
+<!-- gegenstand&#45;&gt;traeger -->
+<g id="edge18" class="edge">
+<title>gegenstand&#45;&gt;traeger</title>
+<path fill="none" stroke="#555555" d="M1205.06,-429.86C1277.28,-421.45 1380.03,-409.49 1455.7,-400.68"/>
+<polygon fill="#555555" stroke="#555555" points="1456.19,-404.15 1465.72,-399.51 1455.38,-397.19 1456.19,-404.15"/>
+<text text-anchor="middle" x="1337" y="-423" font-family="Sans" font-size="10.00" fill="#333333">gehört</text>
+</g>
+<!-- gegenstand&#45;&gt;leistung -->
+<g id="edge19" class="edge">
+<title>gegenstand&#45;&gt;leistung</title>
+<path fill="none" stroke="#555555" d="M1205.22,-441.59C1335.26,-443.54 1587.65,-445.72 1802,-438 1823.37,-437.23 1846.32,-435.92 1867.95,-434.47"/>
+<polygon fill="#555555" stroke="#555555" points="1868.38,-437.95 1878.12,-433.78 1867.9,-430.97 1868.38,-437.95"/>
+<text text-anchor="middle" x="1557" y="-446" font-family="Sans" font-size="10.00" fill="#333333">verlangt (HU, Wartung)</text>
+</g>
+<!-- verh&#45;&gt;traeger -->
+<g id="edge11" class="edge">
+<title>verh&#45;&gt;traeger</title>
+<path fill="none" stroke="#555555" d="M730.63,-363.04C850.28,-366.81 1263.18,-379.79 1455.7,-385.85"/>
+<polygon fill="#555555" stroke="#555555" points="1455.72,-389.35 1465.82,-386.16 1455.94,-382.35 1455.72,-389.35"/>
+<text text-anchor="middle" x="1117" y="-382" font-family="Sans" font-size="10.00" fill="#333333">Partei</text>
+</g>
+<!-- verh&#45;&gt;akteur -->
+<g id="edge12" class="edge">
+<title>verh&#45;&gt;akteur</title>
+<path fill="none" stroke="#555555" d="M730.78,-358.38C760.85,-355.22 806.34,-350.73 846,-348 907.25,-343.78 922.64,-344.03 984,-342 1439.38,-326.93 1984.21,-324.42 2199.67,-324.05"/>
+<polygon fill="#555555" stroke="#555555" points="2199.69,-327.55 2209.68,-324.03 2199.68,-320.55 2199.69,-327.55"/>
+<text text-anchor="middle" x="1557" y="-334" font-family="Sans" font-size="10.00" fill="#333333">Gegenpartei</text>
+</g>
+<!-- verh&#45;&gt;gegenstand -->
+<g id="edge13" class="edge">
+<title>verh&#45;&gt;gegenstand</title>
+<path fill="none" stroke="#555555" d="M730.5,-368.58C760.58,-374.54 806.25,-383.51 846,-391 903.17,-401.77 967.23,-413.41 1018.6,-422.65"/>
+<polygon fill="#555555" stroke="#555555" points="1018.24,-426.14 1028.7,-424.46 1019.48,-419.25 1018.24,-426.14"/>
+<text text-anchor="middle" x="898.5" y="-413" font-family="Sans" font-size="10.00" fill="#333333">betrifft / sichert ab</text>
+</g>
+<!-- verh&#45;&gt;leistung -->
+<g id="edge14" class="edge">
+<title>verh&#45;&gt;leistung</title>
+<path fill="none" stroke="#555555" d="M730.51,-360.48C855.76,-355.01 1313.52,-337.56 1690,-356 1739.96,-358.45 1753.29,-355.63 1802,-367 1836.48,-375.05 1873.58,-388.74 1903.26,-401.01"/>
+<polygon fill="#555555" stroke="#555555" points="1902.04,-404.3 1912.62,-404.94 1904.75,-397.84 1902.04,-404.3"/>
+<text text-anchor="middle" x="1337" y="-351" font-family="Sans" font-size="10.00" fill="#333333">begründet</text>
 </g>
 <!-- frist -->
 <g id="node7" class="node">
 <title>frist</title>
-<path fill="#dff3e6" stroke="#2e8b57" stroke-width="1.2" d="M1515.5,-138C1515.5,-138 1284.5,-138 1284.5,-138 1278.5,-138 1272.5,-132 1272.5,-126 1272.5,-126 1272.5,-106 1272.5,-106 1272.5,-100 1278.5,-94 1284.5,-94 1284.5,-94 1515.5,-94 1515.5,-94 1521.5,-94 1527.5,-100 1527.5,-106 1527.5,-106 1527.5,-126 1527.5,-126 1527.5,-132 1521.5,-138 1515.5,-138"/>
-<text text-anchor="middle" x="1400" y="-125.2" font-family="Sans" font-size="11.00">Frist&#45; &amp; Pflichtarten</text>
-<text text-anchor="middle" x="1400" y="-113.2" font-family="Sans" font-size="11.00">Kündigungsfrist, Einspruchsfrist, Zahlungsziel,</text>
-<text text-anchor="middle" x="1400" y="-101.2" font-family="Sans" font-size="11.00">wiederkehrend: TÜV, Inspektion, Beitrag …</text>
+<path fill="#dff3e6" stroke="#2e8b57" stroke-width="1.2" d="M1177.5,-297C1177.5,-297 1056.5,-297 1056.5,-297 1050.5,-297 1044.5,-291 1044.5,-285 1044.5,-285 1044.5,-265 1044.5,-265 1044.5,-259 1050.5,-253 1056.5,-253 1056.5,-253 1177.5,-253 1177.5,-253 1183.5,-253 1189.5,-259 1189.5,-265 1189.5,-265 1189.5,-285 1189.5,-285 1189.5,-291 1183.5,-297 1177.5,-297"/>
+<text text-anchor="middle" x="1117" y="-284.2" font-family="Sans" font-size="11.00">Gestaltungsfrist</text>
+<text text-anchor="middle" x="1117" y="-272.2" font-family="Sans" font-size="11.00">Kündigen, Widerrufen,</text>
+<text text-anchor="middle" x="1117" y="-260.2" font-family="Sans" font-size="11.00">Einspruch einlegen bis …</text>
 </g>
-<!-- doctype&#45;&gt;frist -->
-<g id="edge3" class="edge">
-<title>doctype&#45;&gt;frist</title>
-<path fill="none" stroke="#555555" d="M1277.47,-320.72C1220.79,-309.75 1159.12,-285.9 1127.5,-235 1088.94,-172.93 1176.33,-143.12 1262.17,-128.87"/>
-<polygon fill="#555555" stroke="#555555" points="1262.76,-132.32 1272.08,-127.29 1261.66,-125.41 1262.76,-132.32"/>
-<text text-anchor="middle" x="1151.5" y="-227" font-family="Sans" font-size="10.00" fill="#333333">löst aus</text>
-<text text-anchor="middle" x="1151.5" y="-216" font-family="Sans" font-size="10.00" fill="#333333">(Bescheid → Einspruchsfrist)</text>
+<!-- verh&#45;&gt;frist -->
+<g id="edge15" class="edge">
+<title>verh&#45;&gt;frist</title>
+<path fill="none" stroke="#555555" d="M730.55,-345.81C760.08,-332.09 804.91,-313.09 846,-303 908.02,-287.77 980.04,-280.82 1034.09,-277.65"/>
+<polygon fill="#555555" stroke="#555555" points="1034.52,-281.13 1044.31,-277.08 1034.13,-274.14 1034.52,-281.13"/>
+<text text-anchor="middle" x="898.5" y="-306" font-family="Sans" font-size="10.00" fill="#333333">eröffnet</text>
 </g>
-<!-- party -->
-<g id="node3" class="node">
-<title>party</title>
-<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1484.5,-408C1484.5,-408 1315.5,-408 1315.5,-408 1309.5,-408 1303.5,-402 1303.5,-396 1303.5,-396 1303.5,-384 1303.5,-384 1303.5,-378 1309.5,-372 1315.5,-372 1315.5,-372 1484.5,-372 1484.5,-372 1490.5,-372 1496.5,-378 1496.5,-384 1496.5,-384 1496.5,-396 1496.5,-396 1496.5,-402 1490.5,-408 1484.5,-408"/>
-<text text-anchor="middle" x="1400" y="-393.2" font-family="Sans" font-size="11.00">Gegenpartei</text>
-<text text-anchor="middle" x="1400" y="-381.2" font-family="Sans" font-size="11.00">Behörde, Versicherer, Vermieter …</text>
+<!-- a_verh -->
+<g id="node12" class="node">
+<title>a_verh</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1238,-208C1238,-208 996,-208 996,-208 990,-208 984,-202 984,-196 984,-196 984,-152 984,-152 984,-146 990,-140 996,-140 996,-140 1238,-140 1238,-140 1244,-140 1250,-146 1250,-152 1250,-152 1250,-196 1250,-196 1250,-202 1244,-208 1238,-208"/>
+<text text-anchor="middle" x="1117" y="-195.2" font-family="Sans" font-size="11.00">Verhältnisarten</text>
+<text text-anchor="middle" x="1117" y="-183.2" font-family="Sans" font-size="11.00">gegliedert nach Gegenstand: Wohnen, Mobilität,</text>
+<text text-anchor="middle" x="1117" y="-171.2" font-family="Sans" font-size="11.00">Absicherung, Arbeit, Geld, Kunden …</text>
+<text text-anchor="middle" x="1117" y="-159.2" font-family="Sans" font-size="11.00">Merkmal Rechtsgrund: Vertrag, Mitgliedschaft,</text>
+<text text-anchor="middle" x="1117" y="-147.2" font-family="Sans" font-size="11.00">Gesetz, Verwaltungsakt</text>
 </g>
-<!-- steuer -->
-<g id="node4" class="node">
-<title>steuer</title>
-<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1485.5,-286C1485.5,-286 1314.5,-286 1314.5,-286 1308.5,-286 1302.5,-280 1302.5,-274 1302.5,-274 1302.5,-262 1302.5,-262 1302.5,-256 1308.5,-250 1314.5,-250 1314.5,-250 1485.5,-250 1485.5,-250 1491.5,-250 1497.5,-256 1497.5,-262 1497.5,-262 1497.5,-274 1497.5,-274 1497.5,-280 1491.5,-286 1485.5,-286"/>
-<text text-anchor="middle" x="1400" y="-271.2" font-family="Sans" font-size="11.00">Steuerbezug</text>
-<text text-anchor="middle" x="1400" y="-259.2" font-family="Sans" font-size="11.00">Anlage N, SKR03&#45;Konto … (geplant)</text>
+<!-- verh&#45;&gt;a_verh -->
+<g id="edge10" class="edge">
+<title>verh&#45;&gt;a_verh</title>
+<path fill="none" stroke="#555555" d="M898.8,-245C902.27,-243.55 905.75,-242.13 909.24,-240.71"/>
+<polygon fill="#555555" stroke="#555555" points="910.55,-243.96 918.54,-237 907.95,-237.46 910.55,-243.96"/>
+<text text-anchor="middle" x="898.5" y="-272" font-family="Sans" font-size="10.00" fill="#333333">jede Instanz: hat Art →</text>
 </g>
-<!-- status -->
-<g id="node5" class="node">
-<title>status</title>
-<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1496.5,-225C1496.5,-225 1303.5,-225 1303.5,-225 1297.5,-225 1291.5,-219 1291.5,-213 1291.5,-213 1291.5,-201 1291.5,-201 1291.5,-195 1297.5,-189 1303.5,-189 1303.5,-189 1496.5,-189 1496.5,-189 1502.5,-189 1508.5,-195 1508.5,-201 1508.5,-201 1508.5,-213 1508.5,-213 1508.5,-219 1502.5,-225 1496.5,-225"/>
-<text text-anchor="middle" x="1400" y="-210.2" font-family="Sans" font-size="11.00">Status &amp; Aufbewahrung</text>
-<text text-anchor="middle" x="1400" y="-198.2" font-family="Sans" font-size="11.00">aktiv, erledigt, Frist 8/10 Jahre (geplant)</text>
+<!-- leistung&#45;&gt;traeger -->
+<g id="edge16" class="edge">
+<title>leistung&#45;&gt;traeger</title>
+<path fill="none" stroke="#555555" d="M1904.19,-404.96C1874.28,-394.53 1836.7,-383.23 1802,-378 1755.12,-370.94 1702.66,-372.14 1658.42,-375.74"/>
+<polygon fill="#555555" stroke="#555555" points="1657.9,-372.27 1648.24,-376.62 1658.51,-379.25 1657.9,-372.27"/>
+<text text-anchor="middle" x="1762.5" y="-392" font-family="Sans" font-size="10.00" fill="#333333">Schuldner oder</text>
+<text text-anchor="middle" x="1762.5" y="-381" font-family="Sans" font-size="10.00" fill="#333333">Gläubiger</text>
 </g>
-<!-- vertrag -->
-<g id="node6" class="node">
-<title>vertrag</title>
-<path fill="#dff3e6" stroke="#2e8b57" stroke-width="1.2" d="M1025,-144C1025,-144 712,-144 712,-144 706,-144 700,-138 700,-132 700,-132 700,-100 700,-100 700,-94 706,-88 712,-88 712,-88 1025,-88 1025,-88 1031,-88 1037,-94 1037,-100 1037,-100 1037,-132 1037,-132 1037,-138 1031,-144 1025,-144"/>
-<text text-anchor="middle" x="868.5" y="-131.2" font-family="Sans" font-size="11.00">Verhältnisarten</text>
-<text text-anchor="middle" x="868.5" y="-119.2" font-family="Sans" font-size="11.00">Vertrag: Miete, Kfz&#45;Versicherung, Mobilfunk, Kundenauftrag …</text>
-<text text-anchor="middle" x="868.5" y="-107.2" font-family="Sans" font-size="11.00">Mitgliedschaft: Verein, Gewerkschaft, Kammer …</text>
-<text text-anchor="middle" x="868.5" y="-95.2" font-family="Sans" font-size="11.00">gesetzlich: Krankenkasse, Rundfunkbeitrag, Kfz&#45;Steuer …</text>
-</g>
-<!-- vertrag&#45;&gt;bereich -->
-<g id="edge1" class="edge">
-<title>vertrag&#45;&gt;bereich</title>
-<path fill="none" stroke="#555555" d="M884.19,-144.03C913.47,-197.11 984.37,-312.42 1077,-373 1081.58,-376 1193.14,-406.17 1283.67,-430.36"/>
-<polygon fill="#555555" stroke="#555555" points="1282.91,-433.78 1293.47,-432.98 1284.72,-427.01 1282.91,-433.78"/>
-<text text-anchor="middle" x="1151.5" y="-416" font-family="Sans" font-size="10.00" fill="#333333">gehört meist zu</text>
-</g>
-<!-- vertrag&#45;&gt;party -->
-<g id="edge4" class="edge">
-<title>vertrag&#45;&gt;party</title>
-<path fill="none" stroke="#555555" d="M904.54,-144.17C969.83,-195.21 1116.27,-302.96 1257,-360 1268.52,-364.67 1280.87,-368.65 1293.3,-372.04"/>
-<polygon fill="#555555" stroke="#555555" points="1292.72,-375.5 1303.27,-374.63 1294.48,-368.73 1292.72,-375.5"/>
-<text text-anchor="middle" x="1151.5" y="-359" font-family="Sans" font-size="10.00" fill="#333333">mit Gegenpartei&#45;Art</text>
-<text text-anchor="middle" x="1151.5" y="-348" font-family="Sans" font-size="10.00" fill="#333333">(Versicherer, Verein, Kammer …)</text>
-</g>
-<!-- vertrag&#45;&gt;frist -->
-<g id="edge2" class="edge">
-<title>vertrag&#45;&gt;frist</title>
-<path fill="none" stroke="#555555" d="M1037.04,-116C1109.67,-116 1193.63,-116 1262.39,-116"/>
-<polygon fill="#555555" stroke="#555555" points="1262.42,-119.5 1272.42,-116 1262.42,-112.5 1262.42,-119.5"/>
-<text text-anchor="middle" x="1151.5" y="-119" font-family="Sans" font-size="10.00" fill="#333333">hat</text>
-</g>
-<!-- gegenstand -->
-<g id="node8" class="node">
-<title>gegenstand</title>
-<path fill="#dff3e6" stroke="#2e8b57" stroke-width="1.2" d="M516,-85C516,-85 325,-85 325,-85 319,-85 313,-79 313,-73 313,-73 313,-61 313,-61 313,-55 319,-49 325,-49 325,-49 516,-49 516,-49 522,-49 528,-55 528,-61 528,-61 528,-73 528,-73 528,-79 522,-85 516,-85"/>
-<text text-anchor="middle" x="420.5" y="-70.2" font-family="Sans" font-size="11.00">Gegenstandsarten</text>
-<text text-anchor="middle" x="420.5" y="-58.2" font-family="Sans" font-size="11.00">Fahrzeug, Wohnung, Gerät, Ausweis …</text>
-</g>
-<!-- gegenstand&#45;&gt;vertrag -->
-<g id="edge5" class="edge">
-<title>gegenstand&#45;&gt;vertrag</title>
-<path fill="none" stroke="#555555" d="M528.04,-78.71C576.44,-84.02 635.01,-90.46 689.77,-96.47"/>
-<polygon fill="#555555" stroke="#555555" points="689.62,-99.98 699.95,-97.59 690.39,-93.02 689.62,-99.98"/>
-<text text-anchor="middle" x="614" y="-106" font-family="Sans" font-size="10.00" fill="#333333">abgesichert durch /</text>
-<text text-anchor="middle" x="614" y="-95" font-family="Sans" font-size="10.00" fill="#333333">löst aus (Kfz&#45;Steuer)</text>
-</g>
-<!-- gegenstand&#45;&gt;frist -->
-<g id="edge6" class="edge">
-<title>gegenstand&#45;&gt;frist</title>
-<path fill="none" stroke="#555555" d="M528.25,-60.85C580.08,-58.16 643.26,-55.32 700,-54 849.74,-50.51 887.76,-41.31 1037,-54 1121.8,-61.21 1216.58,-77.75 1287.88,-91.94"/>
-<polygon fill="#555555" stroke="#555555" points="1287.29,-95.39 1297.78,-93.93 1288.66,-88.53 1287.29,-95.39"/>
-<text text-anchor="middle" x="868.5" y="-68" font-family="Sans" font-size="10.00" fill="#333333">hat</text>
-<text text-anchor="middle" x="868.5" y="-57" font-family="Sans" font-size="10.00" fill="#333333">(TÜV, Garantie, Ablauf)</text>
+<!-- leistung&#45;&gt;akteur -->
+<g id="edge17" class="edge">
+<title>leistung&#45;&gt;akteur</title>
+<path fill="none" stroke="#555555" d="M2034.01,-404.9C2090.9,-387.2 2170.21,-362.52 2226.23,-345.09"/>
+<polygon fill="#555555" stroke="#555555" points="2227.55,-348.34 2236.06,-342.03 2225.47,-341.66 2227.55,-348.34"/>
+<text text-anchor="middle" x="2149.5" y="-378" font-family="Sans" font-size="10.00" fill="#333333">Gegenseite</text>
 </g>
 <!-- vorgang -->
-<g id="node9" class="node">
+<g id="node8" class="node">
 <title>vorgang</title>
-<path fill="#f0f0f0" stroke="#999999" stroke-width="1.2" stroke-dasharray="5,2" d="M187,-89C187,-89 28,-89 28,-89 22,-89 16,-83 16,-77 16,-77 16,-57 16,-57 16,-51 22,-45 28,-45 28,-45 187,-45 187,-45 193,-45 199,-51 199,-57 199,-57 199,-77 199,-77 199,-83 193,-89 187,-89"/>
-<text text-anchor="middle" x="107.5" y="-76.2" font-family="Sans" font-size="11.00">Vorgangsarten</text>
-<text text-anchor="middle" x="107.5" y="-64.2" font-family="Sans" font-size="11.00">Reparatur, Umzug, Schadensfall,</text>
-<text text-anchor="middle" x="107.5" y="-52.2" font-family="Sans" font-size="11.00">Steuererklärung …</text>
-</g>
-<!-- vorgang&#45;&gt;bereich -->
-<g id="edge7" class="edge">
-<title>vorgang&#45;&gt;bereich</title>
-<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M142.17,-89.04C180.45,-113.4 245.37,-152.68 305,-179 634.95,-324.61 723.98,-355.19 1077,-429 1134.84,-441.09 1199.51,-448.65 1255.63,-453.36"/>
-<polygon fill="#555555" stroke="#555555" points="1255.39,-456.85 1265.65,-454.18 1255.96,-449.87 1255.39,-456.85"/>
-<text text-anchor="middle" x="614" y="-325" font-family="Sans" font-size="10.00" fill="#333333">betrifft</text>
-</g>
-<!-- vorgang&#45;&gt;frist -->
-<g id="edge8" class="edge">
-<title>vorgang&#45;&gt;frist</title>
-<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M199.15,-50.23C232.33,-44.86 270.24,-39.64 305,-37 629.41,-12.38 711.84,-30.25 1037,-41 1121.1,-43.78 1143.64,-34.77 1226,-52 1265.8,-60.33 1308.67,-76.14 1341.79,-89.96"/>
-<polygon fill="#555555" stroke="#555555" points="1340.72,-93.31 1351.29,-93.98 1343.45,-86.86 1340.72,-93.31"/>
-<text text-anchor="middle" x="614" y="-28" font-family="Sans" font-size="10.00" fill="#333333">hat</text>
+<path fill="#dff3e6" stroke="#2e8b57" stroke-width="1.2" d="M717,-473C717,-473 676,-473 676,-473 670,-473 664,-467 664,-461 664,-461 664,-449 664,-449 664,-443 670,-437 676,-437 676,-437 717,-437 717,-437 723,-437 729,-443 729,-449 729,-449 729,-461 729,-461 729,-467 723,-473 717,-473"/>
+<text text-anchor="middle" x="696.5" y="-458.2" font-family="Sans" font-size="11.00">Vorgang</text>
+<text text-anchor="middle" x="696.5" y="-446.2" font-family="Sans" font-size="11.00">von … bis</text>
 </g>
 <!-- vorgang&#45;&gt;gegenstand -->
-<g id="edge9" class="edge">
+<g id="edge21" class="edge">
 <title>vorgang&#45;&gt;gegenstand</title>
-<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M199.29,-67C231.68,-67 268.63,-67 302.89,-67"/>
-<polygon fill="#555555" stroke="#555555" points="302.95,-70.5 312.95,-67 302.95,-63.5 302.95,-70.5"/>
-<text text-anchor="middle" x="256" y="-70" font-family="Sans" font-size="10.00" fill="#333333">betrifft</text>
+<path fill="none" stroke="#555555" d="M729.3,-453.86C790.22,-451.68 925.59,-446.82 1018.84,-443.48"/>
+<polygon fill="#555555" stroke="#555555" points="1018.99,-446.98 1028.86,-443.12 1018.74,-439.98 1018.99,-446.98"/>
+<text text-anchor="middle" x="898.5" y="-452" font-family="Sans" font-size="10.00" fill="#333333">betrifft</text>
 </g>
+<!-- vorgang&#45;&gt;leistung -->
+<g id="edge22" class="edge">
+<title>vorgang&#45;&gt;leistung</title>
+<path fill="none" stroke="#555555" d="M729.06,-457.48C759.1,-459.75 805.61,-463.06 846,-465 907.29,-467.95 922.65,-468.11 984,-469 1297.78,-473.55 1376.96,-480.99 1690,-459 1749.6,-454.81 1816.25,-446.98 1868.54,-440.12"/>
+<polygon fill="#555555" stroke="#555555" points="1869.01,-443.59 1878.47,-438.8 1868.09,-436.65 1869.01,-443.59"/>
+<text text-anchor="middle" x="1337" y="-476" font-family="Sans" font-size="10.00" fill="#333333">begründet (Erstattung)</text>
+</g>
+<!-- dok -->
+<g id="node9" class="node">
+<title>dok</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M261.5,-423C261.5,-423 121.5,-423 121.5,-423 115.5,-423 109.5,-417 109.5,-411 109.5,-411 109.5,-379 109.5,-379 109.5,-373 115.5,-367 121.5,-367 121.5,-367 261.5,-367 261.5,-367 267.5,-367 273.5,-373 273.5,-379 273.5,-379 273.5,-411 273.5,-411 273.5,-417 267.5,-423 261.5,-423"/>
+<text text-anchor="middle" x="191.5" y="-410.2" font-family="Sans" font-size="11.00">Dokument</text>
+<text text-anchor="middle" x="191.5" y="-398.2" font-family="Sans" font-size="11.00">Belegdatum, Zeitraum,</text>
+<text text-anchor="middle" x="191.5" y="-386.2" font-family="Sans" font-size="11.00">Ablageort (genau einer),</text>
+<text text-anchor="middle" x="191.5" y="-374.2" font-family="Sans" font-size="11.00">Aufbewahren bis (abgeleitet)</text>
+</g>
+<!-- dok&#45;&gt;verh -->
+<g id="edge23" class="edge">
+<title>dok&#45;&gt;verh</title>
+<path fill="none" stroke="#2e8b57" d="M273.59,-389.68C381.39,-382.61 568.02,-370.36 652.16,-364.84"/>
+<polygon fill="#2e8b57" stroke="#2e8b57" points="652.63,-368.32 662.38,-364.17 652.17,-361.34 652.63,-368.32"/>
+<text text-anchor="middle" x="477.5" y="-383" font-family="Sans" font-size="10.00" fill="#2e8b57">begründet / ändert / beendet</text>
+</g>
+<!-- dok&#45;&gt;leistung -->
+<g id="edge24" class="edge">
+<title>dok&#45;&gt;leistung</title>
+<path fill="none" stroke="#3b6ea8" d="M257.01,-423.1C351.4,-461.59 533.52,-526 695.5,-526 695.5,-526 695.5,-526 1558,-526 1680.81,-526 1818.75,-482.11 1897.22,-452.77"/>
+<polygon fill="#3b6ea8" stroke="#3b6ea8" points="1898.84,-455.9 1906.95,-449.09 1896.36,-449.36 1898.84,-455.9"/>
+<text text-anchor="middle" x="1117" y="-529" font-family="Sans" font-size="10.00" fill="#3b6ea8">begründet / erfüllt</text>
+</g>
+<!-- dok&#45;&gt;frist -->
+<g id="edge25" class="edge">
+<title>dok&#45;&gt;frist</title>
+<path fill="none" stroke="#555555" d="M273.65,-375.92C396.59,-348.11 637.82,-297.8 846,-280 908.97,-274.61 980.5,-273.51 1034.1,-273.68"/>
+<polygon fill="#555555" stroke="#555555" points="1034.22,-277.18 1044.24,-273.73 1034.25,-270.18 1034.22,-277.18"/>
+<text text-anchor="middle" x="696.5" y="-318" font-family="Sans" font-size="10.00" fill="#333333">löst aus (Bescheid)</text>
+</g>
+<!-- dok&#45;&gt;vorgang -->
+<g id="edge26" class="edge">
+<title>dok&#45;&gt;vorgang</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M273.59,-404.67C382.05,-417.61 570.33,-440.07 653.71,-450.01"/>
+<polygon fill="#555555" stroke="#555555" points="653.47,-453.51 663.82,-451.22 654.3,-446.56 653.47,-453.51"/>
+<text text-anchor="middle" x="477.5" y="-440" font-family="Sans" font-size="10.00" fill="#333333">betrifft</text>
+</g>
+<!-- dok&#45;&gt;dok -->
+<g id="edge27" class="edge">
+<title>dok&#45;&gt;dok</title>
+<path fill="none" stroke="#555555" d="M138.43,-423.02C134.43,-434.89 152.12,-445 191.5,-445 219.19,-445 236.16,-440 242.4,-432.91"/>
+<polygon fill="#555555" stroke="#555555" points="245.84,-433.54 244.57,-423.02 239.01,-432.03 245.84,-433.54"/>
+<text text-anchor="middle" x="191.5" y="-459" font-family="Sans" font-size="10.00" fill="#333333">ersetzt / Nachtrag zu /</text>
+<text text-anchor="middle" x="191.5" y="-448" font-family="Sans" font-size="10.00" fill="#333333">Antwort auf</text>
+</g>
+<!-- a_bereich -->
+<g id="node10" class="node">
+<title>a_bereich</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M769,-192C769,-192 624,-192 624,-192 618,-192 612,-186 612,-180 612,-180 612,-168 612,-168 612,-162 618,-156 624,-156 624,-156 769,-156 769,-156 775,-156 781,-162 781,-168 781,-168 781,-180 781,-180 781,-186 775,-192 769,-192"/>
+<text text-anchor="middle" x="696.5" y="-177.2" font-family="Sans" font-size="11.00">Bereich (bestehend)</text>
+<text text-anchor="middle" x="696.5" y="-165.2" font-family="Sans" font-size="11.00">Wohnen, Mobilität, Kunden …</text>
+</g>
+<!-- a_bereich&#45;&gt;a_verh -->
+<!-- a_doc -->
+<g id="node11" class="node">
+<title>a_doc</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M769.5,-130C769.5,-130 623.5,-130 623.5,-130 617.5,-130 611.5,-124 611.5,-118 611.5,-118 611.5,-106 611.5,-106 611.5,-100 617.5,-94 623.5,-94 623.5,-94 769.5,-94 769.5,-94 775.5,-94 781.5,-100 781.5,-106 781.5,-106 781.5,-118 781.5,-118 781.5,-124 775.5,-130 769.5,-130"/>
+<text text-anchor="middle" x="696.5" y="-115.2" font-family="Sans" font-size="11.00">Dokumenttyp (bestehend)</text>
+<text text-anchor="middle" x="696.5" y="-103.2" font-family="Sans" font-size="11.00">Rechnung, Bescheid, Police …</text>
+</g>
+<!-- a_gegen -->
+<g id="node15" class="node">
+<title>a_gegen</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1190,-118C1190,-118 1044,-118 1044,-118 1038,-118 1032,-112 1032,-106 1032,-106 1032,-94 1032,-94 1032,-88 1038,-82 1044,-82 1044,-82 1190,-82 1190,-82 1196,-82 1202,-88 1202,-94 1202,-94 1202,-106 1202,-106 1202,-112 1196,-118 1190,-118"/>
+<text text-anchor="middle" x="1117" y="-103.2" font-family="Sans" font-size="11.00">Gegenstandsarten</text>
+<text text-anchor="middle" x="1117" y="-91.2" font-family="Sans" font-size="11.00">Immobilie, Fahrzeug, Gerät …</text>
+</g>
+<!-- a_doc&#45;&gt;a_gegen -->
+<!-- a_leist -->
+<g id="node13" class="node">
+<title>a_leist</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1678,-196C1678,-196 1436,-196 1436,-196 1430,-196 1424,-190 1424,-184 1424,-184 1424,-164 1424,-164 1424,-158 1430,-152 1436,-152 1436,-152 1678,-152 1678,-152 1684,-152 1690,-158 1690,-164 1690,-164 1690,-184 1690,-184 1690,-190 1684,-196 1678,-196"/>
+<text text-anchor="middle" x="1557" y="-183.2" font-family="Sans" font-size="11.00">Leistungsarten</text>
+<text text-anchor="middle" x="1557" y="-171.2" font-family="Sans" font-size="11.00">Zahlung, Hauptuntersuchung, Meldung (USt&#45;VA),</text>
+<text text-anchor="middle" x="1557" y="-159.2" font-family="Sans" font-size="11.00">Gewährleistung, Erstattung …</text>
+</g>
+<!-- a_verh&#45;&gt;a_leist -->
+<!-- a_frist -->
+<g id="node14" class="node">
+<title>a_frist</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M2077,-192C2077,-192 1847,-192 1847,-192 1841,-192 1835,-186 1835,-180 1835,-180 1835,-168 1835,-168 1835,-162 1841,-156 1847,-156 1847,-156 2077,-156 2077,-156 2083,-156 2089,-162 2089,-168 2089,-168 2089,-180 2089,-180 2089,-186 2083,-192 2077,-192"/>
+<text text-anchor="middle" x="1962" y="-177.2" font-family="Sans" font-size="11.00">Fristarten</text>
+<text text-anchor="middle" x="1962" y="-165.2" font-family="Sans" font-size="11.00">Kündigung, Widerruf, Einspruch, Widerspruch</text>
+</g>
+<!-- a_leist&#45;&gt;a_frist -->
+<!-- a_vorg -->
+<g id="node16" class="node">
+<title>a_vorg</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1636.5,-126C1636.5,-126 1477.5,-126 1477.5,-126 1471.5,-126 1465.5,-120 1465.5,-114 1465.5,-114 1465.5,-94 1465.5,-94 1465.5,-88 1471.5,-82 1477.5,-82 1477.5,-82 1636.5,-82 1636.5,-82 1642.5,-82 1648.5,-88 1648.5,-94 1648.5,-94 1648.5,-114 1648.5,-114 1648.5,-120 1642.5,-126 1636.5,-126"/>
+<text text-anchor="middle" x="1557" y="-113.2" font-family="Sans" font-size="11.00">Vorgangsarten</text>
+<text text-anchor="middle" x="1557" y="-101.2" font-family="Sans" font-size="11.00">Schadensfall, Umzug, Reparatur,</text>
+<text text-anchor="middle" x="1557" y="-89.2" font-family="Sans" font-size="11.00">Steuererklärung …</text>
+</g>
+<!-- a_gegen&#45;&gt;a_vorg -->
+<!-- a_verw -->
+<g id="node17" class="node">
+<title>a_verw</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1642.5,-60C1642.5,-60 1471.5,-60 1471.5,-60 1465.5,-60 1459.5,-54 1459.5,-48 1459.5,-48 1459.5,-28 1459.5,-28 1459.5,-22 1465.5,-16 1471.5,-16 1471.5,-16 1642.5,-16 1642.5,-16 1648.5,-16 1654.5,-22 1654.5,-28 1654.5,-28 1654.5,-48 1654.5,-48 1654.5,-54 1648.5,-60 1642.5,-60"/>
+<text text-anchor="middle" x="1557" y="-47.2" font-family="Sans" font-size="11.00">Verwendungen</text>
+<text text-anchor="middle" x="1557" y="-35.2" font-family="Sans" font-size="11.00">privat, betrieblich, Vermietung …</text>
+<text text-anchor="middle" x="1557" y="-23.2" font-family="Sans" font-size="11.00">(ersetzt Privat/Geschäft als Ordner)</text>
+</g>
+<!-- a_steuer -->
+<g id="node20" class="node">
+<title>a_steuer</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" stroke-dasharray="5,2" d="M2052,-56C2052,-56 1872,-56 1872,-56 1866,-56 1860,-50 1860,-44 1860,-44 1860,-32 1860,-32 1860,-26 1866,-20 1872,-20 1872,-20 2052,-20 2052,-20 2058,-20 2064,-26 2064,-32 2064,-32 2064,-44 2064,-44 2064,-50 2058,-56 2052,-56"/>
+<text text-anchor="middle" x="1962" y="-35.2" font-family="Sans" font-size="11.00">Steuerbezug, Status (geplant, #4, #5)</text>
+</g>
+<!-- a_verw&#45;&gt;a_steuer -->
+<!-- a_akt -->
+<g id="node18" class="node">
+<title>a_akt</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M801,-72C801,-72 592,-72 592,-72 586,-72 580,-66 580,-60 580,-60 580,-28 580,-28 580,-22 586,-16 592,-16 592,-16 801,-16 801,-16 807,-16 813,-22 813,-28 813,-28 813,-60 813,-60 813,-66 807,-72 801,-72"/>
+<text text-anchor="middle" x="696.5" y="-59.2" font-family="Sans" font-size="11.00">Akteurskategorien</text>
+<text text-anchor="middle" x="696.5" y="-47.2" font-family="Sans" font-size="11.00">Behörde, Unternehmen, Privatperson,</text>
+<text text-anchor="middle" x="696.5" y="-35.2" font-family="Sans" font-size="11.00">Verein, Sozialversicherungsträger</text>
+<text text-anchor="middle" x="696.5" y="-23.2" font-family="Sans" font-size="11.00">(Rolle wie „Vermieter“ folgt aus Verhältnis)</text>
+</g>
+<!-- a_merk -->
+<g id="node19" class="node">
+<title>a_merk</title>
+<path fill="#dce8f7" stroke="#3b6ea8" stroke-width="1.2" d="M1217,-60C1217,-60 1017,-60 1017,-60 1011,-60 1005,-54 1005,-48 1005,-48 1005,-28 1005,-28 1005,-22 1011,-16 1017,-16 1017,-16 1217,-16 1217,-16 1223,-16 1229,-22 1229,-28 1229,-28 1229,-48 1229,-48 1229,-54 1223,-60 1217,-60"/>
+<text text-anchor="middle" x="1117" y="-47.2" font-family="Sans" font-size="11.00">Akteursmerkmale</text>
+<text text-anchor="middle" x="1117" y="-35.2" font-family="Sans" font-size="11.00">Gewerbe, Kaufmann, Kleinunternehmer,</text>
+<text text-anchor="middle" x="1117" y="-23.2" font-family="Sans" font-size="11.00">umsatzsteuerpflichtig, Arbeitgeber</text>
+</g>
+<!-- a_akt&#45;&gt;a_merk -->
+<!-- a_merk&#45;&gt;a_verw -->
 </g>
 </svg>
-<h2>2. Beispiel: dein Auto, wie der Agent es mit dem Modell anlegen würde</h2>
-<p>Das steht <b>nicht</b> im Repo, sondern beim Agenten. Jedes Dokument liegt weiter in genau einem Ordner; zusätzlich hängt es als Beleg an einem Ding. Die Frist (orange) ist das, was heute verloren gehen kann.</p>
-<svg width="1649pt" height="511pt"
- viewBox="0.00 0.00 1649.00 511.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 507)">
+<h2>2. Beispiel: ein gemischt genutztes Auto einer Einzelunternehmerin</h2>
+<p>Ein Rechtsträger, kein Ordner „Privat“ oder „Geschäft“. Dass das Auto zu 60 % betrieblich genutzt wird,
+steht am Gegenstand (Facette Verwendung). Pflichten und Ansprüche haben eine Richtung: wer schuldet wem.</p>
+<svg width="1515pt" height="591pt"
+ viewBox="0.00 0.00 1515.00 591.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 587)">
 <title>beispiel</title>
-<polygon fill="white" stroke="transparent" points="-4,4 -4,-507 1645,-507 1645,4 -4,4"/>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-587 1511,-587 1511,4 -4,4"/>
 <g id="clust1" class="cluster">
 <title>cluster_docs</title>
-<path fill="none" stroke="#3b6ea8" d="M12,-8C12,-8 296,-8 296,-8 302,-8 308,-14 308,-20 308,-20 308,-483 308,-483 308,-489 302,-495 296,-495 296,-495 12,-495 12,-495 6,-495 0,-489 0,-483 0,-483 0,-20 0,-20 0,-14 6,-8 12,-8"/>
-<text text-anchor="middle" x="154" y="-481.4" font-family="Sans" font-size="12.00" fill="#3b6ea8">Deine Dokumente (je eines in genau einem Ordner)</text>
+<path fill="none" stroke="#3b6ea8" d="M12,-8C12,-8 254,-8 254,-8 260,-8 266,-14 266,-20 266,-20 266,-555 266,-555 266,-561 260,-567 254,-567 254,-567 12,-567 12,-567 6,-567 0,-561 0,-555 0,-555 0,-20 0,-20 0,-14 6,-8 12,-8"/>
+<text text-anchor="middle" x="133" y="-553.4" font-family="Sans" font-size="12.00" fill="#3b6ea8">Dokumente (Pfad unter „Haushalt Beispiel“)</text>
 </g>
 <g id="clust2" class="cluster">
 <title>cluster_dinge</title>
-<path fill="none" stroke="#2e8b57" d="M414,-297C414,-297 1621,-297 1621,-297 1627,-297 1633,-303 1633,-309 1633,-309 1633,-474 1633,-474 1633,-480 1627,-486 1621,-486 1621,-486 414,-486 414,-486 408,-486 402,-480 402,-474 402,-474 402,-309 402,-309 402,-303 408,-297 414,-297"/>
-<text text-anchor="middle" x="1017.5" y="-472.4" font-family="Sans" font-size="12.00" fill="#2e8b57">Deine Dinge (legt der Agent an, nie im öffentlichen Repo)</text>
+<path fill="none" stroke="#2e8b57" d="M371,-229C371,-229 1487,-229 1487,-229 1493,-229 1499,-235 1499,-241 1499,-241 1499,-514 1499,-514 1499,-520 1493,-526 1487,-526 1487,-526 371,-526 371,-526 365,-526 359,-520 359,-514 359,-514 359,-241 359,-241 359,-235 365,-229 371,-229"/>
+<text text-anchor="middle" x="929" y="-512.4" font-family="Sans" font-size="12.00" fill="#2e8b57">Dinge (legt der Agent an, nie im öffentlichen Repo)</text>
 </g>
 <!-- d1 -->
 <g id="node1" class="node">
 <title>d1</title>
-<polygon fill="#ffffff" stroke="#3b6ea8" points="200.5,-292 101.5,-292 101.5,-256 206.5,-256 206.5,-286 200.5,-292"/>
-<polyline fill="none" stroke="#3b6ea8" points="200.5,-292 200.5,-286 "/>
-<polyline fill="none" stroke="#3b6ea8" points="206.5,-286 200.5,-286 "/>
-<text text-anchor="middle" x="154" y="-277.2" font-family="Sans" font-size="11.00">Kaufvertrag Auto</text>
-<text text-anchor="middle" x="154" y="-265.2" font-family="Sans" font-size="11.00">Ordner: Mobilität</text>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="201,-322 58,-322 58,-286 207,-286 207,-316 201,-322"/>
+<polyline fill="none" stroke="#3b6ea8" points="201,-322 201,-316 "/>
+<polyline fill="none" stroke="#3b6ea8" points="207,-316 201,-316 "/>
+<text text-anchor="middle" x="132.5" y="-307.2" font-family="Sans" font-size="11.00">Kaufvertrag Auto, 03/2024</text>
+<text text-anchor="middle" x="132.5" y="-295.2" font-family="Sans" font-size="11.00">Mobilität/Auto</text>
 </g>
 <!-- g1 -->
-<g id="node14" class="node">
+<g id="node12" class="node">
 <title>g1</title>
-<path fill="#dff3e6" stroke="#2e8b57" d="M1095.5,-359C1095.5,-359 1037.5,-359 1037.5,-359 1031.5,-359 1025.5,-353 1025.5,-347 1025.5,-347 1025.5,-335 1025.5,-335 1025.5,-329 1031.5,-323 1037.5,-323 1037.5,-323 1095.5,-323 1095.5,-323 1101.5,-323 1107.5,-329 1107.5,-335 1107.5,-335 1107.5,-347 1107.5,-347 1107.5,-353 1101.5,-359 1095.5,-359"/>
-<text text-anchor="middle" x="1066.5" y="-344.2" font-family="Sans" font-size="11.00">Gegenstand:</text>
-<text text-anchor="middle" x="1066.5" y="-332.2" font-family="Sans" font-size="11.00">unser Auto</text>
+<path fill="#dff3e6" stroke="#2e8b57" d="M857,-443C857,-443 720,-443 720,-443 714,-443 708,-437 708,-431 708,-431 708,-411 708,-411 708,-405 714,-399 720,-399 720,-399 857,-399 857,-399 863,-399 869,-405 869,-411 869,-411 869,-431 869,-431 869,-437 863,-443 857,-443"/>
+<text text-anchor="middle" x="788.5" y="-430.2" font-family="Sans" font-size="11.00">Gegenstand: unser Auto</text>
+<text text-anchor="middle" x="788.5" y="-418.2" font-family="Sans" font-size="11.00">Verwendung seit 2024:</text>
+<text text-anchor="middle" x="788.5" y="-406.2" font-family="Sans" font-size="11.00">60 % betrieblich, 40 % privat</text>
 </g>
 <!-- d1&#45;&gt;g1 -->
-<g id="edge4" class="edge">
+<g id="edge1" class="edge">
 <title>d1&#45;&gt;g1</title>
-<path fill="none" stroke="#555555" d="M206.51,-276.01C325.36,-280.91 627.93,-294.75 880,-318 925.93,-322.24 978.04,-328.86 1015.31,-333.91"/>
-<polygon fill="#555555" stroke="#555555" points="1015.03,-337.41 1025.41,-335.29 1015.98,-330.47 1015.03,-337.41"/>
-<text text-anchor="middle" x="631" y="-302" font-family="Sans" font-size="10.00">Beleg für</text>
+<path fill="none" stroke="#2e8b57" d="M207.14,-288.48C336.33,-263.1 596.61,-220.78 665,-276 705.68,-308.84 658.37,-351.74 694,-390 695.78,-391.92 697.69,-393.71 699.7,-395.4"/>
+<polygon fill="#2e8b57" stroke="#2e8b57" points="697.74,-398.31 707.89,-401.37 701.87,-392.65 697.74,-398.31"/>
+<text text-anchor="middle" x="448" y="-265" font-family="Sans" font-size="10.00" fill="#2e8b57">begründet Eigentum</text>
 </g>
 <!-- d2 -->
 <g id="node2" class="node">
 <title>d2</title>
-<polygon fill="#ffffff" stroke="#3b6ea8" points="223,-350 79,-350 79,-314 229,-314 229,-344 223,-350"/>
-<polyline fill="none" stroke="#3b6ea8" points="223,-350 223,-344 "/>
-<polyline fill="none" stroke="#3b6ea8" points="229,-344 223,-344 "/>
-<text text-anchor="middle" x="154" y="-335.2" font-family="Sans" font-size="11.00">Versicherungsschein 2026</text>
-<text text-anchor="middle" x="154" y="-323.2" font-family="Sans" font-size="11.00">Ordner: Mobilität</text>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="217.5,-376 41.5,-376 41.5,-340 223.5,-340 223.5,-370 217.5,-376"/>
+<polyline fill="none" stroke="#3b6ea8" points="217.5,-376 217.5,-370 "/>
+<polyline fill="none" stroke="#3b6ea8" points="223.5,-370 217.5,-370 "/>
+<text text-anchor="middle" x="132.5" y="-361.2" font-family="Sans" font-size="11.00">Versicherungsschein 2026</text>
+<text text-anchor="middle" x="132.5" y="-349.2" font-family="Sans" font-size="11.00">Mobilität/Auto/Kfz&#45;Versicherung</text>
 </g>
 <!-- v1 -->
-<g id="node9" class="node">
+<g id="node13" class="node">
 <title>v1</title>
-<path fill="#dff3e6" stroke="#2e8b57" d="M868,-365C868,-365 698,-365 698,-365 692,-365 686,-359 686,-353 686,-353 686,-341 686,-341 686,-335 692,-329 698,-329 698,-329 868,-329 868,-329 874,-329 880,-335 880,-341 880,-341 880,-353 880,-353 880,-359 874,-365 868,-365"/>
-<text text-anchor="middle" x="783" y="-350.2" font-family="Sans" font-size="11.00">Verhältnis (Vertrag):</text>
-<text text-anchor="middle" x="783" y="-338.2" font-family="Sans" font-size="11.00">Kfz&#45;Versicherung bei Versicherer X</text>
+<path fill="#dff3e6" stroke="#2e8b57" d="M517,-389C517,-389 379,-389 379,-389 373,-389 367,-383 367,-377 367,-377 367,-357 367,-357 367,-351 373,-345 379,-345 379,-345 517,-345 517,-345 523,-345 529,-351 529,-357 529,-357 529,-377 529,-377 529,-383 523,-389 517,-389"/>
+<text text-anchor="middle" x="448" y="-376.2" font-family="Sans" font-size="11.00">Verhältnis: Kfz&#45;Versicherung</text>
+<text text-anchor="middle" x="448" y="-364.2" font-family="Sans" font-size="11.00">Gegenpartei Versicherer X</text>
+<text text-anchor="middle" x="448" y="-352.2" font-family="Sans" font-size="11.00">(Rechtsgrund Vertrag)</text>
 </g>
 <!-- d2&#45;&gt;v1 -->
-<g id="edge5" class="edge">
+<g id="edge2" class="edge">
 <title>d2&#45;&gt;v1</title>
-<path fill="none" stroke="#555555" d="M229.15,-333.41C313.25,-335.05 454.5,-337.93 576,-341 608.36,-341.82 643.57,-342.81 675.57,-343.74"/>
-<polygon fill="#555555" stroke="#555555" points="675.75,-347.25 685.85,-344.05 675.95,-340.25 675.75,-347.25"/>
-<text text-anchor="middle" x="493" y="-344" font-family="Sans" font-size="10.00">Beleg für</text>
+<path fill="none" stroke="#2e8b57" d="M223.76,-360.59C265.53,-361.79 315.05,-363.21 356.81,-364.41"/>
+<polygon fill="#2e8b57" stroke="#2e8b57" points="356.88,-367.91 366.98,-364.7 357.08,-360.92 356.88,-367.91"/>
+<text text-anchor="middle" x="312.5" y="-366" font-family="Sans" font-size="10.00" fill="#2e8b57">begründet</text>
 </g>
 <!-- d3 -->
 <g id="node3" class="node">
 <title>d3</title>
-<polygon fill="#ffffff" stroke="#3b6ea8" points="216,-408 86,-408 86,-372 222,-372 222,-402 216,-408"/>
-<polyline fill="none" stroke="#3b6ea8" points="216,-408 216,-402 "/>
-<polyline fill="none" stroke="#3b6ea8" points="222,-402 216,-402 "/>
-<text text-anchor="middle" x="154" y="-393.2" font-family="Sans" font-size="11.00">Beitragsrechnung 2026</text>
-<text text-anchor="middle" x="154" y="-381.2" font-family="Sans" font-size="11.00">Ordner: Mobilität</text>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="231,-160 28,-160 28,-124 237,-124 237,-154 231,-160"/>
+<polyline fill="none" stroke="#3b6ea8" points="231,-160 231,-154 "/>
+<polyline fill="none" stroke="#3b6ea8" points="237,-154 231,-154 "/>
+<text text-anchor="middle" x="132.5" y="-145.2" font-family="Sans" font-size="11.00">Beitragsrechnung 2026</text>
+<text text-anchor="middle" x="132.5" y="-133.2" font-family="Sans" font-size="11.00">Mobilität/Auto/Kfz&#45;Versicherung/2026</text>
 </g>
-<!-- f2 -->
-<g id="node13" class="node">
-<title>f2</title>
-<path fill="#ffe1cc" stroke="#d2691e" d="M564,-399C564,-399 422,-399 422,-399 416,-399 410,-393 410,-387 410,-387 410,-375 410,-375 410,-369 416,-363 422,-363 422,-363 564,-363 564,-363 570,-363 576,-369 576,-375 576,-375 576,-387 576,-387 576,-393 570,-399 564,-399"/>
-<text text-anchor="middle" x="493" y="-384.2" font-family="Sans" font-size="11.00">Pflicht:</text>
-<text text-anchor="middle" x="493" y="-372.2" font-family="Sans" font-size="11.00">Beitrag zahlen bis 15.01.2027</text>
+<!-- p1 -->
+<g id="node17" class="node">
+<title>p1</title>
+<path fill="#ffe1cc" stroke="#d2691e" d="M871,-273C871,-273 706,-273 706,-273 700,-273 694,-267 694,-261 694,-261 694,-249 694,-249 694,-243 700,-237 706,-237 706,-237 871,-237 871,-237 877,-237 883,-243 883,-249 883,-249 883,-261 883,-261 883,-267 877,-273 871,-273"/>
+<text text-anchor="middle" x="788.5" y="-258.2" font-family="Sans" font-size="11.00">Pflicht: Beitrag 640 €</text>
+<text text-anchor="middle" x="788.5" y="-246.2" font-family="Sans" font-size="11.00">an Versicherer X, fällig 15.01.2027</text>
 </g>
-<!-- d3&#45;&gt;f2 -->
-<g id="edge6" class="edge">
-<title>d3&#45;&gt;f2</title>
-<path fill="none" stroke="#555555" d="M222.39,-388.2C273.2,-386.84 343.48,-384.97 399.54,-383.47"/>
-<polygon fill="#555555" stroke="#555555" points="399.94,-386.96 409.84,-383.19 399.75,-379.96 399.94,-386.96"/>
-<text text-anchor="middle" x="355" y="-388" font-family="Sans" font-size="10.00">Beleg für</text>
+<!-- d3&#45;&gt;p1 -->
+<g id="edge3" class="edge">
+<title>d3&#45;&gt;p1</title>
+<path fill="none" stroke="#2e8b57" d="M225.96,-123.93C334.94,-106.84 519.59,-91.27 665,-147 708,-163.48 745.75,-202.52 767.6,-228.86"/>
+<polygon fill="#2e8b57" stroke="#2e8b57" points="765.11,-231.35 774.12,-236.93 770.55,-226.95 765.11,-231.35"/>
+<text text-anchor="middle" x="448" y="-117" font-family="Sans" font-size="10.00" fill="#2e8b57">begründet</text>
 </g>
 <!-- d4 -->
 <g id="node4" class="node">
 <title>d4</title>
-<polygon fill="#ffffff" stroke="#3b6ea8" points="204,-466 98,-466 98,-430 210,-430 210,-460 204,-466"/>
-<polyline fill="none" stroke="#3b6ea8" points="204,-466 204,-460 "/>
-<polyline fill="none" stroke="#3b6ea8" points="210,-460 204,-460 "/>
-<text text-anchor="middle" x="154" y="-451.2" font-family="Sans" font-size="11.00">Schadensmeldung</text>
-<text text-anchor="middle" x="154" y="-439.2" font-family="Sans" font-size="11.00">Ordner: Mobilität</text>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="206.5,-430 52.5,-430 52.5,-394 212.5,-394 212.5,-424 206.5,-430"/>
+<polyline fill="none" stroke="#3b6ea8" points="206.5,-430 206.5,-424 "/>
+<polyline fill="none" stroke="#3b6ea8" points="212.5,-424 206.5,-424 "/>
+<text text-anchor="middle" x="132.5" y="-415.2" font-family="Sans" font-size="11.00">Schadensmeldung 03/2026</text>
+<text text-anchor="middle" x="132.5" y="-403.2" font-family="Sans" font-size="11.00">Mobilität/Auto/Parkschaden</text>
 </g>
 <!-- o1 -->
-<g id="node17" class="node">
+<g id="node16" class="node">
 <title>o1</title>
-<path fill="#f0f0f0" stroke="#999999" stroke-dasharray="5,2" d="M550,-457C550,-457 436,-457 436,-457 430,-457 424,-451 424,-445 424,-445 424,-433 424,-433 424,-427 430,-421 436,-421 436,-421 550,-421 550,-421 556,-421 562,-427 562,-433 562,-433 562,-445 562,-445 562,-451 556,-457 550,-457"/>
-<text text-anchor="middle" x="493" y="-442.2" font-family="Sans" font-size="11.00">Vorgang:</text>
-<text text-anchor="middle" x="493" y="-430.2" font-family="Sans" font-size="11.00">Parkschaden März 2026</text>
+<path fill="#dff3e6" stroke="#2e8b57" d="M502.5,-443C502.5,-443 393.5,-443 393.5,-443 387.5,-443 381.5,-437 381.5,-431 381.5,-431 381.5,-419 381.5,-419 381.5,-413 387.5,-407 393.5,-407 393.5,-407 502.5,-407 502.5,-407 508.5,-407 514.5,-413 514.5,-419 514.5,-419 514.5,-431 514.5,-431 514.5,-437 508.5,-443 502.5,-443"/>
+<text text-anchor="middle" x="448" y="-428.2" font-family="Sans" font-size="11.00">Vorgang: Parkschaden</text>
+<text text-anchor="middle" x="448" y="-416.2" font-family="Sans" font-size="11.00">03/2026</text>
 </g>
 <!-- d4&#45;&gt;o1 -->
-<g id="edge7" class="edge">
+<g id="edge4" class="edge">
 <title>d4&#45;&gt;o1</title>
-<path fill="none" stroke="#555555" d="M210.27,-446.52C265.64,-445.05 351.35,-442.76 413.71,-441.09"/>
-<polygon fill="#555555" stroke="#555555" points="413.99,-444.58 423.89,-440.82 413.8,-437.59 413.99,-444.58"/>
-<text text-anchor="middle" x="355" y="-446" font-family="Sans" font-size="10.00">Beleg für</text>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M212.61,-415.28C261.3,-417.3 323.35,-419.87 371.38,-421.86"/>
+<polygon fill="#555555" stroke="#555555" points="371.27,-425.36 381.41,-422.28 371.56,-418.37 371.27,-425.36"/>
+<text text-anchor="middle" x="312.5" y="-423" font-family="Sans" font-size="10.00">betrifft</text>
+</g>
+<!-- d5 -->
+<g id="node5" class="node">
+<title>d5</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="206.5,-268 52.5,-268 52.5,-232 212.5,-232 212.5,-262 206.5,-268"/>
+<polyline fill="none" stroke="#3b6ea8" points="206.5,-268 206.5,-262 "/>
+<polyline fill="none" stroke="#3b6ea8" points="212.5,-262 206.5,-262 "/>
+<text text-anchor="middle" x="132.5" y="-253.2" font-family="Sans" font-size="11.00">Regulierungsschreiben</text>
+<text text-anchor="middle" x="132.5" y="-241.2" font-family="Sans" font-size="11.00">Mobilität/Auto/Parkschaden</text>
+</g>
+<!-- a1 -->
+<g id="node21" class="node">
+<title>a1</title>
+<path fill="#d8f0d0" stroke="#3c8d2f" d="M854,-381C854,-381 723,-381 723,-381 717,-381 711,-375 711,-369 711,-369 711,-357 711,-357 711,-351 717,-345 723,-345 723,-345 854,-345 854,-345 860,-345 866,-351 866,-357 866,-357 866,-369 866,-369 866,-375 860,-381 854,-381"/>
+<text text-anchor="middle" x="788.5" y="-366.2" font-family="Sans" font-size="11.00">Anspruch: Erstattung 850 €</text>
+<text text-anchor="middle" x="788.5" y="-354.2" font-family="Sans" font-size="11.00">gegen Versicherer X</text>
+</g>
+<!-- d5&#45;&gt;a1 -->
+<g id="edge5" class="edge">
+<title>d5&#45;&gt;a1</title>
+<path fill="none" stroke="#2e8b57" d="M212.51,-237.81C343.66,-219.48 598.5,-192.49 665,-248 696.61,-274.39 664.34,-307.43 694,-336 696.57,-338.48 699.36,-340.73 702.3,-342.78"/>
+<polygon fill="#2e8b57" stroke="#2e8b57" points="700.61,-345.85 710.98,-348.03 704.24,-339.86 700.61,-345.85"/>
+<text text-anchor="middle" x="448" y="-223" font-family="Sans" font-size="10.00" fill="#2e8b57">begründet</text>
 </g>
 <!-- d6 -->
-<g id="node5" class="node">
-<title>d6</title>
-<polygon fill="#ffffff" stroke="#3b6ea8" points="219,-234 83,-234 83,-198 225,-198 225,-228 219,-234"/>
-<polyline fill="none" stroke="#3b6ea8" points="219,-234 219,-228 "/>
-<polyline fill="none" stroke="#3b6ea8" points="225,-228 219,-228 "/>
-<text text-anchor="middle" x="154" y="-219.2" font-family="Sans" font-size="11.00">TÜV&#45;Prüfbericht 05/2025</text>
-<text text-anchor="middle" x="154" y="-207.2" font-family="Sans" font-size="11.00">Ordner: Mobilität</text>
-</g>
-<!-- f3 -->
-<g id="node15" class="node">
-<title>f3</title>
-<path fill="#ffe1cc" stroke="#d2691e" d="M1358.5,-457C1358.5,-457 1268.5,-457 1268.5,-457 1262.5,-457 1256.5,-451 1256.5,-445 1256.5,-445 1256.5,-433 1256.5,-433 1256.5,-427 1262.5,-421 1268.5,-421 1268.5,-421 1358.5,-421 1358.5,-421 1364.5,-421 1370.5,-427 1370.5,-433 1370.5,-433 1370.5,-445 1370.5,-445 1370.5,-451 1364.5,-457 1358.5,-457"/>
-<text text-anchor="middle" x="1313.5" y="-442.2" font-family="Sans" font-size="11.00">Pflicht, alle 2 Jahre:</text>
-<text text-anchor="middle" x="1313.5" y="-430.2" font-family="Sans" font-size="11.00">TÜV fällig 05/2027</text>
-</g>
-<!-- d6&#45;&gt;f3 -->
-<g id="edge10" class="edge">
-<title>d6&#45;&gt;f3</title>
-<path fill="none" stroke="#555555" d="M225.03,-216.33C293.19,-216.62 399.7,-217 492,-217 492,-217 492,-217 1067.5,-217 1146.61,-217 1161.46,-261.76 1209,-325 1233.35,-357.39 1213.63,-381.06 1242,-410 1243.82,-411.86 1245.78,-413.61 1247.85,-415.24"/>
-<polygon fill="#555555" stroke="#555555" points="1246.04,-418.25 1256.27,-421.04 1250.02,-412.49 1246.04,-418.25"/>
-<text text-anchor="middle" x="783" y="-231" font-family="Sans" font-size="10.00">Beleg für</text>
-<text text-anchor="middle" x="783" y="-220" font-family="Sans" font-size="10.00">(nächster Termin = Bericht + 2 Jahre)</text>
-</g>
-<!-- d7 -->
 <g id="node6" class="node">
-<title>d7</title>
-<polygon fill="#ffffff" stroke="#3b6ea8" points="237,-176 65,-176 65,-140 243,-140 243,-170 237,-176"/>
-<polyline fill="none" stroke="#3b6ea8" points="237,-176 237,-170 "/>
-<polyline fill="none" stroke="#3b6ea8" points="243,-170 237,-170 "/>
-<text text-anchor="middle" x="154" y="-161.2" font-family="Sans" font-size="11.00">Inspektionsrechnung Werkstatt</text>
-<text text-anchor="middle" x="154" y="-149.2" font-family="Sans" font-size="11.00">Ordner: Mobilität</text>
+<title>d6</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="195,-106 64,-106 64,-70 201,-70 201,-100 195,-106"/>
+<polyline fill="none" stroke="#3b6ea8" points="195,-106 195,-100 "/>
+<polyline fill="none" stroke="#3b6ea8" points="201,-100 195,-100 "/>
+<text text-anchor="middle" x="132.5" y="-91.2" font-family="Sans" font-size="11.00">HU&#45;Prüfbericht 05/2025</text>
+<text text-anchor="middle" x="132.5" y="-79.2" font-family="Sans" font-size="11.00">Mobilität/Auto</text>
 </g>
-<!-- f4 -->
-<g id="node16" class="node">
-<title>f4</title>
-<path fill="#ffe1cc" stroke="#d2691e" d="M1373,-399C1373,-399 1254,-399 1254,-399 1248,-399 1242,-393 1242,-387 1242,-387 1242,-375 1242,-375 1242,-369 1248,-363 1254,-363 1254,-363 1373,-363 1373,-363 1379,-363 1385,-369 1385,-375 1385,-375 1385,-387 1385,-387 1385,-393 1379,-399 1373,-399"/>
-<text text-anchor="middle" x="1313.5" y="-384.2" font-family="Sans" font-size="11.00">Pflicht, jährlich:</text>
-<text text-anchor="middle" x="1313.5" y="-372.2" font-family="Sans" font-size="11.00">Inspektion fällig 09/2027</text>
+<!-- p3 -->
+<g id="node19" class="node">
+<title>p3</title>
+<path fill="#ffe1cc" stroke="#d2691e" d="M1115.5,-285C1115.5,-285 1025.5,-285 1025.5,-285 1019.5,-285 1013.5,-279 1013.5,-273 1013.5,-273 1013.5,-261 1013.5,-261 1013.5,-255 1019.5,-249 1025.5,-249 1025.5,-249 1115.5,-249 1115.5,-249 1121.5,-249 1127.5,-255 1127.5,-261 1127.5,-261 1127.5,-273 1127.5,-273 1127.5,-279 1121.5,-285 1115.5,-285"/>
+<text text-anchor="middle" x="1070.5" y="-270.2" font-family="Sans" font-size="11.00">Pflicht, alle 2 Jahre:</text>
+<text text-anchor="middle" x="1070.5" y="-258.2" font-family="Sans" font-size="11.00">HU fällig 05/2027</text>
 </g>
-<!-- d7&#45;&gt;f4 -->
-<g id="edge11" class="edge">
-<title>d7&#45;&gt;f4</title>
-<path fill="none" stroke="#555555" d="M243.34,-158.81C311.32,-159.36 407.6,-160 492,-160 492,-160 492,-160 1067.5,-160 1147.43,-160 1165.51,-203.94 1209,-271 1230.15,-303.61 1214.56,-324.47 1242,-352 1243.84,-353.85 1245.81,-355.58 1247.89,-357.21"/>
-<polygon fill="#555555" stroke="#555555" points="1246.1,-360.23 1256.34,-362.97 1250.05,-354.44 1246.1,-360.23"/>
-<text text-anchor="middle" x="783" y="-163" font-family="Sans" font-size="10.00">Beleg für</text>
+<!-- d6&#45;&gt;p3 -->
+<g id="edge6" class="edge">
+<title>d6&#45;&gt;p3</title>
+<path fill="none" stroke="#3b6ea8" d="M201.4,-80.89C303.21,-71.96 501,-61.36 665,-93 767.11,-112.7 787.56,-136.69 883,-178 932.02,-199.22 987.1,-225.86 1024.61,-244.44"/>
+<polygon fill="#3b6ea8" stroke="#3b6ea8" points="1023.25,-247.67 1033.76,-248.98 1026.36,-241.4 1023.25,-247.67"/>
+<text text-anchor="middle" x="611.5" y="-107" font-family="Sans" font-size="10.00" fill="#3b6ea8">erfüllt die HU 2025,</text>
+<text text-anchor="middle" x="611.5" y="-96" font-family="Sans" font-size="10.00" fill="#3b6ea8">setzt nächste: + 2 Jahre</text>
 </g>
 <!-- d8 -->
 <g id="node7" class="node">
 <title>d8</title>
-<polygon fill="#ffffff" stroke="#3b6ea8" points="205.5,-118 96.5,-118 96.5,-82 211.5,-82 211.5,-112 205.5,-118"/>
-<polyline fill="none" stroke="#3b6ea8" points="205.5,-118 205.5,-112 "/>
-<polyline fill="none" stroke="#3b6ea8" points="211.5,-112 205.5,-112 "/>
-<text text-anchor="middle" x="154" y="-103.2" font-family="Sans" font-size="11.00">Kfz&#45;Steuerbescheid</text>
-<text text-anchor="middle" x="154" y="-91.2" font-family="Sans" font-size="11.00">Ordner: Mobilität</text>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="199.5,-214 59.5,-214 59.5,-178 205.5,-178 205.5,-208 199.5,-214"/>
+<polyline fill="none" stroke="#3b6ea8" points="199.5,-214 199.5,-208 "/>
+<polyline fill="none" stroke="#3b6ea8" points="205.5,-208 199.5,-208 "/>
+<text text-anchor="middle" x="132.5" y="-199.2" font-family="Sans" font-size="11.00">Kfz&#45;Steuerbescheid</text>
+<text text-anchor="middle" x="132.5" y="-187.2" font-family="Sans" font-size="11.00">Mobilität/Auto/Kfz&#45;Steuer</text>
 </g>
 <!-- v2 -->
-<g id="node10" class="node">
+<g id="node14" class="node">
 <title>v2</title>
-<path fill="#dff3e6" stroke="#2e8b57" d="M1367,-341C1367,-341 1260,-341 1260,-341 1254,-341 1248,-335 1248,-329 1248,-329 1248,-317 1248,-317 1248,-311 1254,-305 1260,-305 1260,-305 1367,-305 1367,-305 1373,-305 1379,-311 1379,-317 1379,-317 1379,-329 1379,-329 1379,-335 1373,-341 1367,-341"/>
-<text text-anchor="middle" x="1313.5" y="-326.2" font-family="Sans" font-size="11.00">Verhältnis (gesetzlich):</text>
-<text text-anchor="middle" x="1313.5" y="-314.2" font-family="Sans" font-size="11.00">Kfz&#45;Steuer beim Zoll</text>
+<path fill="#dff3e6" stroke="#2e8b57" d="M1122,-370C1122,-370 1019,-370 1019,-370 1013,-370 1007,-364 1007,-358 1007,-358 1007,-338 1007,-338 1007,-332 1013,-326 1019,-326 1019,-326 1122,-326 1122,-326 1128,-326 1134,-332 1134,-338 1134,-338 1134,-358 1134,-358 1134,-364 1128,-370 1122,-370"/>
+<text text-anchor="middle" x="1070.5" y="-357.2" font-family="Sans" font-size="11.00">Verhältnis: Kfz&#45;Steuer</text>
+<text text-anchor="middle" x="1070.5" y="-345.2" font-family="Sans" font-size="11.00">Gegenpartei Zoll</text>
+<text text-anchor="middle" x="1070.5" y="-333.2" font-family="Sans" font-size="11.00">(Rechtsgrund Gesetz)</text>
 </g>
 <!-- d8&#45;&gt;v2 -->
-<g id="edge3" class="edge">
+<g id="edge7" class="edge">
 <title>d8&#45;&gt;v2</title>
-<path fill="none" stroke="#555555" d="M211.65,-100.27C278.61,-100.57 393.42,-101 492,-101 492,-101 492,-101 1067.5,-101 1133.1,-101 1157.53,-102.33 1209,-143 1259.87,-183.19 1290.34,-255.75 1303.98,-295.36"/>
-<polygon fill="#555555" stroke="#555555" points="1300.68,-296.53 1307.16,-304.91 1307.32,-294.32 1300.68,-296.53"/>
-<text text-anchor="middle" x="783" y="-104" font-family="Sans" font-size="10.00">Beleg für</text>
+<path fill="none" stroke="#2e8b57" d="M205.59,-184.81C342.62,-166.59 647.98,-140.69 883,-228 932.23,-246.29 936.8,-265.65 981,-294 994.67,-302.77 1009.7,-312.06 1023.43,-320.43"/>
+<polygon fill="#2e8b57" stroke="#2e8b57" points="1021.87,-323.58 1032.24,-325.77 1025.51,-317.59 1021.87,-323.58"/>
+<text text-anchor="middle" x="611.5" y="-180" font-family="Sans" font-size="10.00" fill="#2e8b57">begründet</text>
 </g>
-<!-- d5 -->
-<g id="node8" class="node">
-<title>d5</title>
-<polygon fill="#ffffff" stroke="#999999" points="228,-60 74,-60 74,-16 234,-16 234,-54 228,-60"/>
-<polyline fill="none" stroke="#999999" points="228,-60 228,-54 "/>
-<polyline fill="none" stroke="#999999" points="234,-54 228,-54 "/>
-<text text-anchor="middle" x="154" y="-47.2" font-family="Sans" font-size="11.00" fill="#777777">Werbebrief Versicherer</text>
-<text text-anchor="middle" x="154" y="-35.2" font-family="Sans" font-size="11.00" fill="#777777">Ordner: Mobilität</text>
-<text text-anchor="middle" x="154" y="-23.2" font-family="Sans" font-size="11.00" fill="#777777">(hängt an nichts = Restkorb)</text>
+<!-- f2 -->
+<g id="node24" class="node">
+<title>f2</title>
+<path fill="#f3dcf3" stroke="#9a3d9a" d="M513,-327C513,-327 383,-327 383,-327 377,-327 371,-321 371,-315 371,-315 371,-303 371,-303 371,-297 377,-291 383,-291 383,-291 513,-291 513,-291 519,-291 525,-297 525,-303 525,-303 525,-315 525,-315 525,-321 519,-327 513,-327"/>
+<text text-anchor="middle" x="448" y="-312.2" font-family="Sans" font-size="11.00">Frist: Einspruch</text>
+<text text-anchor="middle" x="448" y="-300.2" font-family="Sans" font-size="11.00">bis 1 Monat nach Bescheid</text>
 </g>
-<!-- f1 -->
-<g id="node12" class="node">
-<title>f1</title>
-<path fill="#ffe1cc" stroke="#d2691e" d="M1129,-417C1129,-417 1004,-417 1004,-417 998,-417 992,-411 992,-405 992,-405 992,-393 992,-393 992,-387 998,-381 1004,-381 1004,-381 1129,-381 1129,-381 1135,-381 1141,-387 1141,-393 1141,-393 1141,-405 1141,-405 1141,-411 1135,-417 1129,-417"/>
-<text text-anchor="middle" x="1066.5" y="-402.2" font-family="Sans" font-size="11.00">Frist:</text>
-<text text-anchor="middle" x="1066.5" y="-390.2" font-family="Sans" font-size="11.00">Kündigung bis 30.11.2026</text>
-</g>
-<!-- v1&#45;&gt;f1 -->
+<!-- d8&#45;&gt;f2 -->
 <g id="edge8" class="edge">
-<title>v1&#45;&gt;f1</title>
-<path fill="none" stroke="#555555" d="M880.09,-364.75C913,-370.83 949.55,-377.58 981.43,-383.47"/>
-<polygon fill="#555555" stroke="#555555" points="981.14,-386.98 991.61,-385.35 982.41,-380.09 981.14,-386.98"/>
-<text text-anchor="middle" x="936" y="-382" font-family="Sans" font-size="10.00">hat</text>
+<title>d8&#45;&gt;f2</title>
+<path fill="none" stroke="#555555" d="M205.53,-206.27C225.49,-210.29 246.91,-215.74 266,-223 310.67,-240 315.7,-256.75 359,-277 366.62,-280.56 374.76,-283.99 382.89,-287.2"/>
+<polygon fill="#555555" stroke="#555555" points="381.81,-290.53 392.4,-290.85 384.32,-284 381.81,-290.53"/>
+<text text-anchor="middle" x="312.5" y="-268" font-family="Sans" font-size="10.00">löst aus</text>
 </g>
-<!-- v1&#45;&gt;g1 -->
+<!-- d9 -->
+<g id="node8" class="node">
+<title>d9</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" stroke-dasharray="5,2" points="189.5,-484 69.5,-484 69.5,-448 195.5,-448 195.5,-478 189.5,-484"/>
+<polyline fill="none" stroke="#3b6ea8" stroke-dasharray="5,2" points="189.5,-484 189.5,-478 "/>
+<polyline fill="none" stroke="#3b6ea8" stroke-dasharray="5,2" points="195.5,-478 189.5,-478 "/>
+<text text-anchor="middle" x="132.5" y="-469.2" font-family="Sans" font-size="11.00">Tankbeleg 14.02.2026</text>
+<text text-anchor="middle" x="132.5" y="-457.2" font-family="Sans" font-size="11.00">Ablageort offen (E14)</text>
+</g>
+<!-- d9&#45;&gt;g1 -->
 <g id="edge9" class="edge">
-<title>v1&#45;&gt;g1</title>
-<path fill="none" stroke="#555555" d="M880.09,-344.95C925.51,-343.98 977.86,-342.87 1015.32,-342.07"/>
-<polygon fill="#555555" stroke="#555555" points="1015.55,-345.57 1025.48,-341.85 1015.4,-338.57 1015.55,-345.57"/>
-<text text-anchor="middle" x="936" y="-347" font-family="Sans" font-size="10.00">sichert ab</text>
+<title>d9&#45;&gt;g1</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M195.7,-478.3C251.13,-489.02 328.11,-503.28 359,-506 494.58,-517.93 547.38,-562.48 665,-494 684.6,-482.59 675.85,-465.61 694,-452 695.64,-450.77 697.34,-449.59 699.07,-448.45"/>
+<polygon fill="#555555" stroke="#555555" points="701.25,-451.23 708.07,-443.13 697.68,-445.2 701.25,-451.23"/>
+<text text-anchor="middle" x="448" y="-544" font-family="Sans" font-size="10.00">betrifft</text>
+<text text-anchor="middle" x="448" y="-533" font-family="Sans" font-size="10.00">(Anteil 60 % über Verwendung)</text>
 </g>
-<!-- f5 -->
+<!-- d10 -->
+<g id="node9" class="node">
+<title>d10</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="209,-538 50,-538 50,-502 215,-502 215,-532 209,-538"/>
+<polyline fill="none" stroke="#3b6ea8" points="209,-538 209,-532 "/>
+<polyline fill="none" stroke="#3b6ea8" points="215,-532 209,-532 "/>
+<text text-anchor="middle" x="132.5" y="-523.2" font-family="Sans" font-size="11.00">Ausgangsrechnung 2026&#45;014</text>
+<text text-anchor="middle" x="132.5" y="-511.2" font-family="Sans" font-size="11.00">Kunden/Kunde K/2026</text>
+</g>
+<!-- a2 -->
+<g id="node22" class="node">
+<title>a2</title>
+<path fill="#d8f0d0" stroke="#3c8d2f" d="M868,-497C868,-497 709,-497 709,-497 703,-497 697,-491 697,-485 697,-485 697,-473 697,-473 697,-467 703,-461 709,-461 709,-461 868,-461 868,-461 874,-461 880,-467 880,-473 880,-473 880,-485 880,-485 880,-491 874,-497 868,-497"/>
+<text text-anchor="middle" x="788.5" y="-482.2" font-family="Sans" font-size="11.00">Anspruch: 1.190 €</text>
+<text text-anchor="middle" x="788.5" y="-470.2" font-family="Sans" font-size="11.00">gegen Kunde K, fällig 31.01.2026</text>
+</g>
+<!-- d10&#45;&gt;a2 -->
+<g id="edge10" class="edge">
+<title>d10&#45;&gt;a2</title>
+<path fill="none" stroke="#2e8b57" d="M201.6,-538.01C304.52,-562.03 504.67,-596.14 665,-547 696.96,-537.2 729.92,-518.33 753.58,-502.94"/>
+<polygon fill="#2e8b57" stroke="#2e8b57" points="755.78,-505.69 762.18,-497.24 751.91,-499.85 755.78,-505.69"/>
+<text text-anchor="middle" x="448" y="-575" font-family="Sans" font-size="10.00" fill="#2e8b57">begründet</text>
+</g>
+<!-- d11 -->
+<g id="node10" class="node">
+<title>d11</title>
+<polygon fill="#ffffff" stroke="#999999" points="202,-52 57,-52 57,-16 208,-16 208,-46 202,-52"/>
+<polyline fill="none" stroke="#999999" points="202,-52 202,-46 "/>
+<polyline fill="none" stroke="#999999" points="208,-46 202,-46 "/>
+<text text-anchor="middle" x="132.5" y="-37.2" font-family="Sans" font-size="11.00" fill="#777777">Werbebrief Versicherer</text>
+<text text-anchor="middle" x="132.5" y="-25.2" font-family="Sans" font-size="11.00" fill="#777777">Restkorb (hängt an nichts)</text>
+</g>
+<!-- t1 -->
 <g id="node11" class="node">
-<title>f5</title>
-<path fill="#ffe1cc" stroke="#d2691e" d="M1613,-345C1613,-345 1479,-345 1479,-345 1473,-345 1467,-339 1467,-333 1467,-333 1467,-321 1467,-321 1467,-315 1473,-309 1479,-309 1479,-309 1613,-309 1613,-309 1619,-309 1625,-315 1625,-321 1625,-321 1625,-333 1625,-333 1625,-339 1619,-345 1613,-345"/>
-<text text-anchor="middle" x="1546" y="-330.2" font-family="Sans" font-size="11.00">Pflicht, jährlich:</text>
-<text text-anchor="middle" x="1546" y="-318.2" font-family="Sans" font-size="11.00">Kfz&#45;Steuer abbuchen lassen</text>
+<title>t1</title>
+<path fill="#fff6c8" stroke="#b8a000" d="M1148,-443C1148,-443 993,-443 993,-443 987,-443 981,-437 981,-431 981,-431 981,-411 981,-411 981,-405 987,-399 993,-399 993,-399 1148,-399 1148,-399 1154,-399 1160,-405 1160,-411 1160,-411 1160,-431 1160,-431 1160,-437 1154,-443 1148,-443"/>
+<text text-anchor="middle" x="1070.5" y="-430.2" font-family="Sans" font-size="11.00">Rechtsträger: Haushalt Beispiel</text>
+<text text-anchor="middle" x="1070.5" y="-418.2" font-family="Sans" font-size="11.00">Person A: Einzelunternehmerin,</text>
+<text text-anchor="middle" x="1070.5" y="-406.2" font-family="Sans" font-size="11.00">umsatzsteuerpflichtig</text>
 </g>
-<!-- v2&#45;&gt;f5 -->
-<g id="edge2" class="edge">
-<title>v2&#45;&gt;f5</title>
-<path fill="none" stroke="#555555" d="M1379.01,-324.12C1403.12,-324.54 1430.92,-325.02 1456.79,-325.47"/>
-<polygon fill="#555555" stroke="#555555" points="1456.92,-328.97 1466.98,-325.65 1457.04,-321.97 1456.92,-328.97"/>
-<text text-anchor="middle" x="1426" y="-328" font-family="Sans" font-size="10.00">hat</text>
+<!-- p4 -->
+<g id="node20" class="node">
+<title>p4</title>
+<path fill="#ffe1cc" stroke="#d2691e" d="M1479,-439C1479,-439 1309,-439 1309,-439 1303,-439 1297,-433 1297,-427 1297,-427 1297,-415 1297,-415 1297,-409 1303,-403 1309,-403 1309,-403 1479,-403 1479,-403 1485,-403 1491,-409 1491,-415 1491,-415 1491,-427 1491,-427 1491,-433 1485,-439 1479,-439"/>
+<text text-anchor="middle" x="1394" y="-424.2" font-family="Sans" font-size="11.00">Pflicht, monatlich:</text>
+<text text-anchor="middle" x="1394" y="-412.2" font-family="Sans" font-size="11.00">USt&#45;Voranmeldung ans Finanzamt</text>
+</g>
+<!-- t1&#45;&gt;p4 -->
+<g id="edge21" class="edge">
+<title>t1&#45;&gt;p4</title>
+<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M1160.2,-421C1199.44,-421 1245.89,-421 1286.94,-421"/>
+<polygon fill="#555555" stroke="#555555" points="1286.98,-424.5 1296.98,-421 1286.98,-417.5 1286.98,-424.5"/>
+<text text-anchor="middle" x="1228.5" y="-424" font-family="Sans" font-size="10.00">Merkmal löst aus</text>
+</g>
+<!-- g1&#45;&gt;t1 -->
+<g id="edge11" class="edge">
+<title>g1&#45;&gt;t1</title>
+<path fill="none" stroke="#555555" d="M869.36,-421C900.86,-421 937.36,-421 970.51,-421"/>
+<polygon fill="#555555" stroke="#555555" points="970.68,-424.5 980.68,-421 970.68,-417.5 970.68,-424.5"/>
+<text text-anchor="middle" x="932" y="-424" font-family="Sans" font-size="10.00">gehört</text>
 </g>
 <!-- g1&#45;&gt;v2 -->
-<g id="edge1" class="edge">
+<g id="edge16" class="edge">
 <title>g1&#45;&gt;v2</title>
-<path fill="none" stroke="#555555" d="M1107.68,-338.05C1142.87,-335.46 1194.93,-331.64 1237.76,-328.49"/>
-<polygon fill="#555555" stroke="#555555" points="1238.15,-331.97 1247.86,-327.75 1237.63,-324.99 1238.15,-331.97"/>
-<text text-anchor="middle" x="1191.5" y="-336" font-family="Sans" font-size="10.00">löst aus</text>
+<path fill="none" stroke="#555555" d="M869.36,-400.18C909.6,-389.69 958.01,-377.07 997.14,-366.86"/>
+<polygon fill="#555555" stroke="#555555" points="998.09,-370.24 1006.88,-364.33 996.32,-363.46 998.09,-370.24"/>
+<text text-anchor="middle" x="932" y="-391" font-family="Sans" font-size="10.00">löst aus</text>
 </g>
-<!-- g1&#45;&gt;f3 -->
+<!-- g1&#45;&gt;p3 -->
+<g id="edge17" class="edge">
+<title>g1&#45;&gt;p3</title>
+<path fill="none" stroke="#555555" d="M865.13,-398.82C871.31,-396.14 877.35,-393.21 883,-390 897.8,-381.61 898.55,-375.43 912,-365 941.52,-342.11 949.37,-336.88 981,-317 995.72,-307.75 1012.23,-298.21 1026.96,-289.98"/>
+<polygon fill="#555555" stroke="#555555" points="1028.82,-292.94 1035.87,-285.03 1025.43,-286.82 1028.82,-292.94"/>
+<text text-anchor="middle" x="932" y="-368" font-family="Sans" font-size="10.00">verlangt</text>
+</g>
+<!-- v1&#45;&gt;g1 -->
 <g id="edge12" class="edge">
-<title>g1&#45;&gt;f3</title>
-<path fill="none" stroke="#555555" d="M1107.57,-356.75C1118.43,-361.04 1130.17,-365.68 1141,-370 1180.21,-385.62 1224.4,-403.41 1258.1,-417"/>
-<polygon fill="#555555" stroke="#555555" points="1257.17,-420.41 1267.76,-420.9 1259.79,-413.91 1257.17,-420.41"/>
-<text text-anchor="middle" x="1191.5" y="-399" font-family="Sans" font-size="10.00">hat</text>
+<title>v1&#45;&gt;g1</title>
+<path fill="none" stroke="#555555" d="M529.21,-353.72C570.88,-350 621.96,-350.5 665,-366 680.74,-371.67 679.36,-381.89 694,-390 697.01,-391.67 700.12,-393.26 703.3,-394.79"/>
+<polygon fill="#555555" stroke="#555555" points="701.87,-397.98 712.43,-398.9 704.75,-391.6 701.87,-397.98"/>
+<text text-anchor="middle" x="611.5" y="-369" font-family="Sans" font-size="10.00">sichert ab</text>
 </g>
-<!-- g1&#45;&gt;f4 -->
+<!-- v1&#45;&gt;p1 -->
 <g id="edge13" class="edge">
-<title>g1&#45;&gt;f4</title>
-<path fill="none" stroke="#555555" d="M1107.68,-347.56C1141.17,-353.03 1189.93,-360.99 1231.47,-367.77"/>
-<polygon fill="#555555" stroke="#555555" points="1231.15,-371.27 1241.59,-369.42 1232.28,-364.36 1231.15,-371.27"/>
-<text text-anchor="middle" x="1191.5" y="-366" font-family="Sans" font-size="10.00">hat</text>
+<title>v1&#45;&gt;p1</title>
+<path fill="none" stroke="#555555" d="M514.09,-344.82C519.29,-342.14 524.34,-339.21 529,-336 544.82,-325.13 541.37,-313.58 558,-304 596,-282.12 642.61,-269.98 683.88,-263.25"/>
+<polygon fill="#555555" stroke="#555555" points="684.62,-266.68 693.97,-261.69 683.55,-259.76 684.62,-266.68"/>
+<text text-anchor="middle" x="611.5" y="-307" font-family="Sans" font-size="10.00">begründet</text>
 </g>
-<!-- o1&#45;&gt;v1 -->
+<!-- f1 -->
+<g id="node23" class="node">
+<title>f1</title>
+<path fill="#f3dcf3" stroke="#9a3d9a" d="M827.5,-327C827.5,-327 749.5,-327 749.5,-327 743.5,-327 737.5,-321 737.5,-315 737.5,-315 737.5,-303 737.5,-303 737.5,-297 743.5,-291 749.5,-291 749.5,-291 827.5,-291 827.5,-291 833.5,-291 839.5,-297 839.5,-303 839.5,-303 839.5,-315 839.5,-315 839.5,-321 833.5,-327 827.5,-327"/>
+<text text-anchor="middle" x="788.5" y="-312.2" font-family="Sans" font-size="11.00">Frist: Kündigung</text>
+<text text-anchor="middle" x="788.5" y="-300.2" font-family="Sans" font-size="11.00">bis 30.11.2026</text>
+</g>
+<!-- v1&#45;&gt;f1 -->
 <g id="edge14" class="edge">
-<title>o1&#45;&gt;v1</title>
-<path fill="none" stroke="#555555" stroke-dasharray="5,2" d="M550.56,-420.93C598.01,-405.77 665.86,-384.1 715.83,-368.14"/>
-<polygon fill="#555555" stroke="#555555" points="717.11,-371.4 725.57,-365.03 714.98,-364.73 717.11,-371.4"/>
-<text text-anchor="middle" x="631" y="-404" font-family="Sans" font-size="10.00">betrifft</text>
+<title>v1&#45;&gt;f1</title>
+<path fill="none" stroke="#555555" d="M520.43,-344.93C532.87,-341.59 545.75,-338.45 558,-336 614.88,-324.64 680.7,-317.5 727.23,-313.44"/>
+<polygon fill="#555555" stroke="#555555" points="727.78,-316.9 737.45,-312.57 727.19,-309.93 727.78,-316.9"/>
+<text text-anchor="middle" x="611.5" y="-339" font-family="Sans" font-size="10.00">eröffnet</text>
+</g>
+<!-- p2 -->
+<g id="node18" class="node">
+<title>p2</title>
+<path fill="#ffe1cc" stroke="#d2691e" d="M1435.5,-366C1435.5,-366 1352.5,-366 1352.5,-366 1346.5,-366 1340.5,-360 1340.5,-354 1340.5,-354 1340.5,-342 1340.5,-342 1340.5,-336 1346.5,-330 1352.5,-330 1352.5,-330 1435.5,-330 1435.5,-330 1441.5,-330 1447.5,-336 1447.5,-342 1447.5,-342 1447.5,-354 1447.5,-354 1447.5,-360 1441.5,-366 1435.5,-366"/>
+<text text-anchor="middle" x="1394" y="-351.2" font-family="Sans" font-size="11.00">Pflicht, jährlich:</text>
+<text text-anchor="middle" x="1394" y="-339.2" font-family="Sans" font-size="11.00">Kfz&#45;Steuer an Zoll</text>
+</g>
+<!-- v2&#45;&gt;p2 -->
+<g id="edge15" class="edge">
+<title>v2&#45;&gt;p2</title>
+<path fill="none" stroke="#555555" d="M1134.25,-348C1190.76,-348 1273.41,-348 1330,-348"/>
+<polygon fill="#555555" stroke="#555555" points="1330.25,-351.5 1340.25,-348 1330.25,-344.5 1330.25,-351.5"/>
+<text text-anchor="middle" x="1228.5" y="-351" font-family="Sans" font-size="10.00">begründet</text>
+</g>
+<!-- v3 -->
+<g id="node15" class="node">
+<title>v3</title>
+<path fill="#dff3e6" stroke="#2e8b57" d="M515,-497C515,-497 381,-497 381,-497 375,-497 369,-491 369,-485 369,-485 369,-473 369,-473 369,-467 375,-461 381,-461 381,-461 515,-461 515,-461 521,-461 527,-467 527,-473 527,-473 527,-485 527,-485 527,-491 521,-497 515,-497"/>
+<text text-anchor="middle" x="448" y="-482.2" font-family="Sans" font-size="11.00">Verhältnis: Auftrag Kunde K</text>
+<text text-anchor="middle" x="448" y="-470.2" font-family="Sans" font-size="11.00">(Rechtsgrund Vertrag)</text>
+</g>
+<!-- v3&#45;&gt;a2 -->
+<g id="edge20" class="edge">
+<title>v3&#45;&gt;a2</title>
+<path fill="none" stroke="#555555" d="M527.08,-479C574.58,-479 635.74,-479 686.85,-479"/>
+<polygon fill="#555555" stroke="#555555" points="686.93,-482.5 696.93,-479 686.93,-475.5 686.93,-482.5"/>
+<text text-anchor="middle" x="611.5" y="-482" font-family="Sans" font-size="10.00">begründet</text>
+</g>
+<!-- o1&#45;&gt;g1 -->
+<g id="edge18" class="edge">
+<title>o1&#45;&gt;g1</title>
+<path fill="none" stroke="#555555" d="M514.67,-424.22C566.72,-423.61 640.01,-422.74 697.53,-422.06"/>
+<polygon fill="#555555" stroke="#555555" points="697.75,-425.56 707.71,-421.94 697.67,-418.56 697.75,-425.56"/>
+<text text-anchor="middle" x="611.5" y="-426" font-family="Sans" font-size="10.00">betrifft</text>
+</g>
+<!-- o1&#45;&gt;a1 -->
+<g id="edge19" class="edge">
+<title>o1&#45;&gt;a1</title>
+<path fill="none" stroke="#555555" d="M514.67,-412.97C567.74,-403.25 642.88,-389.49 700.88,-378.87"/>
+<polygon fill="#555555" stroke="#555555" points="701.56,-382.3 710.77,-377.05 700.3,-375.41 701.56,-382.3"/>
+<text text-anchor="middle" x="611.5" y="-407" font-family="Sans" font-size="10.00">begründet</text>
 </g>
 </g>
 </svg>
+<h2>3. Ablagebaum (E14)</h2>
+<p>Oben der Rechtsträger. Die Einzelunternehmerin hat keinen eigenen Stamm, die GmbH schon.</p>
+<svg width="906pt" height="471pt"
+ viewBox="0.00 0.00 906.00 470.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 466.5)">
+<title>ablage</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-466.5 902,-466.5 902,4 -4,4"/>
+<!-- h -->
+<g id="node1" class="node">
+<title>h</title>
+<polygon fill="#fff6c8" stroke="#b8a000" points="223,-158 220,-162 199,-162 196,-158 41,-158 41,-114 223,-114 223,-158"/>
+<text text-anchor="middle" x="132" y="-145.2" font-family="Sans" font-size="11.00">Haushalt Beispiel</text>
+<text text-anchor="middle" x="132" y="-133.2" font-family="Sans" font-size="11.00">(Person A: Einzelunternehmerin,</text>
+<text text-anchor="middle" x="132" y="-121.2" font-family="Sans" font-size="11.00">Person B: angestellt)</text>
+</g>
+<!-- h_wo -->
+<g id="node3" class="node">
+<title>h_wo</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="369,-276 366,-280 345,-280 342,-276 310,-276 310,-240 369,-240 369,-276"/>
+<text text-anchor="middle" x="339.5" y="-255.2" font-family="Sans" font-size="11.00">Wohnen</text>
+</g>
+<!-- h&#45;&gt;h_wo -->
+<g id="edge1" class="edge">
+<title>h&#45;&gt;h_wo</title>
+<path fill="none" stroke="#888888" d="M170.21,-158.09C210.35,-181.92 273.38,-219.34 309.84,-240.98"/>
+</g>
+<!-- h_mo -->
+<g id="node6" class="node">
+<title>h_mo</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="370.5,-226 367.5,-230 346.5,-230 343.5,-226 308.5,-226 308.5,-190 370.5,-190 370.5,-226"/>
+<text text-anchor="middle" x="339.5" y="-205.2" font-family="Sans" font-size="11.00">Mobilität</text>
+</g>
+<!-- h&#45;&gt;h_mo -->
+<g id="edge4" class="edge">
+<title>h&#45;&gt;h_mo</title>
+<path fill="none" stroke="#888888" d="M196.05,-158.09C233.34,-171.15 278.86,-187.1 308.25,-197.4"/>
+</g>
+<!-- h_ar -->
+<g id="node9" class="node">
+<title>h_ar</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="366.5,-177 363.5,-181 342.5,-181 339.5,-177 312.5,-177 312.5,-141 366.5,-141 366.5,-177"/>
+<text text-anchor="middle" x="339.5" y="-156.2" font-family="Sans" font-size="11.00">Arbeit</text>
+</g>
+<!-- h&#45;&gt;h_ar -->
+<g id="edge7" class="edge">
+<title>h&#45;&gt;h_ar</title>
+<path fill="none" stroke="#888888" d="M223.14,-146.09C255.49,-149.71 289.53,-153.52 312.18,-156.05"/>
+</g>
+<!-- h_ku -->
+<g id="node11" class="node">
+<title>h_ku</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="367.5,-130 364.5,-134 343.5,-134 340.5,-130 311.5,-130 311.5,-94 367.5,-94 367.5,-130"/>
+<text text-anchor="middle" x="339.5" y="-109.2" font-family="Sans" font-size="11.00">Kunden</text>
+</g>
+<!-- h&#45;&gt;h_ku -->
+<g id="edge9" class="edge">
+<title>h&#45;&gt;h_ku</title>
+<path fill="none" stroke="#888888" d="M223.14,-125.47C255.06,-121.75 288.63,-117.82 311.27,-115.18"/>
+</g>
+<!-- h_st -->
+<g id="node14" class="node">
+<title>h_st</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="367.5,-83 364.5,-87 343.5,-87 340.5,-83 311.5,-83 311.5,-47 367.5,-47 367.5,-83"/>
+<text text-anchor="middle" x="339.5" y="-62.2" font-family="Sans" font-size="11.00">Steuern</text>
+</g>
+<!-- h&#45;&gt;h_st -->
+<g id="edge12" class="edge">
+<title>h&#45;&gt;h_st</title>
+<path fill="none" stroke="#888888" d="M196.9,-113.92C235.42,-100.61 282.5,-84.35 311.49,-74.33"/>
+</g>
+<!-- h_rk -->
+<g id="node16" class="node">
+<title>h_rk</title>
+<polygon fill="#f0f0f0" stroke="#999999" points="370.5,-36 367.5,-40 346.5,-40 343.5,-36 308.5,-36 308.5,0 370.5,0 370.5,-36"/>
+<text text-anchor="middle" x="339.5" y="-15.2" font-family="Sans" font-size="11.00">Restkorb</text>
+</g>
+<!-- h&#45;&gt;h_rk -->
+<g id="edge14" class="edge">
+<title>h&#45;&gt;h_rk</title>
+<path fill="none" stroke="#888888" d="M171.65,-113.81C211.3,-91.04 272.15,-56.1 308.37,-35.3"/>
+</g>
+<!-- g -->
+<g id="node2" class="node">
+<title>g</title>
+<polygon fill="#fff6c8" stroke="#b8a000" points="197,-370 194,-374 173,-374 170,-370 67,-370 67,-334 197,-334 197,-370"/>
+<text text-anchor="middle" x="132" y="-355.2" font-family="Sans" font-size="11.00">Beispiel GmbH</text>
+<text text-anchor="middle" x="132" y="-343.2" font-family="Sans" font-size="11.00">(eigener Rechtsträger)</text>
+</g>
+<!-- g_mo -->
+<g id="node17" class="node">
+<title>g_mo</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="370.5,-417 367.5,-421 346.5,-421 343.5,-417 308.5,-417 308.5,-381 370.5,-381 370.5,-417"/>
+<text text-anchor="middle" x="339.5" y="-396.2" font-family="Sans" font-size="11.00">Mobilität</text>
+</g>
+<!-- g&#45;&gt;g_mo -->
+<g id="edge15" class="edge">
+<title>g&#45;&gt;g_mo</title>
+<path fill="none" stroke="#888888" d="M197.29,-362.22C218.63,-366.02 242.44,-370.72 264,-376 278.73,-379.61 294.83,-384.46 308.28,-388.78"/>
+</g>
+<!-- g_ge -->
+<g id="node19" class="node">
+<title>g_ge</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="379,-370 376,-374 355,-374 352,-370 300,-370 300,-334 379,-334 379,-370"/>
+<text text-anchor="middle" x="339.5" y="-349.2" font-family="Sans" font-size="11.00">Gesellschaft</text>
+</g>
+<!-- g&#45;&gt;g_ge -->
+<g id="edge17" class="edge">
+<title>g&#45;&gt;g_ge</title>
+<path fill="none" stroke="#888888" d="M197.18,-352C230.86,-352 271.01,-352 299.89,-352"/>
+</g>
+<!-- g_ku -->
+<g id="node21" class="node">
+<title>g_ku</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="367.5,-323 364.5,-327 343.5,-327 340.5,-323 311.5,-323 311.5,-287 367.5,-287 367.5,-323"/>
+<text text-anchor="middle" x="339.5" y="-302.2" font-family="Sans" font-size="11.00">Kunden</text>
+</g>
+<!-- g&#45;&gt;g_ku -->
+<g id="edge19" class="edge">
+<title>g&#45;&gt;g_ku</title>
+<path fill="none" stroke="#888888" d="M197.18,-337.32C235.57,-328.54 282.36,-317.84 311.3,-311.22"/>
+</g>
+<!-- h_wo1 -->
+<g id="node4" class="node">
+<title>h_wo1</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="598,-279 595,-283 574,-283 571,-279 449,-279 449,-243 598,-243 598,-279"/>
+<text text-anchor="middle" x="523.5" y="-258.2" font-family="Sans" font-size="11.00">Mietwohnung Lindenweg</text>
+</g>
+<!-- h_wo&#45;&gt;h_wo1 -->
+<g id="edge2" class="edge">
+<title>h_wo&#45;&gt;h_wo1</title>
+<path fill="none" stroke="#888888" d="M369.34,-258.48C390.69,-258.83 420.78,-259.32 448.65,-259.78"/>
+</g>
+<!-- h_wo2 -->
+<g id="node5" class="node">
+<title>h_wo2</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="870.5,-279 689.5,-279 689.5,-243 876.5,-243 876.5,-273 870.5,-279"/>
+<polyline fill="none" stroke="#3b6ea8" points="870.5,-279 870.5,-273 "/>
+<polyline fill="none" stroke="#3b6ea8" points="876.5,-273 870.5,-273 "/>
+<text text-anchor="middle" x="783" y="-264.2" font-family="Sans" font-size="11.00">Mietvertrag · Nebenkosten/2026 ·</text>
+<text text-anchor="middle" x="783" y="-252.2" font-family="Sans" font-size="11.00">Hausratversicherung</text>
+</g>
+<!-- h_wo1&#45;&gt;h_wo2 -->
+<g id="edge3" class="edge">
+<title>h_wo1&#45;&gt;h_wo2</title>
+<path fill="none" stroke="#888888" d="M598.29,-261C626.67,-261 659.45,-261 689.38,-261"/>
+</g>
+<!-- h_mo1 -->
+<g id="node7" class="node">
+<title>h_mo1</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="610,-232 607,-236 586,-236 583,-232 437,-232 437,-188 610,-188 610,-232"/>
+<text text-anchor="middle" x="523.5" y="-219.2" font-family="Sans" font-size="11.00">Auto</text>
+<text text-anchor="middle" x="523.5" y="-207.2" font-family="Sans" font-size="11.00">(Verwendung 60 % betrieblich:</text>
+<text text-anchor="middle" x="523.5" y="-195.2" font-family="Sans" font-size="11.00">Facette, kein Ordner)</text>
+</g>
+<!-- h_mo&#45;&gt;h_mo1 -->
+<g id="edge5" class="edge">
+<title>h_mo&#45;&gt;h_mo1</title>
+<path fill="none" stroke="#888888" d="M370.55,-208.33C388.73,-208.53 412.9,-208.8 436.61,-209.06"/>
+</g>
+<!-- h_mo2 -->
+<g id="node8" class="node">
+<title>h_mo2</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="892,-228 668,-228 668,-192 898,-192 898,-222 892,-228"/>
+<polyline fill="none" stroke="#3b6ea8" points="892,-228 892,-222 "/>
+<polyline fill="none" stroke="#3b6ea8" points="898,-222 892,-222 "/>
+<text text-anchor="middle" x="783" y="-213.2" font-family="Sans" font-size="11.00">Kaufvertrag · Kfz&#45;Versicherung ·</text>
+<text text-anchor="middle" x="783" y="-201.2" font-family="Sans" font-size="11.00">Kfz&#45;Steuer · Parkschaden · Werkstatt/2026</text>
+</g>
+<!-- h_mo1&#45;&gt;h_mo2 -->
+<g id="edge6" class="edge">
+<title>h_mo1&#45;&gt;h_mo2</title>
+<path fill="none" stroke="#888888" d="M610.24,-210C628.68,-210 648.44,-210 667.76,-210"/>
+</g>
+<!-- h_ar1 -->
+<g id="node10" class="node">
+<title>h_ar1</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="590.5,-177 450.5,-177 450.5,-141 596.5,-141 596.5,-171 590.5,-177"/>
+<polyline fill="none" stroke="#3b6ea8" points="590.5,-177 590.5,-171 "/>
+<polyline fill="none" stroke="#3b6ea8" points="596.5,-171 590.5,-171 "/>
+<text text-anchor="middle" x="523.5" y="-162.2" font-family="Sans" font-size="11.00">Arbeitsvertrag Person B ·</text>
+<text text-anchor="middle" x="523.5" y="-150.2" font-family="Sans" font-size="11.00">Lohnabrechnungen/2026</text>
+</g>
+<!-- h_ar&#45;&gt;h_ar1 -->
+<g id="edge8" class="edge">
+<title>h_ar&#45;&gt;h_ar1</title>
+<path fill="none" stroke="#888888" d="M366.58,-159C388.49,-159 420.9,-159 450.5,-159"/>
+</g>
+<!-- h_ku1 -->
+<g id="node12" class="node">
+<title>h_ku1</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="553,-130 550,-134 529,-134 526,-130 494,-130 494,-94 553,-94 553,-130"/>
+<text text-anchor="middle" x="523.5" y="-109.2" font-family="Sans" font-size="11.00">Kunde K</text>
+</g>
+<!-- h_ku&#45;&gt;h_ku1 -->
+<g id="edge10" class="edge">
+<title>h_ku&#45;&gt;h_ku1</title>
+<path fill="none" stroke="#888888" d="M367.75,-112C401.66,-112 459.32,-112 493.86,-112"/>
+</g>
+<!-- h_ku2 -->
+<g id="node13" class="node">
+<title>h_ku2</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="881.5,-130 678.5,-130 678.5,-94 887.5,-94 887.5,-124 881.5,-130"/>
+<polyline fill="none" stroke="#3b6ea8" points="881.5,-130 881.5,-124 "/>
+<polyline fill="none" stroke="#3b6ea8" points="887.5,-124 881.5,-124 "/>
+<text text-anchor="middle" x="783" y="-109.2" font-family="Sans" font-size="11.00">Angebot · Ausgangsrechnungen/2026</text>
+</g>
+<!-- h_ku1&#45;&gt;h_ku2 -->
+<g id="edge11" class="edge">
+<title>h_ku1&#45;&gt;h_ku2</title>
+<path fill="none" stroke="#888888" d="M553.04,-112C583.35,-112 633.06,-112 678.43,-112"/>
+</g>
+<!-- h_st1 -->
+<g id="node15" class="node">
+<title>h_st1</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="589.5,-83 451.5,-83 451.5,-47 595.5,-47 595.5,-77 589.5,-83"/>
+<polyline fill="none" stroke="#3b6ea8" points="589.5,-83 589.5,-77 "/>
+<polyline fill="none" stroke="#3b6ea8" points="595.5,-77 589.5,-77 "/>
+<text text-anchor="middle" x="523.5" y="-68.2" font-family="Sans" font-size="11.00">Einkommensteuer 2025 ·</text>
+<text text-anchor="middle" x="523.5" y="-56.2" font-family="Sans" font-size="11.00">Umsatzsteuer/2026</text>
+</g>
+<!-- h_st&#45;&gt;h_st1 -->
+<g id="edge13" class="edge">
+<title>h_st&#45;&gt;h_st1</title>
+<path fill="none" stroke="#888888" d="M367.75,-65C389.86,-65 422.07,-65 451.38,-65"/>
+</g>
+<!-- g_mo1 -->
+<g id="node18" class="node">
+<title>g_mo1</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="564.5,-417 476.5,-417 476.5,-381 570.5,-381 570.5,-411 564.5,-417"/>
+<polyline fill="none" stroke="#3b6ea8" points="564.5,-417 564.5,-411 "/>
+<polyline fill="none" stroke="#3b6ea8" points="570.5,-411 564.5,-411 "/>
+<text text-anchor="middle" x="523.5" y="-402.2" font-family="Sans" font-size="11.00">Firmenwagen ·</text>
+<text text-anchor="middle" x="523.5" y="-390.2" font-family="Sans" font-size="11.00">Leasingvertrag</text>
+</g>
+<!-- g_mo&#45;&gt;g_mo1 -->
+<g id="edge16" class="edge">
+<title>g_mo&#45;&gt;g_mo1</title>
+<path fill="none" stroke="#888888" d="M370.55,-399C399.33,-399 443.15,-399 476.35,-399"/>
+</g>
+<!-- g_ge1 -->
+<g id="node20" class="node">
+<title>g_ge1</title>
+<polygon fill="#ffffff" stroke="#3b6ea8" points="626,-370 415,-370 415,-334 632,-334 632,-364 626,-370"/>
+<polyline fill="none" stroke="#3b6ea8" points="626,-370 626,-364 "/>
+<polyline fill="none" stroke="#3b6ea8" points="632,-364 626,-364 "/>
+<text text-anchor="middle" x="523.5" y="-355.2" font-family="Sans" font-size="11.00">Gesellschaftsvertrag ·</text>
+<text text-anchor="middle" x="523.5" y="-343.2" font-family="Sans" font-size="11.00">Handelsregister · Jahresabschluss/2025</text>
+</g>
+<!-- g_ge&#45;&gt;g_ge1 -->
+<g id="edge18" class="edge">
+<title>g_ge&#45;&gt;g_ge1</title>
+<path fill="none" stroke="#888888" d="M379.1,-352C389.85,-352 402.07,-352 414.75,-352"/>
+</g>
+<!-- regel -->
+<g id="node22" class="node">
+<title>regel</title>
+<path fill="white" stroke="#d2691e" d="M252,-462.5C252,-462.5 12,-462.5 12,-462.5 6,-462.5 0,-456.5 0,-450.5 0,-450.5 0,-393.5 0,-393.5 0,-387.5 6,-381.5 12,-381.5 12,-381.5 252,-381.5 252,-381.5 258,-381.5 264,-387.5 264,-393.5 264,-393.5 264,-450.5 264,-450.5 264,-456.5 258,-462.5 252,-462.5"/>
+<text text-anchor="middle" x="132" y="-449.7" font-family="Sans" font-size="11.00" fill="#333333">Pfadregel (E14):</text>
+<text text-anchor="middle" x="132" y="-437.7" font-family="Sans" font-size="11.00" fill="#333333">Rechtsträger / Bereich (aus der Art des Dings) /</text>
+<text text-anchor="middle" x="132" y="-425.7" font-family="Sans" font-size="11.00" fill="#333333">Ding / Verhältnis am Ding / Jahr oder Monat</text>
+<text text-anchor="middle" x="132" y="-400.7" font-family="Sans" font-size="11.00" fill="#333333">Versicherung, Steuer, Schaden hängen am Ding,</text>
+<text text-anchor="middle" x="132" y="-388.7" font-family="Sans" font-size="11.00" fill="#333333">nicht an einem Bereich „Versicherungen“</text>
+</g>
+</g>
+</svg>
+<h2>4. Was sich gegenüber der ersten Fassung geändert hat</h2>
+<ul>
+<li><b>E14:</b> Rechtsträger statt Privat/Geschäft als oberste Ebene; Verwendung als Facette mit Anteil und Zeitraum.</li>
+<li><b>Drei Schichten (Review K1):</b> Arten, Ontologie, Instanzen getrennt.</li>
+<li><b>Ansprüche und Richtung (K2):</b> der alte Topf „Fristen und Pflichten“ ist geteilt in Leistung (Pflicht ↔ Anspruch, mit Schuldner und Gläubiger) und Gestaltungsfrist (Kündigung, Einspruch). Ausgangsrechnung und Erstattung sind jetzt abbildbar.</li>
+<li><b>„Beleg für“ aufgeteilt (K3):</b> begründet, ändert, beendet, erfüllt, betrifft.</li>
+<li><b>Aufbewahrung (K4):</b> am Dokument abgeleitet aus Dokumenttyp, Verwendung und Laufzeit des Dings, nicht nur aus dem Dokumenttyp.</li>
+<li><b>Verhältnisarten (W2):</b> gegliedert nach Gegenstand, Rechtsgrund als Merkmal.</li>
+<li><b>Gegenpartei (W3):</b> nur noch Akteurskategorien; Rollen wie „Vermieter“ folgen aus dem Verhältnis.</li>
+<li><b>W4:</b> Zeitraum an Dokument, Verhältnis und Vorgang; Bezüge zwischen Dokumenten (ersetzt, Nachtrag zu, Antwort auf).</li>
+<li><b>W6:</b> Akteursmerkmale (Gewerbe, umsatzsteuerpflichtig …) lösen Pflichten aus.</li>
+<li>Ausweis als Gegenstandsart gestrichen.</li>
+</ul>
+
+<h2>5. Annahmen und offene Punkte</h2>
+<ul>
+<li>Pfadregel (E14): Rechtsträger / Bereich / Ding / Verhältnis am Ding / Jahr oder Monat. Der Bereich folgt aus der Art des Dings.</li>
+<li>[Annahme] Gestaltungsfristen sind eine eigene Klasse, keine Pflicht.</li>
+<li>Offen: Ablageort laufender Belege wie Tankbelege (am Ding oder als Belegstapel).</li>
+<li>Offen: Korrektur der Entscheidung E6 (Aufbewahrung) und Gliederung der Verhältnisarten (W2) sind hier nur vorgeschlagen.</li>
+<li>Offen: Zeitgliederung am Dokumenttyp oder am Bereich.</li>
+<li>Vorbilder noch nicht geprüft: RiC-O, xdomea, MoReq2010, PIMO; Wiederverwendung von schema.org, DCTERMS, PROV-O, EN 16931.</li>
+</ul>
 </body></html>

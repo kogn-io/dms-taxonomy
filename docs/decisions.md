@@ -67,7 +67,8 @@ Verhältnis), Frist- und Pflichtarten (auch wiederkehrende wie die Hauptuntersuc
 Gegenstandsarten und Vorgangsarten. Ein Agent legt die konkreten Dinge an und hängt Dokumente als
 Belege daran. Das Zielmodell wird jetzt vollständig entworfen; ein Agent darf es gestuft nutzen.
 Gegenstände gehören zur ersten Stufe, weil Fristen wie Hauptuntersuchung oder Wartung an keinem
-Vertrag hängen. Skizze: `docs/entwurf/skizze.html`; ein Review mit offenen Befunden steht aus.
+Vertrag hängen. Skizze: `docs/entwurf/skizze.html`; die Befunde des Reviews sind dort
+eingearbeitet (Abschnitt 5).
 
 ## E10 Nur Arten, keine Instanzen
 

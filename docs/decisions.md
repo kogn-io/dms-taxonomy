@@ -51,11 +51,52 @@ Pages veröffentlicht per Actions aus `main`, ohne eigenen Branch. Externe Edito
 eingebunden, sondern als Werkzeug genutzt (Intentional Arrangement SKOS steht unter einer
 größenabhängigen Lizenz).
 
+## E9 Zweite Schicht: Dinge im Leben, Dokumente als Belege
+
+Neben der Ablage beschreibt die Taxonomie, was aus Dokumenten folgt. Dazu kommen eigenständige,
+miteinander verknüpfte Vokabulare: Verhältnisarten (Vertrag, Mitgliedschaft, gesetzliches
+Verhältnis), Frist- und Pflichtarten (auch wiederkehrende wie die Hauptuntersuchung),
+Gegenstandsarten und Vorgangsarten. Ein Agent legt die konkreten Dinge an und hängt Dokumente als
+Belege daran. Das Zielmodell wird jetzt vollständig entworfen; ein Agent darf es gestuft nutzen.
+Gegenstände gehören zur ersten Stufe, weil Fristen wie Hauptuntersuchung oder Wartung an keinem
+Vertrag hängen. Skizze: `docs/entwurf/skizze.html`; ein Review mit offenen Befunden steht aus.
+
+## E10 Nur Arten, keine Instanzen
+
+Die Vokabulare enthalten Arten („Kfz-Versicherung“, „Fahrzeug“), nie konkrete Dinge, Verträge,
+Organisationen oder Personen (vgl. E3). Ob auf externe Verzeichnisse bekannter Organisationen
+verwiesen wird, klärt #10.
+
+## E11 Ein Ablageort je Dokument, abgeleitet vom Ding
+
+Jedes Dokument hat genau einen physischen Ablageort; das Ding gehört in den Pfad
+(Organisation / Bereich / Ding / Zeit). Ein Dokument erbt seinen Ort vom Ding oder Verhältnis, an
+dem es hängt: Die Kfz-Police liegt beim Auto, die Handwerkerrechnung beim Gebäude (entscheidet #1).
+Nur Dokumente ohne Ding bekommen ihren Bereich direkt. Der Bereich eines Dings folgt aus seiner
+Verwendung, nicht aus seiner Art: Eine Immobilie kann bewohnt oder vermietet sein. Offen ist, ob
+Eigentum wie Immobilien grundsätzlich unter Vermögen eingeordnet wird und die Verwendung nur ein
+Merkmal ist, und was bei einem Wechsel der Verwendung mit dem Ordner geschieht.
+
+## E12 Zeit im Ordner bedeutet Belegdatum
+
+Belegdatum ist das Ausstellungsdatum auf dem Dokument. Fehlt es, gibt es keinen Ersatzwert; wie
+ein System dann vorgeht (etwa den Nutzer fragen), ist Ablauf und nicht Teil der Taxonomie. Die
+Zeitgliederung hängt von der Art ab: keine für Dauerdokumente (Vertrag, Police, Urkunde), Jahr oder
+Monat (etwa Kassenbons). Offen ist, ob sie am Dokumenttyp oder am Bereich hängt. Steuerliche
+Zeiträume (Zahlungs- oder Leistungsdatum) ergeben sich aus Bezügen zwischen Belegen und werden als
+Sicht erzeugt.
+
+## E13 Privat und geschäftlich ist Verwendung
+
+Ein Dokument kann mehrere steuerliche Verwendungen haben, etwa eine Handwerkerrechnung am
+selbst bewohnten Haus, die anteilig betrieblich genutzt wird. Für die Aufbewahrung gilt die
+längste Frist aller Verwendungen; E6 wird daraufhin überarbeitet. Buchhaltung im Einzelnen
+(Anteile, Gewinnermittlungsart, Steuerzeiträume, Konten) ist ein eigenes Thema (#4).
+
 ## Offene Fragen
 
 Offene Fragen und geplante Arbeit stehen als Issues im Repository:
 
-- #1 Versicherungen: nach abgesichertem Bereich oder als eigener Bereich
 - #2 Zweite Ebene des Moduls Privathaushalt
 - #3 Lizenz für Vokabulare und Code
 - #4 Facette Steuerbezug mit Crosswalk zu Anlagen und SKR03/04
@@ -64,3 +105,4 @@ Offene Fragen und geplante Arbeit stehen als Issues im Repository:
 - #7 Erweiterung Einzeltätigkeit
 - #8 Graph-Ansicht im Viewer
 - #9 w3id-Weiterleitung beantragen
+- #10 Bekannte Organisationen über eine externe Referenz zuordnen

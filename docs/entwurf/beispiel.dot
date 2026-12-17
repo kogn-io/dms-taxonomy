@@ -1,0 +1,48 @@
+digraph beispiel {
+  graph [rankdir=LR, fontname="Sans", fontsize=12, nodesep=0.3, ranksep=0.9];
+  node  [shape=box, style="rounded,filled", fontname="Sans", fontsize=11];
+  edge  [fontname="Sans", fontsize=10, color="#555555"];
+
+  subgraph cluster_docs {
+    label="Deine Dokumente (je eines in genau einem Ordner)"; style="rounded"; color="#3b6ea8"; fontcolor="#3b6ea8";
+    node [shape=note, fillcolor="#ffffff", color="#3b6ea8"];
+    d1 [label="Kaufvertrag Auto\nOrdner: Mobilität"];
+    d2 [label="Versicherungsschein 2026\nOrdner: Mobilität"];
+    d3 [label="Beitragsrechnung 2026\nOrdner: Mobilität"];
+    d4 [label="Schadensmeldung\nOrdner: Mobilität"];
+    d6 [label="TÜV-Prüfbericht 05/2025\nOrdner: Mobilität"];
+    d7 [label="Inspektionsrechnung Werkstatt\nOrdner: Mobilität"];
+    d8 [label="Kfz-Steuerbescheid\nOrdner: Mobilität"];
+    d5 [label="Werbebrief Versicherer\nOrdner: Mobilität\n(hängt an nichts = Restkorb)", color="#999999", fontcolor="#777777"];
+  }
+
+  subgraph cluster_dinge {
+    label="Deine Dinge (legt der Agent an, nie im öffentlichen Repo)"; style="rounded"; color="#2e8b57"; fontcolor="#2e8b57";
+    node [fillcolor="#dff3e6", color="#2e8b57"];
+    v1 [label="Verhältnis (Vertrag):\nKfz-Versicherung bei Versicherer X"];
+    v2 [label="Verhältnis (gesetzlich):\nKfz-Steuer beim Zoll"];
+    f5 [label="Pflicht, jährlich:\nKfz-Steuer abbuchen lassen", fillcolor="#ffe1cc", color="#d2691e"];
+    f1 [label="Frist:\nKündigung bis 30.11.2026", fillcolor="#ffe1cc", color="#d2691e"];
+    f2 [label="Pflicht:\nBeitrag zahlen bis 15.01.2027", fillcolor="#ffe1cc", color="#d2691e"];
+    g1 [label="Gegenstand:\nunser Auto"];
+    f3 [label="Pflicht, alle 2 Jahre:\nTÜV fällig 05/2027", fillcolor="#ffe1cc", color="#d2691e"];
+    f4 [label="Pflicht, jährlich:\nInspektion fällig 09/2027", fillcolor="#ffe1cc", color="#d2691e"];
+    node [fillcolor="#f0f0f0", color="#999999", style="rounded,filled,dashed"];
+    o1 [label="Vorgang:\nParkschaden März 2026"];
+  }
+
+  g1 -> v2 [label="löst aus"];
+  v2 -> f5 [label="hat"];
+  d8 -> v2 [label="Beleg für"];
+  d1 -> g1 [label="Beleg für"];
+  d2 -> v1 [label="Beleg für"];
+  d3 -> f2 [label="Beleg für"];
+  d4 -> o1 [label="Beleg für"];
+  v1 -> f1 [label="hat"];
+  v1 -> g1 [label="sichert ab"];
+  d6 -> f3 [label="Beleg für\n(nächster Termin = Bericht + 2 Jahre)"];
+  d7 -> f4 [label="Beleg für"];
+  g1 -> f3 [label="hat"];
+  g1 -> f4 [label="hat"];
+  o1 -> v1 [label="betrifft", style=dashed];
+}

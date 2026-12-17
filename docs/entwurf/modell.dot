@@ -1,0 +1,42 @@
+digraph modell {
+  graph [rankdir=LR, fontname="Sans", fontsize=12, nodesep=0.35, ranksep=1.1, bgcolor="white"];
+  node  [shape=box, style="rounded,filled", fontname="Sans", fontsize=11, penwidth=1.2];
+  edge  [fontname="Sans", fontsize=10, color="#555555", fontcolor="#333333"];
+
+  subgraph cluster_alt {
+    label="Bestehend: Ablage (wohin mit dem Dokument?)"; style="rounded,dashed"; color="#3b6ea8"; fontcolor="#3b6ea8";
+    node [fillcolor="#dce8f7", color="#3b6ea8"];
+    bereich [label="Bereich\n(genau einer je Dokument = Ordner)\nPrivathaushalt: Wohnen, Mobilität, Gesundheit …\nGeschäft-Kern: Kunden, Buchhaltung … (geplant)"];
+    doctype [label="Dokumenttyp\nRechnung, Bescheid, Versicherungsschein …"];
+    party   [label="Gegenpartei\nBehörde, Versicherer, Vermieter …"];
+    steuer  [label="Steuerbezug\nAnlage N, SKR03-Konto … (geplant)"];
+    status  [label="Status & Aufbewahrung\naktiv, erledigt, Frist 8/10 Jahre (geplant)"];
+  }
+
+  subgraph cluster_neu {
+    label="Neu, erste Stufe: Was folgt daraus?"; style="rounded,dashed"; color="#2e8b57"; fontcolor="#2e8b57";
+    node [fillcolor="#dff3e6", color="#2e8b57"];
+    vertrag [label="Verhältnisarten
+Vertrag: Miete, Kfz-Versicherung, Mobilfunk, Kundenauftrag …
+Mitgliedschaft: Verein, Gewerkschaft, Kammer …
+gesetzlich: Krankenkasse, Rundfunkbeitrag, Kfz-Steuer …"];
+    frist   [label="Frist- & Pflichtarten\nKündigungsfrist, Einspruchsfrist, Zahlungsziel,\nwiederkehrend: TÜV, Inspektion, Beitrag …"];
+    gegenstand [label="Gegenstandsarten\nFahrzeug, Wohnung, Gerät, Ausweis …"];
+  }
+
+  subgraph cluster_spaeter {
+    label="Neu, später"; style="rounded,dashed"; color="#999999"; fontcolor="#777777";
+    node [fillcolor="#f0f0f0", color="#999999", style="rounded,filled,dashed"];
+    vorgang    [label="Vorgangsarten\nReparatur, Umzug, Schadensfall,\nSteuererklärung …"];
+  }
+
+  vertrag -> bereich [label="gehört meist zu"];
+  vertrag -> frist   [label="hat"];
+  doctype -> frist   [label="löst aus\n(Bescheid → Einspruchsfrist)"];
+  vertrag -> party   [label="mit Gegenpartei-Art\n(Versicherer, Verein, Kammer …)"];
+  gegenstand -> vertrag [label="abgesichert durch /\nlöst aus (Kfz-Steuer)"];
+  gegenstand -> frist [label="hat\n(TÜV, Garantie, Ablauf)"];
+  vorgang -> bereich [label="betrifft", style=dashed];
+  vorgang -> frist   [label="hat", style=dashed];
+  vorgang -> gegenstand [label="betrifft", style=dashed];
+}

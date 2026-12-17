@@ -24,7 +24,8 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   Erweiterungen je Rechtsform, gemeinsame Facetten. Kein Modul setzt eine Selbstständigkeit voraus,
   der Privathaushalt keine Ehe.
 - **Akteure** (Personen, Haushalte, Unternehmen) sind keine Konzepte der Taxonomie.
-- **Aufbewahrungsfristen** hängen am Dokumenttyp, nicht am Bereich.
+- **Aufbewahrung** reicht bis zum Ende der Frist des Dokumenttyps oder der Pflichten und Ansprüche,
+  an denen das Dokument hängt, je nachdem, was später kommt; nie am Bereich (E6).
 - Jedes Konzept: genau ein `skos:prefLabel` je `@de` und `@en`, `skos:definition` in beiden
   Sprachen, `skos:scopeNote` mit Beispielen und Abgrenzung, genau ein `skos:inScheme`. Eine
   inhaltliche Änderung ist erst vollständig, wenn beide Sprachen sie tragen.

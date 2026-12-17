@@ -1,0 +1,1426 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Simulation Zielmodell</title>
+<style>body{font-family:sans-serif;max-width:1200px;margin:2em auto;line-height:1.45;color:#222}svg{max-width:100%;height:auto}h2{margin-top:2em}
+.k{display:inline-block;padding:0 .4em;border-radius:4px}li{margin:.2em 0}
+table{border-collapse:collapse;width:100%;font-size:.9em}td,th{border:1px solid #ccc;padding:.3em .5em;vertical-align:top;text-align:left}th{background:#f4f4f4}
+tr.ok td:last-child{background:#e8f5e9}tr.ann td:last-child{background:#fff6c8}tr.zwei td:last-child{background:#ffd6d6}tr.luecke td:last-child{background:#f3dcf3}
+code{font-size:.95em}</style></head><body>
+<h1>Simulation des Zielmodells an drei erfundenen Figuren</h1>
+<p>Gegenstand: das Zielmodell aus <a href="skizze.html">skizze.html</a> (2. Fassung) und den Entscheidungen E9–E14 in
+<code>docs/decisions.md</code>. Alle Personen, Firmen und Beträge sind erfunden. Jedes Dokument wird nach der Pfadregel
+aus E14 abgelegt: <b>Rechtsträger / Bereich (aus der Art des Dings) / Ding / Verhältnis am Ding / Jahr oder Monat</b>.
+Die Spalte „hängt an“ nutzt die Kanten aus K3: begründet, ändert, beendet, erfüllt, betrifft.</p>
+<p>Bewertung je Dokument:
+<span class="k" style="background:#e8f5e9">glatt</span>
+<span class="k" style="background:#fff6c8">geht mit einer Annahme (A…)</span>
+<span class="k" style="background:#ffd6d6">zwei Antworten möglich (F…)</span>
+<span class="k" style="background:#f3dcf3">Modell kommt nicht weiter</span>.
+In den Bäumen: gelb = Rechtsträger oder Annahme, grün = Ding, rot gestrichelt = offen.</p>
+
+<h2>Ergebnis in Kürze</h2>
+<ul>
+<li><b>58 Dokumente:</b> 23 glatt, 16 mit Annahme, 17 mit zwei Antworten, 2 ohne Ergebnis.</li>
+<li><b>Das Modell trägt</b> Gegenstände mit Verträgen (Haus, Auto, Laptop), Arbeitsverhältnisse, Kundenaufträge und
+alles bei der GmbH, deren Stamm rein betrieblich ist. Die Aufbewahrung über die Laufzeit des Dings (K4) bestätigt sich
+am Abnahmeprotokoll (3.12).</li>
+<li><b>Fünf Stellen lassen zwei Antworten zu</b> und brauchen eine Entscheidung (F1–F5); drei weitere bestätigen nur
+bisherige Empfehlungen (F6–F8).</li>
+<li><b>Neun technische Lücken</b> schließe ich mit Annahmen (A1–A9); sie ändern die Ontologie, nicht die Ablage für den Nutzer.</li>
+</ul>
+
+<h2>Figur 1: Haushalt Ahorn</h2>
+<p>Lena Ahorn betreibt als Einzelunternehmerin einen Keramik-Onlineshop (Gewerbe, umsatzsteuerpflichtig,
+Einnahmenüberschussrechnung). Tom Birke ist angestellt. Beide sind verheiratet, werden zusammen veranlagt und besitzen
+ein Reihenhaus je zur Hälfte; im Keller liegt Lenas Werkstatt (15 % der Fläche).</p>
+<svg width="1161pt" height="595pt"
+ viewBox="0.00 0.00 1161.00 595.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 591)">
+<title>figur1</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-591 1157,-591 1157,4 -4,4"/>
+<!-- h -->
+<g id="node1" class="node">
+<title>h</title>
+<polygon fill="#fff6c8" stroke="#b8a000" points="171,-281 168,-285 147,-285 144,-281 0,-281 0,-229 171,-229 171,-281"/>
+<text text-anchor="middle" x="85.5" y="-269" font-family="Sans" font-size="10.00">Haushalt Ahorn</text>
+<text text-anchor="middle" x="85.5" y="-258" font-family="Sans" font-size="10.00">Lena Ahorn: Keramik&#45;Onlineshop</text>
+<text text-anchor="middle" x="85.5" y="-247" font-family="Sans" font-size="10.00">(Gewerbe, umsatzsteuerpflichtig)</text>
+<text text-anchor="middle" x="85.5" y="-236" font-family="Sans" font-size="10.00">Tom Birke: angestellt</text>
+</g>
+<!-- wo -->
+<g id="node2" class="node">
+<title>wo</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="292,-505 289,-509 268,-509 265,-505 236,-505 236,-469 292,-469 292,-505"/>
+<text text-anchor="middle" x="264" y="-484.5" font-family="Sans" font-size="10.00">Wohnen</text>
+</g>
+<!-- h&#45;&gt;wo -->
+<g id="edge1" class="edge">
+<title>h&#45;&gt;wo</title>
+<path fill="none" stroke="#888888" d="M95.24,-281.1C110.71,-323.75 146.69,-408.75 203,-460 212.29,-468.46 224.68,-474.63 235.78,-478.92"/>
+</g>
+<!-- fa -->
+<g id="node11" class="node">
+<title>fa</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="325,-455 322,-459 301,-459 298,-455 203,-455 203,-419 325,-419 325,-455"/>
+<text text-anchor="middle" x="264" y="-434.5" font-family="Sans" font-size="10.00">Familie &amp; Beziehungen</text>
+</g>
+<!-- h&#45;&gt;fa -->
+<g id="edge10" class="edge">
+<title>h&#45;&gt;fa</title>
+<path fill="none" stroke="#888888" d="M101.31,-281.02C121.04,-313.84 158.65,-370.38 203,-407 208.39,-411.45 214.55,-415.46 220.82,-419"/>
+</g>
+<!-- ar -->
+<g id="node13" class="node">
+<title>ar</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="320.5,-402 317.5,-406 296.5,-406 293.5,-402 207.5,-402 207.5,-366 320.5,-366 320.5,-402"/>
+<text text-anchor="middle" x="264" y="-381.5" font-family="Sans" font-size="10.00">Arbeit &amp; Einkommen</text>
+</g>
+<!-- h&#45;&gt;ar -->
+<g id="edge12" class="edge">
+<title>h&#45;&gt;ar</title>
+<path fill="none" stroke="#888888" d="M118.49,-281.37C141.54,-300.03 173.63,-325.3 203,-346 212.58,-352.75 223.31,-359.72 233.02,-365.82"/>
+</g>
+<!-- fi -->
+<g id="node16" class="node">
+<title>fi</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="323.5,-341 320.5,-345 299.5,-345 296.5,-341 204.5,-341 204.5,-305 323.5,-305 323.5,-341"/>
+<text text-anchor="middle" x="264" y="-320.5" font-family="Sans" font-size="10.00">Finanzen &amp; Vermögen</text>
+</g>
+<!-- h&#45;&gt;fi -->
+<g id="edge15" class="edge">
+<title>h&#45;&gt;fi</title>
+<path fill="none" stroke="#888888" d="M151.7,-281.07C168.39,-287.66 186.34,-294.66 203,-301 206.42,-302.3 209.96,-303.63 213.52,-304.97"/>
+</g>
+<!-- ve -->
+<g id="node19" class="node">
+<title>ve</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="309.5,-296 306.5,-300 285.5,-300 282.5,-296 218.5,-296 218.5,-260 309.5,-260 309.5,-296"/>
+<text text-anchor="middle" x="264" y="-275.5" font-family="Sans" font-size="10.00">Versicherungen</text>
+</g>
+<!-- h&#45;&gt;ve -->
+<g id="edge19" class="edge">
+<title>h&#45;&gt;ve</title>
+<path fill="none" stroke="#888888" d="M171.13,-266.03C187.41,-268.15 203.85,-270.29 218.24,-272.17"/>
+</g>
+<!-- st -->
+<g id="node21" class="node">
+<title>st</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="291,-251 288,-255 267,-255 264,-251 237,-251 237,-215 291,-215 291,-251"/>
+<text text-anchor="middle" x="264" y="-230.5" font-family="Sans" font-size="10.00">Steuern</text>
+</g>
+<!-- h&#45;&gt;st -->
+<g id="edge21" class="edge">
+<title>h&#45;&gt;st</title>
+<path fill="none" stroke="#888888" d="M171.13,-244.45C195.02,-241.47 219.26,-238.45 236.84,-236.26"/>
+</g>
+<!-- ku -->
+<g id="node24" class="node">
+<title>ku</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="291,-190 288,-194 267,-194 264,-190 237,-190 237,-154 291,-154 291,-190"/>
+<text text-anchor="middle" x="264" y="-169.5" font-family="Sans" font-size="10.00">Kunden</text>
+</g>
+<!-- h&#45;&gt;ku -->
+<g id="edge24" class="edge">
+<title>h&#45;&gt;ku</title>
+<path fill="none" stroke="#888888" d="M141.86,-228.97C173.61,-214.04 211.98,-195.99 236.9,-184.27"/>
+</g>
+<!-- li -->
+<g id="node26" class="node">
+<title>li</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="299.5,-134 296.5,-138 275.5,-138 272.5,-134 228.5,-134 228.5,-98 299.5,-98 299.5,-134"/>
+<text text-anchor="middle" x="264" y="-113.5" font-family="Sans" font-size="10.00">Lieferanten</text>
+</g>
+<!-- h&#45;&gt;li -->
+<g id="edge26" class="edge">
+<title>h&#45;&gt;li</title>
+<path fill="none" stroke="#888888" d="M112.39,-228.63C135.11,-206.25 169.65,-174.04 203,-150 210.87,-144.33 219.76,-138.84 228.25,-133.99"/>
+</g>
+<!-- ta -->
+<g id="node28" class="node">
+<title>ta</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" stroke-dasharray="5,2" points="325,-81 322,-85 301,-85 298,-81 203,-81 203,-45 325,-45 325,-81"/>
+<text text-anchor="middle" x="264" y="-60.5" font-family="Sans" font-size="10.00">Tätigkeit Keramikshop?</text>
+</g>
+<!-- h&#45;&gt;ta -->
+<g id="edge28" class="edge">
+<title>h&#45;&gt;ta</title>
+<path fill="none" stroke="#c0392b" stroke-dasharray="5,2" d="M100.2,-228.97C119.39,-194.51 157.11,-133.5 203,-94 208.6,-89.18 215.08,-84.86 221.66,-81.08"/>
+</g>
+<!-- rk -->
+<g id="node30" class="node">
+<title>rk</title>
+<polygon fill="#f0f0f0" stroke="#999999" points="293.5,-36 290.5,-40 269.5,-40 266.5,-36 234.5,-36 234.5,0 293.5,0 293.5,-36"/>
+<text text-anchor="middle" x="264" y="-15.5" font-family="Sans" font-size="10.00">Restkorb</text>
+</g>
+<!-- h&#45;&gt;rk -->
+<g id="edge30" class="edge">
+<title>h&#45;&gt;rk</title>
+<path fill="none" stroke="#888888" d="M93.9,-228.96C107.91,-184.17 142.46,-92.34 203,-40 211.81,-32.38 223.49,-27.31 234.2,-23.98"/>
+</g>
+<!-- rh -->
+<g id="node3" class="node">
+<title>rh</title>
+<polygon fill="#dff3e6" stroke="#2e8b57" points="569,-510.5 566,-514.5 545,-514.5 542,-510.5 420,-510.5 420,-469.5 569,-469.5 569,-510.5"/>
+<text text-anchor="middle" x="494.5" y="-498.5" font-family="Sans" font-size="10.00">Reihenhaus (je ½)</text>
+<text text-anchor="middle" x="494.5" y="-487.5" font-family="Sans" font-size="10.00">Verwendung: 85 % Wohnen,</text>
+<text text-anchor="middle" x="494.5" y="-476.5" font-family="Sans" font-size="10.00">15 % betrieblich (Werkstatt)</text>
+</g>
+<!-- wo&#45;&gt;rh -->
+<g id="edge2" class="edge">
+<title>wo&#45;&gt;rh</title>
+<path fill="none" stroke="#888888" d="M292.11,-487.36C323.44,-487.77 376.29,-488.46 419.99,-489.03"/>
+</g>
+<!-- rh_d -->
+<g id="node4" class="node">
+<title>rh_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="905,-587 668,-587 668,-551 911,-551 911,-581 905,-587"/>
+<polyline fill="none" stroke="#3b6ea8" points="905,-587 905,-581 "/>
+<polyline fill="none" stroke="#3b6ea8" points="911,-581 905,-581 "/>
+<text text-anchor="middle" x="789.5" y="-566.5" font-family="Sans" font-size="10.00">1.1 Kaufvertrag · 1.7 Wohngebäudeversicherung</text>
+</g>
+<!-- rh&#45;&gt;rh_d -->
+<g id="edge3" class="edge">
+<title>rh&#45;&gt;rh_d</title>
+<path fill="none" stroke="#888888" d="M549.51,-510.6C582.26,-522.5 625.11,-537.05 664,-547 669.42,-548.39 675,-549.72 680.65,-550.99"/>
+</g>
+<!-- rh_g -->
+<g id="node5" class="node">
+<title>rh_g</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="828,-542 825,-546 804,-546 801,-542 751,-542 751,-506 828,-506 828,-542"/>
+<text text-anchor="middle" x="789.5" y="-521.5" font-family="Sans" font-size="10.00">Grundsteuer</text>
+</g>
+<!-- rh&#45;&gt;rh_g -->
+<g id="edge4" class="edge">
+<title>rh&#45;&gt;rh_g</title>
+<path fill="none" stroke="#888888" d="M569.06,-498.54C626.86,-505.24 705.01,-514.31 750.76,-519.62"/>
+</g>
+<!-- rh_v -->
+<g id="node7" class="node">
+<title>rh_v</title>
+<polygon fill="#fff6c8" stroke="#3b6ea8" points="855,-497 852,-501 831,-501 828,-497 724,-497 724,-461 855,-461 855,-497"/>
+<text text-anchor="middle" x="789.5" y="-476.5" font-family="Sans" font-size="10.00">Dachreparatur (Vorgang)</text>
+</g>
+<!-- rh&#45;&gt;rh_v -->
+<g id="edge6" class="edge">
+<title>rh&#45;&gt;rh_v</title>
+<path fill="none" stroke="#888888" d="M569.06,-487.24C616.69,-485.45 678.14,-483.14 723.89,-481.43"/>
+</g>
+<!-- rh_dl -->
+<g id="node9" class="node">
+<title>rh_dl</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" stroke-dasharray="5,2" points="830,-452 827,-456 806,-456 803,-452 749,-452 749,-416 830,-416 830,-452"/>
+<text text-anchor="middle" x="789.5" y="-431.5" font-family="Sans" font-size="10.00">Baudarlehen?</text>
+</g>
+<!-- rh&#45;&gt;rh_dl -->
+<g id="edge8" class="edge">
+<title>rh&#45;&gt;rh_dl</title>
+<path fill="none" stroke="#888888" d="M569.35,-477.36C589.7,-473.64 611.75,-469.38 632,-465 646.33,-461.9 649.67,-460.11 664,-457 692.25,-450.87 724.32,-444.97 748.84,-440.68"/>
+</g>
+<!-- rh_gd -->
+<g id="node6" class="node">
+<title>rh_gd</title>
+<polygon fill="white" stroke="#3b6ea8" points="1112,-542 982,-542 982,-506 1118,-506 1118,-536 1112,-542"/>
+<polyline fill="none" stroke="#3b6ea8" points="1112,-542 1112,-536 "/>
+<polyline fill="none" stroke="#3b6ea8" points="1118,-536 1112,-536 "/>
+<text text-anchor="middle" x="1050" y="-521.5" font-family="Sans" font-size="10.00">1.5 Grundsteuerbescheid</text>
+</g>
+<!-- rh_g&#45;&gt;rh_gd -->
+<g id="edge5" class="edge">
+<title>rh_g&#45;&gt;rh_gd</title>
+<path fill="none" stroke="#888888" d="M828.09,-524C868.28,-524 932.82,-524 981.79,-524"/>
+</g>
+<!-- rh_vd -->
+<g id="node8" class="node">
+<title>rh_vd</title>
+<polygon fill="#fff6c8" stroke="#3b6ea8" points="1123,-497 971,-497 971,-461 1129,-461 1129,-491 1123,-497"/>
+<polyline fill="none" stroke="#3b6ea8" points="1123,-497 1123,-491 "/>
+<polyline fill="none" stroke="#3b6ea8" points="1129,-491 1123,-491 "/>
+<text text-anchor="middle" x="1050" y="-482" font-family="Sans" font-size="10.00">1.6 Handwerkerrechnung</text>
+<text text-anchor="middle" x="1050" y="-471" font-family="Sans" font-size="10.00">[Annahme: Vorgang als Ebene]</text>
+</g>
+<!-- rh_v&#45;&gt;rh_vd -->
+<g id="edge7" class="edge">
+<title>rh_v&#45;&gt;rh_vd</title>
+<path fill="none" stroke="#888888" d="M855.06,-479C890.21,-479 933.94,-479 970.99,-479"/>
+</g>
+<!-- dl_d -->
+<g id="node10" class="node">
+<title>dl_d</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="1147,-408.5 947,-408.5 947,-367.5 1153,-367.5 1153,-402.5 1147,-408.5"/>
+<polyline fill="none" stroke="#c0392b" points="1147,-408.5 1147,-402.5 "/>
+<polyline fill="none" stroke="#c0392b" points="1153,-402.5 1147,-402.5 "/>
+<text text-anchor="middle" x="1050" y="-396.5" font-family="Sans" font-size="10.00">1.2 Darlehensvertrag · 1.3 Grundschuld ·</text>
+<text text-anchor="middle" x="1050" y="-385.5" font-family="Sans" font-size="10.00">1.4 Jahreskontoauszug/2026</text>
+<text text-anchor="middle" x="1050" y="-374.5" font-family="Sans" font-size="10.00">hier oder unter Finanzen? (F1)</text>
+</g>
+<!-- rh_dl&#45;&gt;dl_d -->
+<g id="edge9" class="edge">
+<title>rh_dl&#45;&gt;dl_d</title>
+<path fill="none" stroke="#888888" d="M830.03,-427.04C854.51,-422.72 886.58,-417.06 915,-412 925.35,-410.16 936.16,-408.23 946.94,-406.3"/>
+</g>
+<!-- fa_d -->
+<g id="node12" class="node">
+<title>fa_d</title>
+<polygon fill="#fff6c8" stroke="#3b6ea8" points="592,-460 391,-460 391,-424 598,-424 598,-454 592,-460"/>
+<polyline fill="none" stroke="#3b6ea8" points="592,-460 592,-454 "/>
+<polyline fill="none" stroke="#3b6ea8" points="598,-454 592,-454 "/>
+<text text-anchor="middle" x="494.5" y="-445" font-family="Sans" font-size="10.00">Ehe: 1.8 Heiratsurkunde</text>
+<text text-anchor="middle" x="494.5" y="-434" font-family="Sans" font-size="10.00">[Annahme: Verhältnis ohne Gegenpartei]</text>
+</g>
+<!-- fa&#45;&gt;fa_d -->
+<g id="edge11" class="edge">
+<title>fa&#45;&gt;fa_d</title>
+<path fill="none" stroke="#888888" d="M325.04,-438.31C345.13,-438.75 368.15,-439.26 390.57,-439.75"/>
+</g>
+<!-- ar1 -->
+<g id="node14" class="node">
+<title>ar1</title>
+<polygon fill="#dff3e6" stroke="#2e8b57" points="566,-415 563,-419 542,-419 539,-415 423,-415 423,-379 566,-379 566,-415"/>
+<text text-anchor="middle" x="494.5" y="-394.5" font-family="Sans" font-size="10.00">Arbeitsverhältnis Tom bei Y</text>
+</g>
+<!-- ar&#45;&gt;ar1 -->
+<g id="edge13" class="edge">
+<title>ar&#45;&gt;ar1</title>
+<path fill="none" stroke="#888888" d="M320.61,-387.16C351.39,-388.91 389.96,-391.11 422.85,-392.98"/>
+</g>
+<!-- ar_d -->
+<g id="node15" class="node">
+<title>ar_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="909,-407 664,-407 664,-371 915,-371 915,-401 909,-407"/>
+<polyline fill="none" stroke="#3b6ea8" points="909,-407 909,-401 "/>
+<polyline fill="none" stroke="#3b6ea8" points="915,-401 909,-401 "/>
+<text text-anchor="middle" x="789.5" y="-386.5" font-family="Sans" font-size="10.00">1.9 Arbeitsvertrag · 1.10 Lohnabrechnungen/2026</text>
+</g>
+<!-- ar1&#45;&gt;ar_d -->
+<g id="edge14" class="edge">
+<title>ar1&#45;&gt;ar_d</title>
+<path fill="none" stroke="#888888" d="M566.05,-395.07C595.43,-394.27 630.44,-393.32 663.9,-392.4"/>
+</g>
+<!-- fi1 -->
+<g id="node17" class="node">
+<title>fi1</title>
+<polygon fill="white" stroke="#3b6ea8" points="626,-370 357,-370 357,-334 632,-334 632,-364 626,-370"/>
+<polyline fill="none" stroke="#3b6ea8" points="626,-370 626,-364 "/>
+<polyline fill="none" stroke="#3b6ea8" points="632,-364 626,-364 "/>
+<text text-anchor="middle" x="494.5" y="-349.5" font-family="Sans" font-size="10.00">Zahlungsdienstleister: 1.14 Monatsabrechnungen/2026</text>
+</g>
+<!-- fi&#45;&gt;fi1 -->
+<g id="edge16" class="edge">
+<title>fi&#45;&gt;fi1</title>
+<path fill="none" stroke="#888888" d="M323.55,-330.43C333.99,-331.76 345.26,-333.19 356.85,-334.66"/>
+</g>
+<!-- fi2 -->
+<g id="node18" class="node">
+<title>fi2</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" stroke-dasharray="5,2" points="830,-354 827,-358 806,-358 803,-354 749,-354 749,-318 830,-318 830,-354"/>
+<text text-anchor="middle" x="789.5" y="-333.5" font-family="Sans" font-size="10.00">Baudarlehen?</text>
+</g>
+<!-- fi&#45;&gt;fi2 -->
+<g id="edge17" class="edge">
+<title>fi&#45;&gt;fi2</title>
+<path fill="none" stroke="#888888" d="M323.8,-323.77C396.29,-324.81 523.23,-326.88 632,-330 671.82,-331.14 717.31,-332.94 748.95,-334.27"/>
+</g>
+<!-- fi2&#45;&gt;dl_d -->
+<g id="edge18" class="edge">
+<title>fi2&#45;&gt;dl_d</title>
+<path fill="none" stroke="#c0392b" stroke-dasharray="5,2" d="M830.04,-343.95C861.16,-350.21 905.96,-359.23 946.94,-367.47"/>
+</g>
+<!-- ve_d -->
+<g id="node20" class="node">
+<title>ve_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="568,-306 415,-306 415,-270 574,-270 574,-300 568,-306"/>
+<polyline fill="none" stroke="#3b6ea8" points="568,-306 568,-300 "/>
+<polyline fill="none" stroke="#3b6ea8" points="574,-300 568,-300 "/>
+<text text-anchor="middle" x="494.5" y="-285.5" font-family="Sans" font-size="10.00">Betriebshaftpflicht: 1.17 Police</text>
+</g>
+<!-- ve&#45;&gt;ve_d -->
+<g id="edge20" class="edge">
+<title>ve&#45;&gt;ve_d</title>
+<path fill="none" stroke="#888888" d="M309.6,-279.95C339.47,-281.26 379.62,-283.02 414.78,-284.55"/>
+</g>
+<!-- st_u -->
+<g id="node22" class="node">
+<title>st_u</title>
+<polygon fill="#fff6c8" stroke="#3b6ea8" points="600.5,-261 382.5,-261 382.5,-225 606.5,-225 606.5,-255 600.5,-261"/>
+<polyline fill="none" stroke="#3b6ea8" points="600.5,-261 600.5,-255 "/>
+<polyline fill="none" stroke="#3b6ea8" points="606.5,-255 600.5,-255 "/>
+<text text-anchor="middle" x="494.5" y="-246" font-family="Sans" font-size="10.00">Umsatzsteuer: 1.15 Voranmeldungen/2026</text>
+<text text-anchor="middle" x="494.5" y="-235" font-family="Sans" font-size="10.00">[Annahme: gesetzliches Verhältnis als Ebene]</text>
+</g>
+<!-- st&#45;&gt;st_u -->
+<g id="edge22" class="edge">
+<title>st&#45;&gt;st_u</title>
+<path fill="none" stroke="#888888" d="M291.21,-234.15C313.9,-235.14 348.33,-236.65 382.39,-238.14"/>
+</g>
+<!-- st_e -->
+<g id="node23" class="node">
+<title>st_e</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="597.5,-216 385.5,-216 385.5,-180 603.5,-180 603.5,-210 597.5,-216"/>
+<polyline fill="none" stroke="#c0392b" points="597.5,-216 597.5,-210 "/>
+<polyline fill="none" stroke="#c0392b" points="603.5,-210 597.5,-210 "/>
+<text text-anchor="middle" x="494.5" y="-201" font-family="Sans" font-size="10.00">Einkommensteuer: 1.16 Bescheid für 2025,</text>
+<text text-anchor="middle" x="494.5" y="-190" font-family="Sans" font-size="10.00">datiert 08/2026 → /2025 oder /2026? (F2)</text>
+</g>
+<!-- st&#45;&gt;st_e -->
+<g id="edge23" class="edge">
+<title>st&#45;&gt;st_e</title>
+<path fill="none" stroke="#888888" d="M291.21,-228.99C314.54,-225.41 350.29,-219.94 385.29,-214.58"/>
+</g>
+<!-- ku_d -->
+<g id="node25" class="node">
+<title>ku_d</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="596,-171 387,-171 387,-135 602,-135 602,-165 596,-171"/>
+<polyline fill="none" stroke="#c0392b" points="596,-171 596,-165 "/>
+<polyline fill="none" stroke="#c0392b" points="602,-165 596,-165 "/>
+<text text-anchor="middle" x="494.5" y="-156" font-family="Sans" font-size="10.00">1.13 rund 400 Rechnungen an Endkunden:</text>
+<text text-anchor="middle" x="494.5" y="-145" font-family="Sans" font-size="10.00">je Kunde ein Ordner? (F3)</text>
+</g>
+<!-- ku&#45;&gt;ku_d -->
+<g id="edge25" class="edge">
+<title>ku&#45;&gt;ku_d</title>
+<path fill="none" stroke="#888888" d="M291.21,-169.82C314.89,-167.85 351.37,-164.82 386.87,-161.87"/>
+</g>
+<!-- li_d -->
+<g id="node27" class="node">
+<title>li_d</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="608,-126 375,-126 375,-90 614,-90 614,-120 608,-126"/>
+<polyline fill="none" stroke="#c0392b" points="608,-126 608,-120 "/>
+<polyline fill="none" stroke="#c0392b" points="614,-120 608,-120 "/>
+<text text-anchor="middle" x="494.5" y="-111" font-family="Sans" font-size="10.00">Tonhandel Z: 1.12 Lieferantenrechnungen/2026</text>
+<text text-anchor="middle" x="494.5" y="-100" font-family="Sans" font-size="10.00">oder Belegstapel? (F3)</text>
+</g>
+<!-- li&#45;&gt;li_d -->
+<g id="edge27" class="edge">
+<title>li&#45;&gt;li_d</title>
+<path fill="none" stroke="#888888" d="M299.7,-114.78C320.18,-114.07 347.42,-113.11 374.99,-112.15"/>
+</g>
+<!-- ta_d -->
+<g id="node29" class="node">
+<title>ta_d</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="562.5,-81 420.5,-81 420.5,-45 568.5,-45 568.5,-75 562.5,-81"/>
+<polyline fill="none" stroke="#c0392b" points="562.5,-81 562.5,-75 "/>
+<polyline fill="none" stroke="#c0392b" points="568.5,-75 562.5,-75 "/>
+<text text-anchor="middle" x="494.5" y="-66" font-family="Sans" font-size="10.00">1.11 Gewerbeanmeldung:</text>
+<text text-anchor="middle" x="494.5" y="-55" font-family="Sans" font-size="10.00">kein Ort für die Tätigkeit (F5)</text>
+</g>
+<!-- ta&#45;&gt;ta_d -->
+<g id="edge29" class="edge">
+<title>ta&#45;&gt;ta_d</title>
+<path fill="none" stroke="#888888" d="M325.04,-63C354.26,-63 389.64,-63 420.42,-63"/>
+</g>
+<!-- rk_d -->
+<g id="node31" class="node">
+<title>rk_d</title>
+<polygon fill="white" stroke="#999999" points="535.5,-36 447.5,-36 447.5,0 541.5,0 541.5,-30 535.5,-36"/>
+<polyline fill="none" stroke="#999999" points="535.5,-36 535.5,-30 "/>
+<polyline fill="none" stroke="#999999" points="541.5,-30 535.5,-30 "/>
+<text text-anchor="middle" x="494.5" y="-15.5" font-family="Sans" font-size="10.00">1.18 Werbebrief</text>
+</g>
+<!-- rk&#45;&gt;rk_d -->
+<g id="edge31" class="edge">
+<title>rk&#45;&gt;rk_d</title>
+<path fill="none" stroke="#888888" d="M293.94,-18C332.61,-18 401.57,-18 447.43,-18"/>
+</g>
+</g>
+</svg>
+<table>
+<tr><th>Nr.</th><th>Dokument</th><th>Pfad unter „Haushalt Ahorn“</th><th>hängt an</th><th>Befund</th></tr>
+<tr class="ok"><td>1.1</td><td>Notarieller Kaufvertrag Reihenhaus, 2021</td><td>Wohnen / Reihenhaus</td><td>begründet Eigentum (Gegenstand Reihenhaus, gehört Lena und Tom je ½)</td><td>Glatt. Verwendung 85 % Wohnen, 15 % betrieblich steht am Gegenstand. Ob Eigentum unter „Finanzen &amp; Vermögen“ gehört, bleibt offen (E11).</td></tr>
+<tr class="zwei"><td>1.2</td><td>Darlehensvertrag Baufinanzierung, Bank Y</td><td>A: Wohnen / Reihenhaus / Baudarlehen<br>B: Finanzen &amp; Vermögen / Baudarlehen</td><td>begründet Verhältnis Darlehen; das begründet Pflicht Zins und Tilgung, monatlich</td><td>Das Haus sichert das Darlehen, nicht umgekehrt. Bei der Kfz-Versicherung ist es andersherum, sie liegt beim Auto. Zwei Antworten (F1).</td></tr>
+<tr class="ann"><td>1.3</td><td>Grundschuldbestellung</td><td>wie 1.2</td><td>begründet Sicherungsrecht; betrifft Reihenhaus und Darlehen</td><td>Ein Verhältnis zwischen einem Gegenstand und einem anderen Verhältnis; die Skizze kennt „sichert ab“ nur von Verhältnis zu Gegenstand (A1).</td></tr>
+<tr class="ann"><td>1.4</td><td>Jahreskontoauszug Darlehen 2026</td><td>wie 1.2 / 2026</td><td>erfüllt Pflicht Zins und Tilgung (Nachweis)</td><td>Der Zinsanteil ist zu 15 % betrieblich. Die Verwendung muss dafür am Verhältnis stehen können, nicht nur am Gegenstand (A3).</td></tr>
+<tr class="ok"><td>1.5</td><td>Grundsteuerbescheid</td><td>Wohnen / Reihenhaus / Grundsteuer</td><td>begründet Verhältnis Grundsteuer (Gesetz, Gegenseite Gemeinde) und vierteljährliche Pflicht; löst Einspruchsfrist aus</td><td>Glatt, wie Kfz-Steuer in der Skizze.</td></tr>
+<tr class="ann"><td>1.6</td><td>Handwerkerrechnung Dachreparatur, 06/2026</td><td>Wohnen / Reihenhaus / Dachreparatur</td><td>begründet Zahlungspflicht an Dachdecker; betrifft Vorgang Dachreparatur</td><td>Die Pfadregel kennt keine Vorgangsebene, die Skizze nutzt sie aber (Parkschaden). Annahme: ein Vorgang darf Ebene unter dem Ding sein (A1). Verwendung zweifach: 15 % betrieblich, Lohnanteil als haushaltsnahe Leistung.</td></tr>
+<tr class="ok"><td>1.7</td><td>Wohngebäudeversicherung, Police</td><td>Wohnen / Reihenhaus / Wohngebäudeversicherung</td><td>begründet Verhältnis, sichert Reihenhaus ab</td><td>Glatt.</td></tr>
+<tr class="ann"><td>1.8</td><td>Heiratsurkunde</td><td>Familie &amp; Beziehungen / Ehe</td><td>begründet Verhältnis Ehe (Gesetz) zwischen Lena und Tom</td><td>Beide Parteien gehören zum Stamm, eine Gegenpartei von außen gibt es nicht; die Skizze verlangt aber eine (A7).</td></tr>
+<tr class="ok"><td>1.9</td><td>Arbeitsvertrag Tom</td><td>Arbeit &amp; Einkommen / Arbeitsverhältnis Tom bei Y</td><td>begründet Verhältnis; das begründet Anspruch auf Lohn</td><td>Glatt, wenn ein Verhältnis ohne Gegenstand selbst die Ding-Ebene sein darf (A1). Die Person steht nur im Namen des Dings.</td></tr>
+<tr class="ok"><td>1.10</td><td>Lohnabrechnung 11/2026</td><td>wie 1.9 / 2026</td><td>erfüllt Anspruch auf Lohn (Nachweis)</td><td>Glatt.</td></tr>
+<tr class="zwei"><td>1.11</td><td>Gewerbeanmeldung Lena</td><td>A: neuer Ordner „Keramikshop“ unter dem Stamm<br>B: kein eigener Ort, Tätigkeit als Wert der Verwendung</td><td>begründet Akteursmerkmal „Gewerbe“ an Lena; löst Pflichten aus (Gewerbesteuererklärung, Kammerbeitrag)</td><td>Die Skizze hat keine Kante vom Dokument zum Akteursmerkmal (A5) und keinen Ort für die Tätigkeit selbst (F5).</td></tr>
+<tr class="zwei"><td>1.12</td><td>Lieferantenrechnungen Ton und Glasur, etwa monatlich</td><td>A: Lieferanten / Tonhandel Z / 2026<br>B: Belegstapel / 2026</td><td>begründet Zahlungspflicht</td><td>Die Ware ist kein Gegenstand, den man verfolgen will. Massenbeleg (F3).</td></tr>
+<tr class="zwei"><td>1.13</td><td>Ausgangsrechnungen des Shops an Endkunden, rund 400 im Jahr</td><td>A: Kunden / je Kunde ein Ordner<br>B: Belegstapel / 2026</td><td>begründet Anspruch; eröffnet Widerrufsfrist von 14 Tagen für den Kunden</td><td>Pfadregel ergäbe 400 Ordner mit je einem Dokument (F3). Die Widerrufsfrist läuft gegen Lena: Gestaltungsfristen brauchen eine Richtung (A6).</td></tr>
+<tr class="ok"><td>1.14</td><td>Monatsabrechnung Zahlungsdienstleister</td><td>Finanzen &amp; Vermögen / Zahlungsdienstleister / 2026</td><td>erfüllt rund 35 Ansprüche aus 1.13; begründet Pflicht Gebühren</td><td>Glatt; ein Dokument erfüllt viele Leistungen (n:m).</td></tr>
+<tr class="ann"><td>1.15</td><td>Umsatzsteuer-Voranmeldung 10/2026 mit Übermittlungsprotokoll</td><td>Steuern / Umsatzsteuer / 2026</td><td>erfüllt Pflicht, ausgelöst durch das Merkmal „umsatzsteuerpflichtig“</td><td>Die Pflicht hängt an keinem Ding. Annahme: die gesetzliche Steuerpflicht ist ein Verhältnis und damit die Ding-Ebene (A4).</td></tr>
+<tr class="zwei"><td>1.16</td><td>Einkommensteuerbescheid 2025, datiert 08/2026</td><td>A: Steuern / Einkommensteuer / 2026 (Belegdatum, E12)<br>B: Steuern / Einkommensteuer / 2025 (Veranlagungsjahr)</td><td>begründet Nachzahlung oder Erstattung; löst Einspruchsfrist aus; betrifft beide Personen</td><td>E12 legt den Bescheid unter 2026, gesucht wird er unter 2025 (F2).</td></tr>
+<tr class="ann"><td>1.17</td><td>Betriebshaftpflicht, Police</td><td>Versicherungen / Betriebshaftpflicht</td><td>begründet Verhältnis; Verwendung 100 % betrieblich</td><td>Police ohne Ding, Bereich direkt (Regel kommt mit #2). Das Vokabular sagt „Versicherungen“, die Skizze „Absicherung“ (A8).</td></tr>
+<tr class="ok"><td>1.18</td><td>Werbebrief der Bank</td><td>Restkorb</td><td>nichts</td><td>Glatt.</td></tr>
+</table>
+<p><b>Gedankenexperiment Trennung:</b> Zieht Tom aus, bekommt er einen eigenen Haushalt. Das Haus gehört beiden je zur
+Hälfte und liegt danach in genau einem Stamm; Toms Arbeitsordner zieht mit ihm um. Weil der Haushalt kein Rechtsträger
+ist, muss die Ablage bei jeder Haushaltsänderung umziehen (F8).</p>
+
+<h2>Figur 2: Haushalt Erle</h2>
+<p>Jonas Erle ist IT-Berater, freiberuflich und umsatzsteuerpflichtig, lebt allein in einer Mietwohnung mit
+Arbeitszimmer (20 %), ist privat krankenversichert und arbeitet über eine Vermittlungsagentur.</p>
+<svg width="1272pt" height="519pt"
+ viewBox="0.00 0.00 1272.00 518.50" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 514.5)">
+<title>figur2</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-514.5 1268,-514.5 1268,4 -4,4"/>
+<!-- h -->
+<g id="node1" class="node">
+<title>h</title>
+<polygon fill="#fff6c8" stroke="#b8a000" points="199,-259.5 196,-263.5 175,-263.5 172,-259.5 0,-259.5 0,-218.5 199,-218.5 199,-259.5"/>
+<text text-anchor="middle" x="99.5" y="-247.5" font-family="Sans" font-size="10.00">Haushalt Erle</text>
+<text text-anchor="middle" x="99.5" y="-236.5" font-family="Sans" font-size="10.00">Jonas Erle: IT&#45;Berater, freiberuflich,</text>
+<text text-anchor="middle" x="99.5" y="-225.5" font-family="Sans" font-size="10.00">umsatzsteuerpflichtig, privat versichert</text>
+</g>
+<!-- wo -->
+<g id="node2" class="node">
+<title>wo</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="327.5,-500 324.5,-504 303.5,-504 300.5,-500 271.5,-500 271.5,-464 327.5,-464 327.5,-500"/>
+<text text-anchor="middle" x="299.5" y="-479.5" font-family="Sans" font-size="10.00">Wohnen</text>
+</g>
+<!-- h&#45;&gt;wo -->
+<g id="edge1" class="edge">
+<title>h&#45;&gt;wo</title>
+<path fill="none" stroke="#888888" d="M108.03,-259.55C124.3,-301.36 166.57,-397.11 231,-453 242.56,-463.03 258.12,-470.03 271.38,-474.63"/>
+</g>
+<!-- ku -->
+<g id="node6" class="node">
+<title>ku</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="326.5,-448 323.5,-452 302.5,-452 299.5,-448 272.5,-448 272.5,-412 326.5,-412 326.5,-448"/>
+<text text-anchor="middle" x="299.5" y="-427.5" font-family="Sans" font-size="10.00">Kunden</text>
+</g>
+<!-- h&#45;&gt;ku -->
+<g id="edge5" class="edge">
+<title>h&#45;&gt;ku</title>
+<path fill="none" stroke="#888888" d="M113.29,-259.58C134.42,-292.23 179.45,-356.36 231,-397 243.4,-406.77 259.15,-414.68 272.33,-420.3"/>
+</g>
+<!-- be -->
+<g id="node13" class="node">
+<title>be</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="362.5,-392 359.5,-396 338.5,-396 335.5,-392 236.5,-392 236.5,-356 362.5,-356 362.5,-392"/>
+<text text-anchor="middle" x="299.5" y="-371.5" font-family="Sans" font-size="10.00">Besitz &amp; Anschaffungen</text>
+</g>
+<!-- h&#45;&gt;be -->
+<g id="edge12" class="edge">
+<title>h&#45;&gt;be</title>
+<path fill="none" stroke="#888888" d="M129.35,-259.5C155.67,-278.12 195.73,-306.22 231,-330 243.87,-338.68 258.27,-348.11 270.46,-356"/>
+</g>
+<!-- ko -->
+<g id="node15" class="node">
+<title>ko</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="368,-325 365,-329 344,-329 341,-325 231,-325 231,-289 368,-289 368,-325"/>
+<text text-anchor="middle" x="299.5" y="-304.5" font-family="Sans" font-size="10.00">Kommunikation &amp; Medien</text>
+</g>
+<!-- h&#45;&gt;ko -->
+<g id="edge14" class="edge">
+<title>h&#45;&gt;ko</title>
+<path fill="none" stroke="#888888" d="M157.89,-259.56C180.62,-267.62 207,-276.86 231,-285 234.85,-286.31 238.83,-287.64 242.84,-288.98"/>
+</g>
+<!-- ge -->
+<g id="node18" class="node">
+<title>ge</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="335,-181 332,-185 311,-185 308,-181 264,-181 264,-145 335,-145 335,-181"/>
+<text text-anchor="middle" x="299.5" y="-160.5" font-family="Sans" font-size="10.00">Gesundheit</text>
+</g>
+<!-- h&#45;&gt;ge -->
+<g id="edge17" class="edge">
+<title>h&#45;&gt;ge</title>
+<path fill="none" stroke="#888888" d="M154.08,-218.43C189.01,-205.03 233.58,-187.92 263.9,-176.28"/>
+</g>
+<!-- ve -->
+<g id="node22" class="node">
+<title>ve</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="345,-280 342,-284 321,-284 318,-280 254,-280 254,-244 345,-244 345,-280"/>
+<text text-anchor="middle" x="299.5" y="-259.5" font-family="Sans" font-size="10.00">Versicherungen</text>
+</g>
+<!-- h&#45;&gt;ve -->
+<g id="edge21" class="edge">
+<title>h&#45;&gt;ve</title>
+<path fill="none" stroke="#888888" d="M199.21,-250.47C218.39,-252.69 237.58,-254.92 253.91,-256.82"/>
+</g>
+<!-- vo -->
+<g id="node24" class="node">
+<title>vo</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="355,-235 352,-239 331,-239 328,-235 244,-235 244,-199 355,-199 355,-235"/>
+<text text-anchor="middle" x="299.5" y="-214.5" font-family="Sans" font-size="10.00">Vorsorge &amp; Nachlass</text>
+</g>
+<!-- h&#45;&gt;vo -->
+<g id="edge23" class="edge">
+<title>h&#45;&gt;vo</title>
+<path fill="none" stroke="#888888" d="M199.21,-228.03C214.61,-226.32 230.02,-224.61 243.95,-223.06"/>
+</g>
+<!-- fi -->
+<g id="node26" class="node">
+<title>fi</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="359,-131 356,-135 335,-135 332,-131 240,-131 240,-95 359,-95 359,-131"/>
+<text text-anchor="middle" x="299.5" y="-110.5" font-family="Sans" font-size="10.00">Finanzen &amp; Vermögen</text>
+</g>
+<!-- h&#45;&gt;fi -->
+<g id="edge26" class="edge">
+<title>h&#45;&gt;fi</title>
+<path fill="none" stroke="#888888" d="M124.24,-218.27C149.47,-196.95 191.14,-163.75 231,-141 237.17,-137.48 243.87,-134.16 250.58,-131.12"/>
+</g>
+<!-- st -->
+<g id="node28" class="node">
+<title>st</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="326.5,-83 323.5,-87 302.5,-87 299.5,-83 272.5,-83 272.5,-47 326.5,-47 326.5,-83"/>
+<text text-anchor="middle" x="299.5" y="-62.5" font-family="Sans" font-size="10.00">Steuern</text>
+</g>
+<!-- h&#45;&gt;st -->
+<g id="edge28" class="edge">
+<title>h&#45;&gt;st</title>
+<path fill="none" stroke="#888888" d="M113.73,-218.49C134.97,-187.05 179.54,-126.81 231,-91 243.47,-82.32 259.23,-76.04 272.39,-71.82"/>
+</g>
+<!-- rk -->
+<g id="node32" class="node">
+<title>rk</title>
+<polygon fill="#f0f0f0" stroke="#999999" points="329,-38 326,-42 305,-42 302,-38 270,-38 270,-2 329,-2 329,-38"/>
+<text text-anchor="middle" x="299.5" y="-17.5" font-family="Sans" font-size="10.00">Restkorb</text>
+</g>
+<!-- h&#45;&gt;rk -->
+<g id="edge32" class="edge">
+<title>h&#45;&gt;rk</title>
+<path fill="none" stroke="#888888" d="M108.83,-218.28C125.83,-178.54 168.31,-91.24 231,-43 242.28,-34.32 257.05,-28.79 269.89,-25.34"/>
+</g>
+<!-- mw -->
+<g id="node3" class="node">
+<title>mw</title>
+<polygon fill="#fff6c8" stroke="#2e8b57" points="616,-510.5 613,-514.5 592,-514.5 589,-510.5 454,-510.5 454,-469.5 616,-469.5 616,-510.5"/>
+<text text-anchor="middle" x="535" y="-498.5" font-family="Sans" font-size="10.00">Mietwohnung</text>
+<text text-anchor="middle" x="535" y="-487.5" font-family="Sans" font-size="10.00">(nutzt, gehört dem Vermieter)</text>
+<text text-anchor="middle" x="535" y="-476.5" font-family="Sans" font-size="10.00">Arbeitszimmer 20 % betrieblich</text>
+</g>
+<!-- wo&#45;&gt;mw -->
+<g id="edge2" class="edge">
+<title>wo&#45;&gt;mw</title>
+<path fill="none" stroke="#888888" d="M327.74,-482.93C358.54,-483.99 410.1,-485.76 453.97,-487.26"/>
+</g>
+<!-- mv -->
+<g id="node4" class="node">
+<title>mv</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="875.5,-508 872.5,-512 851.5,-512 848.5,-508 803.5,-508 803.5,-472 875.5,-472 875.5,-508"/>
+<text text-anchor="middle" x="839.5" y="-487.5" font-family="Sans" font-size="10.00">Mietvertrag</text>
+</g>
+<!-- mw&#45;&gt;mv -->
+<g id="edge3" class="edge">
+<title>mw&#45;&gt;mv</title>
+<path fill="none" stroke="#888888" d="M616.27,-490C677.18,-490 757.96,-490 803.45,-490"/>
+</g>
+<!-- mv_d -->
+<g id="node5" class="node">
+<title>mv_d</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="1252,-510.5 1015,-510.5 1015,-469.5 1258,-469.5 1258,-504.5 1252,-510.5"/>
+<polyline fill="none" stroke="#c0392b" points="1252,-510.5 1252,-504.5 "/>
+<polyline fill="none" stroke="#c0392b" points="1258,-504.5 1252,-504.5 "/>
+<text text-anchor="middle" x="1136.5" y="-498.5" font-family="Sans" font-size="10.00">2.1 Mietvertrag ·</text>
+<text text-anchor="middle" x="1136.5" y="-487.5" font-family="Sans" font-size="10.00">2.2 Nebenkostenabrechnung 2025 von 05/2026:</text>
+<text text-anchor="middle" x="1136.5" y="-476.5" font-family="Sans" font-size="10.00">/2025 oder /2026? (F2)</text>
+</g>
+<!-- mv&#45;&gt;mv_d -->
+<g id="edge4" class="edge">
+<title>mv&#45;&gt;mv_d</title>
+<path fill="none" stroke="#888888" d="M875.79,-490C910.28,-490 964.76,-490 1014.94,-490"/>
+</g>
+<!-- ag -->
+<g id="node7" class="node">
+<title>ag</title>
+<polygon fill="#fff6c8" stroke="#2e8b57" points="608,-460 605,-464 584,-464 581,-460 462,-460 462,-424 608,-424 608,-460"/>
+<text text-anchor="middle" x="535" y="-439.5" font-family="Sans" font-size="10.00">Agentur A (Rahmenvertrag)</text>
+</g>
+<!-- ku&#45;&gt;ag -->
+<g id="edge6" class="edge">
+<title>ku&#45;&gt;ag</title>
+<path fill="none" stroke="#888888" d="M326.83,-431.35C359.33,-433.02 415.92,-435.93 461.75,-438.29"/>
+</g>
+<!-- ag_d -->
+<g id="node8" class="node">
+<title>ag_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="887,-461 786,-461 786,-425 893,-425 893,-455 887,-461"/>
+<polyline fill="none" stroke="#3b6ea8" points="887,-461 887,-455 "/>
+<polyline fill="none" stroke="#3b6ea8" points="893,-455 887,-455 "/>
+<text text-anchor="middle" x="839.5" y="-440.5" font-family="Sans" font-size="10.00">2.3 Rahmenvertrag</text>
+</g>
+<!-- ag&#45;&gt;ag_d -->
+<g id="edge7" class="edge">
+<title>ag&#45;&gt;ag_d</title>
+<path fill="none" stroke="#888888" d="M608.07,-442.24C662.77,-442.42 736.71,-442.66 785.92,-442.83"/>
+</g>
+<!-- pr -->
+<g id="node9" class="node">
+<title>pr</title>
+<polygon fill="#fff6c8" stroke="#2e8b57" points="905,-416 902,-420 881,-420 878,-416 774,-416 774,-380 905,-380 905,-416"/>
+<text text-anchor="middle" x="839.5" y="-401" font-family="Sans" font-size="10.00">Projekt Datenmigration</text>
+<text text-anchor="middle" x="839.5" y="-390" font-family="Sans" font-size="10.00">(Verhältnis im Verhältnis)</text>
+</g>
+<!-- ag&#45;&gt;pr -->
+<g id="edge8" class="edge">
+<title>ag&#45;&gt;pr</title>
+<path fill="none" stroke="#888888" d="M608.07,-431.52C658.49,-424.18 725.25,-414.47 773.93,-407.39"/>
+</g>
+<!-- sf -->
+<g id="node12" class="node">
+<title>sf</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="942,-309 731,-309 731,-273 948,-273 948,-303 942,-309"/>
+<polyline fill="none" stroke="#c0392b" points="942,-309 942,-303 "/>
+<polyline fill="none" stroke="#c0392b" points="948,-303 942,-303 "/>
+<text text-anchor="middle" x="839.5" y="-294" font-family="Sans" font-size="10.00">2.16 Statusfeststellung:</text>
+<text text-anchor="middle" x="839.5" y="-283" font-family="Sans" font-size="10.00">hier oder bei der Rentenversicherung? (F1)</text>
+</g>
+<!-- ag&#45;&gt;sf -->
+<g id="edge11" class="edge">
+<title>ag&#45;&gt;sf</title>
+<path fill="none" stroke="#888888" d="M608.13,-440.44C629.28,-437.36 651.64,-431.32 670,-420 690.58,-407.31 684.3,-392.47 702,-376 731.94,-348.14 772.31,-324.33 801.38,-309.06"/>
+</g>
+<!-- pr_d -->
+<g id="node10" class="node">
+<title>pr_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="1258,-393 1009,-393 1009,-357 1264,-357 1264,-387 1258,-393"/>
+<polyline fill="none" stroke="#3b6ea8" points="1258,-393 1258,-387 "/>
+<polyline fill="none" stroke="#3b6ea8" points="1264,-387 1258,-387 "/>
+<text text-anchor="middle" x="1136.5" y="-372.5" font-family="Sans" font-size="10.00">2.4 Projektvertrag · 2.5 Ausgangsrechnungen/2026</text>
+</g>
+<!-- pr&#45;&gt;pr_d -->
+<g id="edge9" class="edge">
+<title>pr&#45;&gt;pr_d</title>
+<path fill="none" stroke="#888888" d="M905.24,-392.95C935.68,-390.58 973.08,-387.66 1008.82,-384.88"/>
+</g>
+<!-- pr_r -->
+<g id="node11" class="node">
+<title>pr_r</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="1201,-438 1066,-438 1066,-402 1207,-402 1207,-432 1201,-438"/>
+<polyline fill="none" stroke="#c0392b" points="1201,-438 1201,-432 "/>
+<polyline fill="none" stroke="#c0392b" points="1207,-432 1201,-432 "/>
+<text text-anchor="middle" x="1136.5" y="-423" font-family="Sans" font-size="10.00">2.6 Bahnticket, Hotel:</text>
+<text text-anchor="middle" x="1136.5" y="-412" font-family="Sans" font-size="10.00">hier oder Belegstapel? (F3)</text>
+</g>
+<!-- pr&#45;&gt;pr_r -->
+<g id="edge10" class="edge">
+<title>pr&#45;&gt;pr_r</title>
+<path fill="none" stroke="#888888" d="M905.24,-402.83C952.73,-406.37 1017.14,-411.17 1065.76,-414.8"/>
+</g>
+<!-- be_d -->
+<g id="node14" class="node">
+<title>be_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="629,-415 435,-415 435,-379 635,-379 635,-409 629,-415"/>
+<polyline fill="none" stroke="#3b6ea8" points="629,-415 629,-409 "/>
+<polyline fill="none" stroke="#3b6ea8" points="635,-409 629,-409 "/>
+<text text-anchor="middle" x="535" y="-394.5" font-family="Sans" font-size="10.00">Laptop: 2.7 Rechnung (90 % betrieblich)</text>
+</g>
+<!-- be&#45;&gt;be_d -->
+<g id="edge13" class="edge">
+<title>be&#45;&gt;be_d</title>
+<path fill="none" stroke="#888888" d="M362.77,-380.13C384.92,-382.32 410.45,-384.83 434.92,-387.24"/>
+</g>
+<!-- ko_d -->
+<g id="node16" class="node">
+<title>ko_d</title>
+<polygon fill="#fff6c8" stroke="#3b6ea8" points="662,-370 402,-370 402,-334 668,-334 668,-364 662,-370"/>
+<polyline fill="none" stroke="#3b6ea8" points="662,-370 662,-364 "/>
+<polyline fill="none" stroke="#3b6ea8" points="668,-364 662,-364 "/>
+<text text-anchor="middle" x="535" y="-355" font-family="Sans" font-size="10.00">Mobilfunkvertrag: 2.8 Vertrag · 2.9 Rechnungen/2026</text>
+<text text-anchor="middle" x="535" y="-344" font-family="Sans" font-size="10.00">[Annahme: Verwendung am Verhältnis]</text>
+</g>
+<!-- ko&#45;&gt;ko_d -->
+<g id="edge15" class="edge">
+<title>ko&#45;&gt;ko_d</title>
+<path fill="none" stroke="#888888" d="M368.08,-323.24C378.74,-325.62 389.65,-327.96 400,-330 406.82,-331.35 413.85,-332.68 420.95,-333.97"/>
+</g>
+<!-- ko_s -->
+<g id="node17" class="node">
+<title>ko_s</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="653,-325 411,-325 411,-289 659,-289 659,-319 653,-325"/>
+<polyline fill="none" stroke="#c0392b" points="653,-325 653,-319 "/>
+<polyline fill="none" stroke="#c0392b" points="659,-319 653,-319 "/>
+<text text-anchor="middle" x="535" y="-310" font-family="Sans" font-size="10.00">2.10 Software&#45;Abo:</text>
+<text text-anchor="middle" x="535" y="-299" font-family="Sans" font-size="10.00">Bereich unklar (hier oder neuer Geschäftsbereich)</text>
+</g>
+<!-- ko&#45;&gt;ko_s -->
+<g id="edge16" class="edge">
+<title>ko&#45;&gt;ko_s</title>
+<path fill="none" stroke="#888888" d="M368.04,-307C381.51,-307 396.05,-307 410.72,-307"/>
+</g>
+<!-- kv -->
+<g id="node19" class="node">
+<title>kv</title>
+<polygon fill="#dff3e6" stroke="#2e8b57" points="593,-171 590,-175 569,-175 566,-171 477,-171 477,-135 593,-135 593,-171"/>
+<text text-anchor="middle" x="535" y="-150.5" font-family="Sans" font-size="10.00">Krankenversicherung</text>
+</g>
+<!-- ge&#45;&gt;kv -->
+<g id="edge18" class="edge">
+<title>ge&#45;&gt;kv</title>
+<path fill="none" stroke="#888888" d="M335.21,-161.51C372.56,-159.91 432.56,-157.34 476.89,-155.45"/>
+</g>
+<!-- kv_d -->
+<g id="node20" class="node">
+<title>kv_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="952,-193 721,-193 721,-157 958,-157 958,-187 952,-193"/>
+<polyline fill="none" stroke="#3b6ea8" points="952,-193 952,-187 "/>
+<polyline fill="none" stroke="#3b6ea8" points="958,-187 952,-187 "/>
+<text text-anchor="middle" x="839.5" y="-172.5" font-family="Sans" font-size="10.00">2.11 Police · 2.13 Leistungsabrechnungen/2026</text>
+</g>
+<!-- kv&#45;&gt;kv_d -->
+<g id="edge19" class="edge">
+<title>kv&#45;&gt;kv_d</title>
+<path fill="none" stroke="#888888" d="M593.25,-157.16C629.22,-159.78 676.94,-163.25 720.73,-166.43"/>
+</g>
+<!-- kv_a -->
+<g id="node21" class="node">
+<title>kv_a</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="932,-148 741,-148 741,-112 938,-112 938,-142 932,-148"/>
+<polyline fill="none" stroke="#c0392b" points="932,-148 932,-142 "/>
+<polyline fill="none" stroke="#c0392b" points="938,-142 932,-142 "/>
+<text text-anchor="middle" x="839.5" y="-133" font-family="Sans" font-size="10.00">2.12 Arztrechnung: hier</text>
+<text text-anchor="middle" x="839.5" y="-122" font-family="Sans" font-size="10.00">oder eigener Behandlungsordner? (F1)</text>
+</g>
+<!-- kv&#45;&gt;kv_a -->
+<g id="edge20" class="edge">
+<title>kv&#45;&gt;kv_a</title>
+<path fill="none" stroke="#888888" d="M593.25,-148.65C634.79,-145.49 692,-141.14 740.71,-137.44"/>
+</g>
+<!-- ve_d -->
+<g id="node23" class="node">
+<title>ve_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="604.5,-280 459.5,-280 459.5,-244 610.5,-244 610.5,-274 604.5,-280"/>
+<polyline fill="none" stroke="#3b6ea8" points="604.5,-280 604.5,-274 "/>
+<polyline fill="none" stroke="#3b6ea8" points="610.5,-274 604.5,-274 "/>
+<text text-anchor="middle" x="535" y="-259.5" font-family="Sans" font-size="10.00">Berufshaftpflicht: 2.14 Police</text>
+</g>
+<!-- ve&#45;&gt;ve_d -->
+<g id="edge22" class="edge">
+<title>ve&#45;&gt;ve_d</title>
+<path fill="none" stroke="#888888" d="M345.24,-262C377.42,-262 421.58,-262 459.09,-262"/>
+</g>
+<!-- vo&#45;&gt;sf -->
+<g id="edge25" class="edge">
+<title>vo&#45;&gt;sf</title>
+<path fill="none" stroke="#c0392b" stroke-dasharray="5,2" d="M355.15,-219.7C450.47,-224.52 639.91,-234.59 670,-240 711.21,-247.42 756.57,-261.5 789.84,-272.99"/>
+</g>
+<!-- vo_d -->
+<g id="node25" class="node">
+<title>vo_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="664,-216 400,-216 400,-180 670,-180 670,-210 664,-216"/>
+<polyline fill="none" stroke="#3b6ea8" points="664,-216 664,-210 "/>
+<polyline fill="none" stroke="#3b6ea8" points="670,-210 664,-210 "/>
+<text text-anchor="middle" x="535" y="-195.5" font-family="Sans" font-size="10.00">Basisrente: 2.15 Vertrag · Beitragsbescheinigung/2026</text>
+</g>
+<!-- vo&#45;&gt;vo_d -->
+<g id="edge24" class="edge">
+<title>vo&#45;&gt;vo_d</title>
+<path fill="none" stroke="#888888" d="M355.25,-212.55C368.86,-211.44 384.06,-210.2 399.69,-208.93"/>
+</g>
+<!-- fi_d -->
+<g id="node27" class="node">
+<title>fi_d</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="630,-126 434,-126 434,-90 636,-90 636,-120 630,-126"/>
+<polyline fill="none" stroke="#c0392b" points="630,-126 630,-120 "/>
+<polyline fill="none" stroke="#c0392b" points="636,-120 630,-120 "/>
+<text text-anchor="middle" x="535" y="-111" font-family="Sans" font-size="10.00">Girokonto: 2.17 Kontoauszüge/2026</text>
+<text text-anchor="middle" x="535" y="-100" font-family="Sans" font-size="10.00">(gemischt: Prüfer sieht alles oder nichts)</text>
+</g>
+<!-- fi&#45;&gt;fi_d -->
+<g id="edge27" class="edge">
+<title>fi&#45;&gt;fi_d</title>
+<path fill="none" stroke="#888888" d="M359.12,-111.74C381.82,-111.26 408.45,-110.69 433.99,-110.14"/>
+</g>
+<!-- es -->
+<g id="node29" class="node">
+<title>es</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="586,-81 583,-85 562,-85 559,-81 484,-81 484,-45 586,-45 586,-81"/>
+<text text-anchor="middle" x="535" y="-60.5" font-family="Sans" font-size="10.00">Einkommensteuer</text>
+</g>
+<!-- st&#45;&gt;es -->
+<g id="edge29" class="edge">
+<title>st&#45;&gt;es</title>
+<path fill="none" stroke="#888888" d="M326.83,-64.77C364.76,-64.45 435.49,-63.84 483.65,-63.43"/>
+</g>
+<!-- es_d -->
+<g id="node30" class="node">
+<title>es_d</title>
+<polygon fill="#fff6c8" stroke="#3b6ea8" points="971,-103 702,-103 702,-67 977,-67 977,-97 971,-103"/>
+<polyline fill="none" stroke="#3b6ea8" points="971,-103 971,-97 "/>
+<polyline fill="none" stroke="#3b6ea8" points="977,-97 971,-97 "/>
+<text text-anchor="middle" x="839.5" y="-82.5" font-family="Sans" font-size="10.00">Erklärung 2025 (Vorgang): 2.18 Steuerberaterrechnung</text>
+</g>
+<!-- es&#45;&gt;es_d -->
+<g id="edge30" class="edge">
+<title>es&#45;&gt;es_d</title>
+<path fill="none" stroke="#888888" d="M586.29,-66.66C618.04,-68.97 660.72,-72.07 701.93,-75.07"/>
+</g>
+<!-- es_v -->
+<g id="node31" class="node">
+<title>es_v</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="933,-58 740,-58 740,-22 939,-22 939,-52 933,-58"/>
+<polyline fill="none" stroke="#c0392b" points="933,-58 933,-52 "/>
+<polyline fill="none" stroke="#c0392b" points="939,-52 933,-52 "/>
+<text text-anchor="middle" x="839.5" y="-43" font-family="Sans" font-size="10.00">2.19 Vorauszahlungsbescheid für 2027,</text>
+<text text-anchor="middle" x="839.5" y="-32" font-family="Sans" font-size="10.00">datiert 2026: wohin? (F2)</text>
+</g>
+<!-- es&#45;&gt;es_v -->
+<g id="edge31" class="edge">
+<title>es&#45;&gt;es_v</title>
+<path fill="none" stroke="#888888" d="M586.29,-59.18C627.96,-56.01 688.43,-51.41 739.72,-47.51"/>
+</g>
+<!-- rk_d -->
+<g id="node33" class="node">
+<title>rk_d</title>
+<polygon fill="white" stroke="#999999" points="574.5,-36 489.5,-36 489.5,0 580.5,0 580.5,-30 574.5,-36"/>
+<polyline fill="none" stroke="#999999" points="574.5,-36 574.5,-30 "/>
+<polyline fill="none" stroke="#999999" points="580.5,-30 574.5,-30 "/>
+<text text-anchor="middle" x="535" y="-15.5" font-family="Sans" font-size="10.00">2.20 Newsletter</text>
+</g>
+<!-- rk&#45;&gt;rk_d -->
+<g id="edge33" class="edge">
+<title>rk&#45;&gt;rk_d</title>
+<path fill="none" stroke="#888888" d="M329.13,-19.75C369.08,-19.41 441.92,-18.79 489.12,-18.38"/>
+</g>
+</g>
+</svg>
+<table>
+<tr><th>Nr.</th><th>Dokument</th><th>Pfad unter „Haushalt Erle“</th><th>hängt an</th><th>Befund</th></tr>
+<tr class="ann"><td>2.1</td><td>Mietvertrag Wohnung</td><td>Wohnen / Mietwohnung / Mietvertrag</td><td>begründet Verhältnis Miete; betrifft Gegenstand Wohnung</td><td>Die Wohnung gehört dem Vermieter; die Skizze kennt nur „gehört“. Annahme: „nutzt“ über ein Verhältnis (A2).</td></tr>
+<tr class="zwei"><td>2.2</td><td>Nebenkostenabrechnung 2025, datiert 05/2026</td><td>A: … / Mietvertrag / 2026<br>B: … / Mietvertrag / 2025</td><td>begründet Pflicht Nachzahlung 180 €; Arbeitszimmeranteil 20 %</td><td>Belegdatum gegen Abrechnungszeitraum (F2).</td></tr>
+<tr class="ann"><td>2.3</td><td>Rahmenvertrag mit Agentur A</td><td>Kunden / Agentur A</td><td>begründet Verhältnis Rahmenvertrag</td><td>Der Ordner trägt den Namen eines Akteurs; Akteure sind keine Dinge (E3). Annahme: das Ding ist die Kundenbeziehung (A9).</td></tr>
+<tr class="ann"><td>2.4</td><td>Projektvertrag „Datenmigration“ (Einzelabruf)</td><td>Kunden / Agentur A / Projekt Datenmigration</td><td>begründet Verhältnis unter dem Rahmenvertrag</td><td>Verhältnis im Verhältnis: der Pfad wird eine Ebene tiefer, als die Regel vorsieht (A1).</td></tr>
+<tr class="ok"><td>2.5</td><td>Ausgangsrechnung 2026-031</td><td>… / Projekt Datenmigration / 2026</td><td>begründet Anspruch 8.330 € gegen Agentur A</td><td>Glatt.</td></tr>
+<tr class="zwei"><td>2.6</td><td>Bahnticket und Hotelrechnung zum Kundentermin</td><td>A: … / Projekt Datenmigration / 2026<br>B: Belegstapel / 2026</td><td>begründet Zahlungspflicht (sofort erfüllt); betrifft Projekt</td><td>Wie der Tankbeleg der Skizze (F3).</td></tr>
+<tr class="ok"><td>2.7</td><td>Laptop-Rechnung</td><td>Besitz &amp; Anschaffungen / Laptop</td><td>begründet Eigentum; begründet Gewährleistungsanspruch gegen den Händler, 2 Jahre</td><td>Glatt. Verwendung 90 % betrieblich; das Anlagenverzeichnis ist eine Sicht.</td></tr>
+<tr class="ann"><td>2.8</td><td>Mobilfunkvertrag</td><td>Kommunikation &amp; Medien / Mobilfunkvertrag</td><td>begründet Verhältnis; eröffnet Kündigungsfrist</td><td>50 % betrieblich, ohne Gegenstand: Verwendung am Verhältnis (A3).</td></tr>
+<tr class="ok"><td>2.9</td><td>Mobilfunk-Monatsrechnung</td><td>… / Mobilfunkvertrag / 2026</td><td>begründet monatliche Zahlungspflicht</td><td>Glatt.</td></tr>
+<tr class="luecke"><td>2.10</td><td>Jahresrechnung Software-Abo Entwicklungsumgebung</td><td>Kommunikation &amp; Medien oder ein noch fehlender Geschäftsbereich</td><td>begründet Verhältnis Abo, 100 % betrieblich</td><td>„Bereich aus der Art des Dings“ greift nicht: für Software-Abo gibt es keinen Bereich. Die Bereichsliste für Geschäftliches fehlt (#6).</td></tr>
+<tr class="ok"><td>2.11</td><td>Police private Krankenversicherung</td><td>Gesundheit / Krankenversicherung</td><td>begründet Verhältnis</td><td>Glatt.</td></tr>
+<tr class="zwei"><td>2.12</td><td>Arztrechnung Zahnarzt, 09/2026</td><td>A: Gesundheit / Krankenversicherung / 2026<br>B: Gesundheit / Behandlung Zahnarzt / 2026</td><td>begründet nur die Zahlungspflicht an den Arzt; den Erstattungsanspruch begründet erst ein Erstattungsantrag, falls die Person ihn stellt</td><td>Zwei Verhältnisse, ein Ort (F1). Entschieden (E15, E17): Die Rechnung liegt im Belegstapel und bleibt dort; ein Antrag liegt bei der Krankenversicherung und verweist auf sie.</td></tr>
+<tr class="ok"><td>2.13</td><td>Leistungsabrechnung der Krankenversicherung</td><td>Gesundheit / Krankenversicherung / 2026</td><td>erfüllt Erstattungsanspruch teilweise; Antwort auf Erstattungsantrag</td><td>Glatt.</td></tr>
+<tr class="ok"><td>2.14</td><td>Police Vermögensschaden-Haftpflicht</td><td>Versicherungen / Berufshaftpflicht</td><td>begründet Verhältnis; 100 % betrieblich</td><td>Glatt (Bereichsname wie 1.17).</td></tr>
+<tr class="ok"><td>2.15</td><td>Basisrentenvertrag und Beitragsbescheinigung</td><td>Vorsorge &amp; Nachlass / Basisrente (/ 2026)</td><td>begründet Verhältnis; erfüllt Beitragspflicht</td><td>Glatt.</td></tr>
+<tr class="zwei"><td>2.16</td><td>Antrag auf Statusfeststellung bei der Rentenversicherung, Bescheid</td><td>A: Kunden / Agentur A / Statusfeststellung<br>B: Vorsorge &amp; Nachlass / Rentenversicherung</td><td>Vorgang betrifft das Verhältnis zur Agentur; Bescheid löst Widerspruchsfrist aus</td><td>Inhalt beim Kunden, Gegenseite die Rentenversicherung (F1).</td></tr>
+<tr class="zwei"><td>2.17</td><td>Kontoauszug Girokonto 11/2026</td><td>Finanzen &amp; Vermögen / Girokonto / 2026</td><td>erfüllt rund 40 Leistungen, privat und betrieblich gemischt</td><td>Ort eindeutig, aber ein Prüfer sieht das ganze Konto oder nichts (offen seit E14, hängt an F3).</td></tr>
+<tr class="ann"><td>2.18</td><td>Steuerberaterrechnung Gewinnermittlung und Einkommensteuer 2025</td><td>Steuern / Einkommensteuer / Erklärung 2025</td><td>begründet Pflicht; betrifft Vorgang „Erklärung 2025“; Verwendung gemischt</td><td>Mit dem Vorgang als Ebene löst sich die Zeitfrage (Vorschlag zu F2).</td></tr>
+<tr class="zwei"><td>2.19</td><td>Vorauszahlungsbescheid Einkommensteuer für 2027, datiert 2026</td><td>A: Steuern / Einkommensteuer / 2026<br>B: Steuern / Einkommensteuer / Vorauszahlungen 2027</td><td>begründet vier Quartalspflichten 2027; löst Einspruchsfrist aus</td><td>Belegdatum gegen Bezugsjahr (F2).</td></tr>
+<tr class="ok"><td>2.20</td><td>Newsletter Hardwarehändler</td><td>Restkorb</td><td>nichts</td><td>Glatt.</td></tr>
+</table>
+
+<h2>Figur 3: Werkbank Linde GmbH</h2>
+<p>Tischlerei mit sechs Beschäftigten. Mira Linde hält alle Anteile und ist Geschäftsführerin; ihr Privatleben liegt im
+Stamm „Haushalt Linde“.</p>
+<svg width="1085pt" height="791pt"
+ viewBox="0.00 0.00 1085.00 791.00" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(4 787)">
+<title>figur3</title>
+<polygon fill="white" stroke="transparent" points="-4,4 -4,-787 1081,-787 1081,4 -4,4"/>
+<!-- g -->
+<g id="node1" class="node">
+<title>g</title>
+<polygon fill="#fff6c8" stroke="#b8a000" points="138,-353 135,-357 114,-357 111,-353 7,-353 7,-317 138,-317 138,-353"/>
+<text text-anchor="middle" x="72.5" y="-338" font-family="Sans" font-size="10.00">Werkbank Linde GmbH</text>
+<text text-anchor="middle" x="72.5" y="-327" font-family="Sans" font-size="10.00">Tischlerei, 6 Beschäftigte</text>
+</g>
+<!-- gs -->
+<g id="node3" class="node">
+<title>gs</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="286.5,-738 283.5,-742 262.5,-742 259.5,-738 213.5,-738 213.5,-702 286.5,-702 286.5,-738"/>
+<text text-anchor="middle" x="250" y="-717.5" font-family="Sans" font-size="10.00">Gesellschaft</text>
+</g>
+<!-- g&#45;&gt;gs -->
+<g id="edge1" class="edge">
+<title>g&#45;&gt;gs</title>
+<path fill="none" stroke="#888888" d="M80.31,-353.15C96.07,-394.72 136.78,-499.84 177,-585 197.19,-627.75 224.11,-676.32 238.64,-701.95"/>
+</g>
+<!-- pe -->
+<g id="node6" class="node">
+<title>pe</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="278.5,-580 275.5,-584 254.5,-584 251.5,-580 221.5,-580 221.5,-544 278.5,-544 278.5,-580"/>
+<text text-anchor="middle" x="250" y="-559.5" font-family="Sans" font-size="10.00">Personal</text>
+</g>
+<!-- g&#45;&gt;pe -->
+<g id="edge4" class="edge">
+<title>g&#45;&gt;pe</title>
+<path fill="none" stroke="#888888" d="M86.69,-353.02C106.16,-379.53 143.87,-430.48 177,-473 196.3,-497.77 219.2,-525.87 233.91,-543.75"/>
+</g>
+<!-- bs -->
+<g id="node12" class="node">
+<title>bs</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="291.5,-468 288.5,-472 267.5,-472 264.5,-468 208.5,-468 208.5,-432 291.5,-432 291.5,-468"/>
+<text text-anchor="middle" x="250" y="-447.5" font-family="Sans" font-size="10.00">Betriebsstätte</text>
+</g>
+<!-- g&#45;&gt;bs -->
+<g id="edge10" class="edge">
+<title>g&#45;&gt;bs</title>
+<path fill="none" stroke="#888888" d="M89.34,-353.05C108.3,-373.63 141.91,-407 177,-427 186.58,-432.46 197.62,-436.81 208.14,-440.19"/>
+</g>
+<!-- ba -->
+<g id="node15" class="node">
+<title>ba</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="305.5,-422 302.5,-426 281.5,-426 278.5,-422 194.5,-422 194.5,-386 305.5,-386 305.5,-422"/>
+<text text-anchor="middle" x="250" y="-401.5" font-family="Sans" font-size="10.00">Betriebsausstattung</text>
+</g>
+<!-- g&#45;&gt;ba -->
+<g id="edge13" class="edge">
+<title>g&#45;&gt;ba</title>
+<path fill="none" stroke="#888888" d="M111.42,-353.05C130.83,-361.97 154.95,-372.61 177,-381 182.52,-383.1 188.32,-385.17 194.14,-387.16"/>
+</g>
+<!-- mo -->
+<g id="node17" class="node">
+<title>mo</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="278.5,-376 275.5,-380 254.5,-380 251.5,-376 221.5,-376 221.5,-340 278.5,-340 278.5,-376"/>
+<text text-anchor="middle" x="250" y="-355.5" font-family="Sans" font-size="10.00">Mobilität</text>
+</g>
+<!-- g&#45;&gt;mo -->
+<g id="edge15" class="edge">
+<title>g&#45;&gt;mo</title>
+<path fill="none" stroke="#888888" d="M138.35,-343.5C166.86,-347.24 198.84,-351.43 221.06,-354.34"/>
+</g>
+<!-- fi -->
+<g id="node19" class="node">
+<title>fi</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="279,-331 276,-335 255,-335 252,-331 221,-331 221,-295 279,-295 279,-331"/>
+<text text-anchor="middle" x="250" y="-310.5" font-family="Sans" font-size="10.00">Finanzen</text>
+</g>
+<!-- g&#45;&gt;fi -->
+<g id="edge17" class="edge">
+<title>g&#45;&gt;fi</title>
+<path fill="none" stroke="#888888" d="M138.35,-326.87C166.67,-323.32 198.4,-319.34 220.6,-316.56"/>
+</g>
+<!-- ku -->
+<g id="node21" class="node">
+<title>ku</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="277,-286 274,-290 253,-290 250,-286 223,-286 223,-250 277,-250 277,-286"/>
+<text text-anchor="middle" x="250" y="-265.5" font-family="Sans" font-size="10.00">Kunden</text>
+</g>
+<!-- g&#45;&gt;ku -->
+<g id="edge19" class="edge">
+<title>g&#45;&gt;ku</title>
+<path fill="none" stroke="#888888" d="M113.46,-316.99C132.53,-308.66 155.77,-298.89 177,-291 192.01,-285.43 209.06,-279.94 222.81,-275.73"/>
+</g>
+<!-- li -->
+<g id="node25" class="node">
+<title>li</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="285.5,-241 282.5,-245 261.5,-245 258.5,-241 214.5,-241 214.5,-205 285.5,-205 285.5,-241"/>
+<text text-anchor="middle" x="250" y="-220.5" font-family="Sans" font-size="10.00">Lieferanten</text>
+</g>
+<!-- g&#45;&gt;li -->
+<g id="edge23" class="edge">
+<title>g&#45;&gt;li</title>
+<path fill="none" stroke="#888888" d="M90.15,-316.85C109.34,-296.92 142.66,-265.19 177,-246 188.45,-239.6 201.95,-234.69 214.14,-231.08"/>
+</g>
+<!-- bel -->
+<g id="node27" class="node">
+<title>bel</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="317,-196 177,-196 177,-160 323,-160 323,-190 317,-196"/>
+<polyline fill="none" stroke="#c0392b" points="317,-196 317,-190 "/>
+<polyline fill="none" stroke="#c0392b" points="323,-190 317,-190 "/>
+<text text-anchor="middle" x="250" y="-181" font-family="Sans" font-size="10.00">3.14 Kassenbons Baumarkt:</text>
+<text text-anchor="middle" x="250" y="-170" font-family="Sans" font-size="10.00">kein Ding, Belegstapel? (F3)</text>
+</g>
+<!-- g&#45;&gt;bel -->
+<g id="edge26" class="edge">
+<title>g&#45;&gt;bel</title>
+<path fill="none" stroke="#c0392b" stroke-dasharray="5,2" d="M82.61,-316.8C98.05,-287.78 132.11,-231.15 177,-200 179.04,-198.58 181.17,-197.26 183.38,-196.01"/>
+</g>
+<!-- st -->
+<g id="node28" class="node">
+<title>st</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="277,-151 274,-155 253,-155 250,-151 223,-151 223,-115 277,-115 277,-151"/>
+<text text-anchor="middle" x="250" y="-130.5" font-family="Sans" font-size="10.00">Steuern</text>
+</g>
+<!-- g&#45;&gt;st -->
+<g id="edge27" class="edge">
+<title>g&#45;&gt;st</title>
+<path fill="none" stroke="#888888" d="M78.87,-316.95C90.59,-280.73 121.88,-198.91 177,-155 190.08,-144.57 208.08,-139.07 222.81,-136.18"/>
+</g>
+<!-- hl -->
+<g id="node2" class="node">
+<title>hl</title>
+<polygon fill="#fff6c8" stroke="#b8a000" points="145,-61.5 142,-65.5 121,-65.5 118,-61.5 0,-61.5 0,-20.5 145,-20.5 145,-61.5"/>
+<text text-anchor="middle" x="72.5" y="-49.5" font-family="Sans" font-size="10.00">Haushalt Linde</text>
+<text text-anchor="middle" x="72.5" y="-38.5" font-family="Sans" font-size="10.00">Mira Linde: Gesellschafterin</text>
+<text text-anchor="middle" x="72.5" y="-27.5" font-family="Sans" font-size="10.00">und Geschäftsführerin</text>
+</g>
+<!-- ha -->
+<g id="node31" class="node">
+<title>ha</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="306.5,-81 303.5,-85 282.5,-85 279.5,-81 193.5,-81 193.5,-45 306.5,-45 306.5,-81"/>
+<text text-anchor="middle" x="250" y="-60.5" font-family="Sans" font-size="10.00">Arbeit &amp; Einkommen</text>
+</g>
+<!-- hl&#45;&gt;ha -->
+<g id="edge30" class="edge">
+<title>hl&#45;&gt;ha</title>
+<path fill="none" stroke="#888888" d="M145.14,-49.98C161.25,-52 178.11,-54.11 193.45,-56.04"/>
+</g>
+<!-- hf -->
+<g id="node33" class="node">
+<title>hf</title>
+<polygon fill="#dce8f7" stroke="#3b6ea8" points="309.5,-36 306.5,-40 285.5,-40 282.5,-36 190.5,-36 190.5,0 309.5,0 309.5,-36"/>
+<text text-anchor="middle" x="250" y="-15.5" font-family="Sans" font-size="10.00">Finanzen &amp; Vermögen</text>
+</g>
+<!-- hl&#45;&gt;hf -->
+<g id="edge32" class="edge">
+<title>hl&#45;&gt;hf</title>
+<path fill="none" stroke="#888888" d="M145.14,-31.61C160.21,-29.64 175.93,-27.58 190.45,-25.67"/>
+</g>
+<!-- gs_d -->
+<g id="node4" class="node">
+<title>gs_d</title>
+<polygon fill="#fff6c8" stroke="#3b6ea8" points="609,-783 355,-783 355,-747 615,-747 615,-777 609,-783"/>
+<polyline fill="none" stroke="#3b6ea8" points="609,-783 609,-777 "/>
+<polyline fill="none" stroke="#3b6ea8" points="615,-777 609,-777 "/>
+<text text-anchor="middle" x="485" y="-768" font-family="Sans" font-size="10.00">3.1 Gesellschaftsvertrag · 3.2 Handelsregisterauszug</text>
+<text text-anchor="middle" x="485" y="-757" font-family="Sans" font-size="10.00">[Annahme: Dokument begründet Rechtsträger]</text>
+</g>
+<!-- gs&#45;&gt;gs_d -->
+<g id="edge2" class="edge">
+<title>gs&#45;&gt;gs_d</title>
+<path fill="none" stroke="#888888" d="M286.53,-728.31C306.58,-732.88 332.13,-738.52 355,-743 361.8,-744.33 368.81,-745.66 375.89,-746.96"/>
+</g>
+<!-- gs_j -->
+<g id="node5" class="node">
+<title>gs_j</title>
+<polygon fill="white" stroke="#3b6ea8" points="561.5,-738 402.5,-738 402.5,-702 567.5,-702 567.5,-732 561.5,-738"/>
+<polyline fill="none" stroke="#3b6ea8" points="561.5,-738 561.5,-732 "/>
+<polyline fill="none" stroke="#3b6ea8" points="567.5,-732 561.5,-732 "/>
+<text text-anchor="middle" x="485" y="-723" font-family="Sans" font-size="10.00">Jahresabschluss 2025 (Vorgang):</text>
+<text text-anchor="middle" x="485" y="-712" font-family="Sans" font-size="10.00">3.16 Abschluss · Offenlegung</text>
+</g>
+<!-- gs&#45;&gt;gs_j -->
+<g id="edge3" class="edge">
+<title>gs&#45;&gt;gs_j</title>
+<path fill="none" stroke="#888888" d="M286.64,-720C317.36,-720 362.89,-720 402.48,-720"/>
+</g>
+<!-- gf -->
+<g id="node7" class="node">
+<title>gf</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="556,-693 408,-693 408,-657 562,-657 562,-687 556,-693"/>
+<polyline fill="none" stroke="#c0392b" points="556,-693 556,-687 "/>
+<polyline fill="none" stroke="#c0392b" points="562,-687 556,-687 "/>
+<text text-anchor="middle" x="485" y="-678" font-family="Sans" font-size="10.00">Geschäftsführung Mira Linde:</text>
+<text text-anchor="middle" x="485" y="-667" font-family="Sans" font-size="10.00">3.3 Anstellungsvertrag (F4)</text>
+</g>
+<!-- pe&#45;&gt;gf -->
+<g id="edge5" class="edge">
+<title>pe&#45;&gt;gf</title>
+<path fill="none" stroke="#888888" d="M266.18,-580.35C284.79,-601.51 318.38,-635.59 355,-653 371.31,-660.76 389.93,-665.82 407.86,-669.11"/>
+</g>
+<!-- m1 -->
+<g id="node8" class="node">
+<title>m1</title>
+<polygon fill="white" stroke="#3b6ea8" points="581,-648 383,-648 383,-612 587,-612 587,-642 581,-648"/>
+<polyline fill="none" stroke="#3b6ea8" points="581,-648 581,-642 "/>
+<polyline fill="none" stroke="#3b6ea8" points="587,-642 581,-642 "/>
+<text text-anchor="middle" x="485" y="-627.5" font-family="Sans" font-size="10.00">Arbeitsverhältnis M1: 3.5 Arbeitsvertrag</text>
+</g>
+<!-- pe&#45;&gt;m1 -->
+<g id="edge6" class="edge">
+<title>pe&#45;&gt;m1</title>
+<path fill="none" stroke="#888888" d="M278.53,-576.43C299.09,-586.64 328.16,-599.91 355,-608 363.92,-610.69 373.29,-613.08 382.74,-615.2"/>
+</g>
+<!-- lo -->
+<g id="node9" class="node">
+<title>lo</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="585.5,-603 378.5,-603 378.5,-567 591.5,-567 591.5,-597 585.5,-603"/>
+<polyline fill="none" stroke="#c0392b" points="585.5,-603 585.5,-597 "/>
+<polyline fill="none" stroke="#c0392b" points="591.5,-597 585.5,-597 "/>
+<text text-anchor="middle" x="485" y="-588" font-family="Sans" font-size="10.00">3.6 Lohnabrechnungen 11/2026, eine PDF</text>
+<text text-anchor="middle" x="485" y="-577" font-family="Sans" font-size="10.00">für sechs Personen: welcher Ordner? (F1)</text>
+</g>
+<!-- pe&#45;&gt;lo -->
+<g id="edge7" class="edge">
+<title>pe&#45;&gt;lo</title>
+<path fill="none" stroke="#888888" d="M278.64,-564.73C303.54,-567.19 341.75,-570.96 378.5,-574.59"/>
+</g>
+<!-- sv -->
+<g id="node10" class="node">
+<title>sv</title>
+<polygon fill="#fff6c8" stroke="#3b6ea8" points="599,-558 365,-558 365,-522 605,-522 605,-552 599,-558"/>
+<polyline fill="none" stroke="#3b6ea8" points="599,-558 599,-552 "/>
+<polyline fill="none" stroke="#3b6ea8" points="605,-552 599,-552 "/>
+<text text-anchor="middle" x="485" y="-543" font-family="Sans" font-size="10.00">Sozialversicherung: 3.7 Beitragsnachweise/2026</text>
+<text text-anchor="middle" x="485" y="-532" font-family="Sans" font-size="10.00">[Annahme: gesetzliches Verhältnis als Ebene]</text>
+</g>
+<!-- pe&#45;&gt;sv -->
+<g id="edge8" class="edge">
+<title>pe&#45;&gt;sv</title>
+<path fill="none" stroke="#888888" d="M278.64,-559.39C300.46,-557.33 332.52,-554.3 364.85,-551.25"/>
+</g>
+<!-- bg -->
+<g id="node11" class="node">
+<title>bg</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="560.5,-513 403.5,-513 403.5,-477 566.5,-477 566.5,-507 560.5,-513"/>
+<polyline fill="none" stroke="#c0392b" points="560.5,-513 560.5,-507 "/>
+<polyline fill="none" stroke="#c0392b" points="566.5,-507 560.5,-507 "/>
+<text text-anchor="middle" x="485" y="-498" font-family="Sans" font-size="10.00">3.19 Berufsgenossenschaft:</text>
+<text text-anchor="middle" x="485" y="-487" font-family="Sans" font-size="10.00">Personal oder Versicherungen?</text>
+</g>
+<!-- pe&#45;&gt;bg -->
+<g id="edge9" class="edge">
+<title>pe&#45;&gt;bg</title>
+<path fill="none" stroke="#888888" d="M278.62,-548.3C299.23,-538.59 328.31,-525.92 355,-518 370.38,-513.44 387.07,-509.65 403.18,-506.54"/>
+</g>
+<!-- ha_d -->
+<g id="node32" class="node">
+<title>ha_d</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="541.5,-81 422.5,-81 422.5,-45 547.5,-45 547.5,-75 541.5,-81"/>
+<polyline fill="none" stroke="#c0392b" points="541.5,-81 541.5,-75 "/>
+<polyline fill="none" stroke="#c0392b" points="547.5,-75 541.5,-75 "/>
+<text text-anchor="middle" x="485" y="-66" font-family="Sans" font-size="10.00">3.3 Anstellungsvertrag:</text>
+<text text-anchor="middle" x="485" y="-55" font-family="Sans" font-size="10.00">zweites Exemplar? (F4)</text>
+</g>
+<!-- gf&#45;&gt;ha_d -->
+<g id="edge35" class="edge">
+<title>gf&#45;&gt;ha_d</title>
+<path fill="none" stroke="#c0392b" stroke-dasharray="5,2" d="M407.67,-680.54C381.53,-677.99 354.94,-669.55 339,-648.5 320.25,-623.75 320.25,-114.25 339,-89.5 357.98,-64.45 392.03,-57.26 422.47,-56.59"/>
+</g>
+<!-- ws -->
+<g id="node13" class="node">
+<title>ws</title>
+<polygon fill="#fff6c8" stroke="#2e8b57" points="541.5,-468 538.5,-472 517.5,-472 514.5,-468 428.5,-468 428.5,-432 541.5,-432 541.5,-468"/>
+<text text-anchor="middle" x="485" y="-447.5" font-family="Sans" font-size="10.00">Werkstatt (gemietet)</text>
+</g>
+<!-- bs&#45;&gt;ws -->
+<g id="edge11" class="edge">
+<title>bs&#45;&gt;ws</title>
+<path fill="none" stroke="#888888" d="M291.59,-450C329.4,-450 386.1,-450 428.17,-450"/>
+</g>
+<!-- ws_d -->
+<g id="node14" class="node">
+<title>ws_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="796,-468 647,-468 647,-432 802,-432 802,-462 796,-468"/>
+<polyline fill="none" stroke="#3b6ea8" points="796,-468 796,-462 "/>
+<polyline fill="none" stroke="#3b6ea8" points="802,-462 796,-462 "/>
+<text text-anchor="middle" x="724.5" y="-453" font-family="Sans" font-size="10.00">3.8 Gewerbemietvertrag ·</text>
+<text text-anchor="middle" x="724.5" y="-442" font-family="Sans" font-size="10.00">3.20 Gefährdungsbeurteilung</text>
+</g>
+<!-- ws&#45;&gt;ws_d -->
+<g id="edge12" class="edge">
+<title>ws&#45;&gt;ws_d</title>
+<path fill="none" stroke="#888888" d="M541.68,-450C572.94,-450 612.42,-450 646.59,-450"/>
+</g>
+<!-- cnc -->
+<g id="node16" class="node">
+<title>cnc</title>
+<polygon fill="#fff6c8" stroke="#3b6ea8" points="587.5,-423 376.5,-423 376.5,-387 593.5,-387 593.5,-417 587.5,-423"/>
+<polyline fill="none" stroke="#3b6ea8" points="587.5,-423 587.5,-417 "/>
+<polyline fill="none" stroke="#3b6ea8" points="593.5,-417 587.5,-417 "/>
+<text text-anchor="middle" x="485" y="-408" font-family="Sans" font-size="10.00">CNC&#45;Maschine (geleast): 3.9 Leasingvertrag</text>
+<text text-anchor="middle" x="485" y="-397" font-family="Sans" font-size="10.00">[Annahme: „nutzt“ statt „gehört“]</text>
+</g>
+<!-- ba&#45;&gt;cnc -->
+<g id="edge14" class="edge">
+<title>ba&#45;&gt;cnc</title>
+<path fill="none" stroke="#888888" d="M305.63,-404.23C326.75,-404.33 351.68,-404.43 376.12,-404.54"/>
+</g>
+<!-- fw -->
+<g id="node18" class="node">
+<title>fw</title>
+<polygon fill="#fff6c8" stroke="#3b6ea8" points="571.5,-377.5 392.5,-377.5 392.5,-336.5 577.5,-336.5 577.5,-371.5 571.5,-377.5"/>
+<polyline fill="none" stroke="#3b6ea8" points="571.5,-377.5 571.5,-371.5 "/>
+<polyline fill="none" stroke="#3b6ea8" points="577.5,-371.5 571.5,-371.5 "/>
+<text text-anchor="middle" x="485" y="-365.5" font-family="Sans" font-size="10.00">Firmenwagen: 3.15 Leasingvertrag</text>
+<text text-anchor="middle" x="485" y="-354.5" font-family="Sans" font-size="10.00">privat genutzt von Mira</text>
+<text text-anchor="middle" x="485" y="-343.5" font-family="Sans" font-size="10.00">[Annahme: Verwendung mit Nutzer]</text>
+</g>
+<!-- mo&#45;&gt;fw -->
+<g id="edge16" class="edge">
+<title>mo&#45;&gt;fw</title>
+<path fill="none" stroke="#888888" d="M278.64,-357.88C306.67,-357.76 351.59,-357.57 392.28,-357.39"/>
+</g>
+<!-- gd -->
+<g id="node20" class="node">
+<title>gd</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="547,-327 417,-327 417,-291 553,-291 553,-321 547,-327"/>
+<polyline fill="none" stroke="#c0392b" points="547,-327 547,-321 "/>
+<polyline fill="none" stroke="#c0392b" points="553,-321 547,-321 "/>
+<text text-anchor="middle" x="485" y="-312" font-family="Sans" font-size="10.00">Gesellschafterdarlehen:</text>
+<text text-anchor="middle" x="485" y="-301" font-family="Sans" font-size="10.00">3.4 Darlehensvertrag (F4)</text>
+</g>
+<!-- fi&#45;&gt;gd -->
+<g id="edge18" class="edge">
+<title>fi&#45;&gt;gd</title>
+<path fill="none" stroke="#888888" d="M279.11,-312.52C313,-311.94 371.1,-310.94 416.79,-310.15"/>
+</g>
+<!-- hf_d -->
+<g id="node34" class="node">
+<title>hf_d</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="550.5,-36 413.5,-36 413.5,0 556.5,0 556.5,-30 550.5,-36"/>
+<polyline fill="none" stroke="#c0392b" points="550.5,-36 550.5,-30 "/>
+<polyline fill="none" stroke="#c0392b" points="556.5,-30 550.5,-30 "/>
+<text text-anchor="middle" x="485" y="-21" font-family="Sans" font-size="10.00">3.4 Darlehen an die GmbH:</text>
+<text text-anchor="middle" x="485" y="-10" font-family="Sans" font-size="10.00">zweites Exemplar? (F4)</text>
+</g>
+<!-- gd&#45;&gt;hf_d -->
+<g id="edge34" class="edge">
+<title>gd&#45;&gt;hf_d</title>
+<path fill="none" stroke="#c0392b" stroke-dasharray="5,2" d="M416.82,-315.21C387.9,-313.79 356.81,-306.01 339,-282.5 323.03,-261.42 323.03,-65.58 339,-44.5 356.11,-21.91 385.47,-13.84 413.4,-11.99"/>
+</g>
+<!-- kk -->
+<g id="node22" class="node">
+<title>kk</title>
+<polygon fill="#dff3e6" stroke="#2e8b57" points="512.5,-282 509.5,-286 488.5,-286 485.5,-282 457.5,-282 457.5,-246 512.5,-246 512.5,-282"/>
+<text text-anchor="middle" x="485" y="-261.5" font-family="Sans" font-size="10.00">Kunde K</text>
+</g>
+<!-- ku&#45;&gt;kk -->
+<g id="edge20" class="edge">
+<title>ku&#45;&gt;kk</title>
+<path fill="none" stroke="#888888" d="M277.28,-267.55C322.02,-266.78 412.54,-265.23 457.46,-264.46"/>
+</g>
+<!-- ak -->
+<g id="node23" class="node">
+<title>ak</title>
+<polygon fill="#dff3e6" stroke="#2e8b57" points="781,-260 778,-264 757,-264 754,-260 668,-260 668,-224 781,-224 781,-260"/>
+<text text-anchor="middle" x="724.5" y="-239.5" font-family="Sans" font-size="10.00">Auftrag Einbauküche</text>
+</g>
+<!-- kk&#45;&gt;ak -->
+<g id="edge21" class="edge">
+<title>kk&#45;&gt;ak</title>
+<path fill="none" stroke="#888888" d="M512.78,-261.52C550.15,-258.06 618.81,-251.7 667.6,-247.18"/>
+</g>
+<!-- ak_d -->
+<g id="node24" class="node">
+<title>ak_d</title>
+<polygon fill="white" stroke="#3b6ea8" points="1071,-260 834,-260 834,-224 1077,-224 1077,-254 1071,-260"/>
+<polyline fill="none" stroke="#3b6ea8" points="1071,-260 1071,-254 "/>
+<polyline fill="none" stroke="#3b6ea8" points="1077,-254 1071,-254 "/>
+<text text-anchor="middle" x="955.5" y="-245" font-family="Sans" font-size="10.00">3.10 Angebot, Auftragsbestätigung ·</text>
+<text text-anchor="middle" x="955.5" y="-234" font-family="Sans" font-size="10.00">3.12 Abnahmeprotokoll · 3.11 Rechnungen/2026</text>
+</g>
+<!-- ak&#45;&gt;ak_d -->
+<g id="edge22" class="edge">
+<title>ak&#45;&gt;ak_d</title>
+<path fill="none" stroke="#888888" d="M781.23,-242C797.25,-242 815.37,-242 833.71,-242"/>
+</g>
+<!-- hh -->
+<g id="node26" class="node">
+<title>hh</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="590,-237 374,-237 374,-201 596,-201 596,-231 590,-237"/>
+<polyline fill="none" stroke="#c0392b" points="590,-237 590,-231 "/>
+<polyline fill="none" stroke="#c0392b" points="596,-231 590,-231 "/>
+<text text-anchor="middle" x="485" y="-222" font-family="Sans" font-size="10.00">Holzhandel: 3.13 Eingangsrechnungen/2026</text>
+<text text-anchor="middle" x="485" y="-211" font-family="Sans" font-size="10.00">oder beim Auftrag Küche? (F1, F3)</text>
+</g>
+<!-- li&#45;&gt;hh -->
+<g id="edge24" class="edge">
+<title>li&#45;&gt;hh</title>
+<path fill="none" stroke="#888888" d="M285.63,-222.41C309.21,-222 341.84,-221.44 373.83,-220.89"/>
+</g>
+<!-- hh&#45;&gt;ak -->
+<g id="edge25" class="edge">
+<title>hh&#45;&gt;ak</title>
+<path fill="none" stroke="#c0392b" stroke-dasharray="5,2" d="M596.06,-229.66C620.93,-232.07 646.32,-234.53 667.82,-236.61"/>
+</g>
+<!-- st_d -->
+<g id="node29" class="node">
+<title>st_d</title>
+<polygon fill="#ffd6d6" stroke="#c0392b" points="579,-171 385,-171 385,-135 585,-135 585,-165 579,-171"/>
+<polyline fill="none" stroke="#c0392b" points="579,-171 579,-165 "/>
+<polyline fill="none" stroke="#c0392b" points="585,-165 579,-165 "/>
+<text text-anchor="middle" x="485" y="-156" font-family="Sans" font-size="10.00">3.17 KSt&#45; und GewSt&#45;Bescheid für 2025,</text>
+<text text-anchor="middle" x="485" y="-145" font-family="Sans" font-size="10.00">datiert 2026 (F2)</text>
+</g>
+<!-- st&#45;&gt;st_d -->
+<g id="edge28" class="edge">
+<title>st&#45;&gt;st_d</title>
+<path fill="none" stroke="#888888" d="M277.28,-135.26C303.52,-137.51 345.5,-141.11 384.79,-144.48"/>
+</g>
+<!-- st_p -->
+<g id="node30" class="node">
+<title>st_p</title>
+<polygon fill="white" stroke="#3b6ea8" points="574.5,-126 389.5,-126 389.5,-90 580.5,-90 580.5,-120 574.5,-126"/>
+<polyline fill="none" stroke="#3b6ea8" points="574.5,-126 574.5,-120 "/>
+<polyline fill="none" stroke="#3b6ea8" points="580.5,-120 574.5,-120 "/>
+<text text-anchor="middle" x="485" y="-111" font-family="Sans" font-size="10.00">Außenprüfung 2022–2024 (Vorgang):</text>
+<text text-anchor="middle" x="485" y="-100" font-family="Sans" font-size="10.00">3.18 Prüfungsanordnung</text>
+</g>
+<!-- st&#45;&gt;st_p -->
+<g id="edge29" class="edge">
+<title>st&#45;&gt;st_p</title>
+<path fill="none" stroke="#888888" d="M277.28,-130.18C304.53,-127.26 348.76,-122.51 389.33,-118.16"/>
+</g>
+<!-- ha&#45;&gt;ha_d -->
+<g id="edge31" class="edge">
+<title>ha&#45;&gt;ha_d</title>
+<path fill="none" stroke="#888888" d="M306.51,-63C341.38,-63 386.38,-63 422.35,-63"/>
+</g>
+<!-- hf&#45;&gt;hf_d -->
+<g id="edge33" class="edge">
+<title>hf&#45;&gt;hf_d</title>
+<path fill="none" stroke="#888888" d="M309.8,-18C341.21,-18 380.11,-18 413.17,-18"/>
+</g>
+</g>
+</svg>
+<table>
+<tr><th>Nr.</th><th>Dokument</th><th>Pfad</th><th>hängt an</th><th>Befund</th></tr>
+<tr class="ann"><td>3.1</td><td>Gesellschaftsvertrag</td><td>GmbH / Gesellschaft</td><td>begründet den Rechtsträger selbst</td><td>Die Skizze hat keine Kante vom Dokument zum Rechtsträger (A5).</td></tr>
+<tr class="ok"><td>3.2</td><td>Handelsregisterauszug</td><td>GmbH / Gesellschaft</td><td>betrifft Rechtsträger; ersetzt den vorigen Auszug</td><td>Glatt über „ersetzt“.</td></tr>
+<tr class="zwei"><td>3.3</td><td>Anstellungsvertrag der Geschäftsführerin</td><td>A: nur GmbH / Personal / Geschäftsführung<br>B: zusätzlich Haushalt Linde / Arbeit &amp; Einkommen</td><td>begründet ein Verhältnis mit zwei Rechtsträgern als Parteien</td><td>E11 erlaubt genau einen Ablageort, beide Stämme brauchen den Vertrag (F4).</td></tr>
+<tr class="zwei"><td>3.4</td><td>Gesellschafterdarlehen Mira an GmbH</td><td>wie 3.3: GmbH / Finanzen und Haushalt Linde / Finanzen &amp; Vermögen</td><td>begründet Pflicht der GmbH, Anspruch von Mira</td><td>Wie 3.3 (F4).</td></tr>
+<tr class="ok"><td>3.5</td><td>Arbeitsvertrag Tischler M1</td><td>GmbH / Personal / Arbeitsverhältnis M1</td><td>begründet Verhältnis</td><td>Glatt; der Ding-Ordner ist die Personalakte.</td></tr>
+<tr class="zwei"><td>3.6</td><td>Lohnabrechnungen 11/2026, eine PDF für alle sechs</td><td>A: Personal / Lohnbuchhaltung / 2026<br>B: aufteilen, je Arbeitsverhältnis</td><td>erfüllt sechs Lohnansprüche</td><td>Ein Sammelbeleg für sechs Dinge (F1). Aufteilen wäre Ablauf, nicht Modell.</td></tr>
+<tr class="ann"><td>3.7</td><td>Beitragsnachweise an drei Krankenkassen</td><td>GmbH / Personal / Sozialversicherung / 2026</td><td>erfüllt Pflicht, ausgelöst durch Merkmal „Arbeitgeber“</td><td>Wie 1.15 (A4).</td></tr>
+<tr class="ann"><td>3.8</td><td>Gewerbemietvertrag Werkstatt</td><td>GmbH / Betriebsstätte / Werkstatt / Mietvertrag</td><td>begründet Verhältnis Miete; die GmbH nutzt die Werkstatt</td><td>Wie 2.1 (A2).</td></tr>
+<tr class="ann"><td>3.9</td><td>Leasingvertrag CNC-Maschine</td><td>GmbH / Betriebsausstattung / CNC-Maschine / Leasing</td><td>begründet Verhältnis; monatliche Rate; vertragliche Wartungspflicht</td><td>Die Maschine gehört dem Leasinggeber (A2). Die Wartungspflicht kommt hier aus dem Vertrag, beim Auto aus dem Gesetz; beides geht.</td></tr>
+<tr class="ok"><td>3.10</td><td>Angebot und Auftragsbestätigung Einbauküche, Kunde K</td><td>GmbH / Kunden / Kunde K / Auftrag Einbauküche</td><td>begründet Verhältnis Werkvertrag</td><td>Glatt.</td></tr>
+<tr class="ok"><td>3.11</td><td>Abschlags- und Schlussrechnung Küche</td><td>… / Auftrag Einbauküche / 2026</td><td>begründet Ansprüche gegen Kunde K</td><td>Glatt.</td></tr>
+<tr class="ok"><td>3.12</td><td>Abnahmeprotokoll Küche</td><td>… / Auftrag Einbauküche</td><td>erfüllt Pflicht der GmbH zur Herstellung; begründet Gewährleistungspflicht der GmbH ab Abnahme</td><td>Glatt. Aufbewahren muss die GmbH mindestens bis zum Ende der Gewährleistung, nicht nur nach Dokumenttyp: bestätigt K4 (F7).</td></tr>
+<tr class="zwei"><td>3.13</td><td>Eingangsrechnungen Holzhandel, Material teils für die Küche</td><td>A: Lieferanten / Holzhandel / 2026<br>B: Kunden / Kunde K / Auftrag Einbauküche</td><td>begründet Zahlungspflicht; betrifft teilweise den Auftrag</td><td>F1 und F3 zugleich.</td></tr>
+<tr class="luecke"><td>3.14</td><td>Kassenbons Baumarkt (Schrauben, Leim)</td><td>kein Ding, kein Bereich</td><td>begründet Zahlungspflicht, sofort erfüllt</td><td>Die Pfadregel hat für Belege ohne Ding keinen Ort außer dem Restkorb (F3).</td></tr>
+<tr class="ann"><td>3.15</td><td>Leasingvertrag Firmenwagen, privat genutzt von Mira</td><td>GmbH / Mobilität / Firmenwagen / Leasing</td><td>begründet Verhältnis; Privatnutzung wird in Miras Lohnabrechnung versteuert</td><td>„Privat“ heißt hier: privat durch Mira, nicht durch die GmbH. Die Verwendung braucht einen Nutzer (A3).</td></tr>
+<tr class="ok"><td>3.16</td><td>Jahresabschluss 2025 und Offenlegungsbestätigung</td><td>GmbH / Gesellschaft / Jahresabschluss 2025</td><td>erfüllt Pflicht zur Aufstellung und Offenlegung (Merkmal Kapitalgesellschaft)</td><td>Glatt mit dem Vorgang als Ebene; das Jahr steht im Namen, nicht als Zeitordner.</td></tr>
+<tr class="zwei"><td>3.17</td><td>Körperschaft- und Gewerbesteuerbescheid 2025, datiert 2026</td><td>A: Steuern / Körperschaftsteuer / 2026<br>B: Steuern / Körperschaftsteuer / Veranlagung 2025</td><td>begründet Zahlungspflicht; löst Einspruchsfrist aus; Gewerbesteuer mit Gegenseite Gemeinde</td><td>Wie 1.16 (F2).</td></tr>
+<tr class="ok"><td>3.18</td><td>Prüfungsanordnung Außenprüfung 2022–2024</td><td>GmbH / Steuern / Außenprüfung 2022–2024</td><td>Vorgang; betrifft drei Veranlagungen</td><td>Glatt. Der Prüfer darf den ganzen Stamm sehen, der rein betrieblich ist: bestätigt E14.</td></tr>
+<tr class="zwei"><td>3.19</td><td>Beitragsbescheid Berufsgenossenschaft</td><td>A: Personal / Berufsgenossenschaft<br>B: Versicherungen / Berufsgenossenschaft</td><td>begründet Pflicht aus gesetzlicher Pflichtmitgliedschaft</td><td>Die Verhältnisart braucht einen festen Bereich; das klärt die Gliederung der Verhältnisarten (W2), keine eigene Frage.</td></tr>
+<tr class="ok"><td>3.20</td><td>Gefährdungsbeurteilung Werkstatt</td><td>GmbH / Betriebsstätte / Werkstatt</td><td>erfüllt Arbeitsschutzpflicht (Merkmal Arbeitgeber); betrifft Werkstatt</td><td>Glatt.</td></tr>
+</table>
+
+<h2>Befunde und Empfehlungen</h2>
+<p>Stand der Simulation vor der Entscheidung. Entschieden ist am Ende der Seite; bei F1, F3 und F7 weicht die
+Entscheidung von der Empfehlung hier ab. 1.12 und 3.13 sind dabei keine Massenbelege, sondern laufende Lieferverhältnisse.</p>
+<ul>
+<li><b>F1 Ein Dokument hängt an mehreren Dingen</b> (1.2, 2.12, 2.16, 3.6, 3.13). E11 verlangt einen Ort, sagt aber nicht,
+welches Ding gewinnt. <i>Empfehlung:</i> Das Dokument liegt beim Ding des Verhältnisses, das es begründet oder erfüllt; „betrifft“
+ist nur ein Verweis. Ausnahme: Einzelgeschäfte ohne Laufzeit (eine Behandlung, ein Hotel) bilden kein eigenes Ding, das
+Dokument geht zum nächsten langlebigen Ding. Folge: Darlehen unter Finanzen, Arztrechnung bei der Krankenversicherung.</li>
+<li><b>F2 Belegdatum gegen Bezugszeitraum</b> (1.16, 2.2, 2.19, 3.17). <i>Empfehlung:</i> E12 bleibt; Dokumente mit Bezugszeitraum
+hängen an einem Vorgang oder Verhältnis, das den Zeitraum im Namen trägt („Veranlagung 2025“, „Nebenkosten 2025“). Folge:
+man findet den Bescheid unter 2025, der Zeitordner bleibt das Belegdatum.</li>
+<li><b>F3 Massenbelege ohne eigenes Ding</b> (1.12, 1.13, 2.6, 3.13, 3.14 und der Tankbeleg der Skizze): nur fünf von 58 Zeilen,
+aber bei Figur 1 mit rund 400 Rechnungen der größte Teil des Volumens. <i>Empfehlung:</i> Je Rechtsträger ein Bereich „Belege“ mit Jahr und
+Monat für Einzelgeschäfte ohne Laufzeit; der Bezug zum Ding bleibt als Verweis. Folge: kein Ordner je Einmalkunde, und der
+Prüfer bekommt einen Belegstapel, der gemischte Ordner nicht enthält.</li>
+<li><b>F4 Ein Dokument betrifft zwei Rechtsträger</b> (3.3, 3.4). <i>Empfehlung:</i> Jeder Rechtsträger hat sein eigenes Exemplar
+als eigenes Dokument, verbunden durch „Exemplar von“. Folge: E11 bleibt, jeder Stamm ist vollständig.</li>
+<li><b>F5 Tätigkeit einer natürlichen Person</b> (1.11–1.13). <i>Empfehlung:</i> Keine Ordnerebene; die Tätigkeit ist ein Wert der
+Facette Verwendung („betrieblich: Keramikshop“), Kunden und Lieferanten liegen direkt unter dem Haushalt. Folge: E14 bleibt;
+mit zwei Tätigkeiten trennt die Facette die Gewinnermittlungen.</li>
+<li><b>F6 Zeitgliederung am Dokumenttyp</b>: Im Ordner „Reihenhaus“ liegen Dauerdokumente (Kaufvertrag) neben Jahresbelegen
+(Handwerker); der Bereich kann das nicht steuern. Bestätigt die Empfehlung der Skizze.</li>
+<li><b>F7 Aufbewahrung</b>: Das Abnahmeprotokoll (3.12) muss bis zum Ende der Gewährleistung bleiben, der Kaufvertrag (1.1) so
+lange das Haus da ist. Bestätigt K4; E6 und die Projektregel in <code>CLAUDE.md</code> können korrigiert werden.</li>
+<li><b>F8 Haushalt als Stamm</b>: Bei Trennung oder Auszug muss die Ablage umziehen, weil der Haushalt kein Rechtsträger ist.
+<i>Empfehlung:</i> Haushalt bleibt Stamm (gemeinsame Verträge brauchen einen Ort); beim Umzug wandern Dinge mit ihrem
+Eigentümer, das ist ein Ablauf des Agenten.</li>
+</ul>
+
+<h2>Annahmen, die ich gesetzt habe</h2>
+<ul>
+<li><b>A1</b> Die Ding-Ebene darf ein Gegenstand, ein Verhältnis ohne Gegenstand oder ein Vorgang sein; Verhältnisse und Vorgänge
+dürfen verschachtelt werden (Projekt unter Rahmenvertrag, Dachreparatur unter Haus, Grundschuld zwischen Haus und Darlehen),
+höchstens drei Ebenen unter dem Bereich (E16).</li>
+<li><b>A2</b> Neben „gehört“ gibt es „nutzt“, vermittelt über ein Verhältnis (Miete, Leasing).</li>
+<li><b>A3</b> Verwendung steht an Gegenstand, Verhältnis oder Dokument und kann einen Nutzer und eine Tätigkeit nennen.</li>
+<li><b>A4</b> Pflichten aus Gesetz oder Akteursmerkmal ohne Ding hängen an einem gesetzlichen Verhältnis (Umsatzsteuer,
+Sozialversicherung); das ist ihre Ding-Ebene.</li>
+<li><b>A5</b> Ein Dokument kann einen Rechtsträger oder ein Akteursmerkmal begründen, ändern oder beenden.</li>
+<li><b>A6</b> Gestaltungsfristen haben einen Berechtigten und einen Verpflichteten, wie Leistungen.</li>
+<li><b>A7</b> Ein Verhältnis zwischen Personen desselben Stamms braucht keine Gegenpartei von außen (Ehe). Verhältnisse
+über zwei Stämme bleiben erlaubt (E18).</li>
+<li><b>A8</b> Bereichsnamen kommen aus dem Vokabular („Versicherungen“, nicht „Absicherung“). Für Geschäftliches fehlen Bereiche
+(Kunden, Lieferanten, Personal, Betriebsstätte, Betriebsausstattung, Gesellschaft); sie gehören in #6.</li>
+<li><b>A9</b> Ein Ordner mit Akteursnamen („Kunde K“, „Arbeitsverhältnis M1“) steht für das Verhältnis zum Akteur, nicht für den Akteur.</li>
+</ul>
+
+<h2>Entscheidungen (2026-12-17)</h2>
+<p>Die acht Fragen hat ein unabhängiger Agent geprüft; Fred hat seine Fassung übernommen und bei der Arztrechnung korrigiert.
+Wortlaut in <code>docs/decisions.md</code>.</p>
+<ul>
+<li><b>F1 → E15:</b> Das Dokument liegt beim Verhältnis, das es begründet oder erfüllt; das Verhältnis liegt bei dem Gegenstand,
+um den es geht, nicht bei seiner Sicherheit. Baudarlehen unter Finanzen, Grundschuld am Haus. Eine Folge begründet die Handlung
+(Erstattungsantrag), nicht die Arztrechnung; ein Dokument wandert nicht wegen einer späteren Handlung.</li>
+<li><b>F2 → E16:</b> Verfahren mit Bezugszeitraum werden Vorgänge („Veranlagung 2025“); E12 bleibt. Nur echte Verfahren werden Vorgang.</li>
+<li><b>F3 → E17:</b> Einzelgeschäfte ohne Laufzeit kommen in einen Belegstapel am Ding, ohne Ding in den Stapel des Rechtsträgers.
+Laufende Lieferverhältnisse sind keine Einzelgeschäfte.</li>
+<li><b>F4 → E18:</b> Jeder Rechtsträger hält sein eigenes Exemplar, verbunden durch „Exemplar von“.</li>
+<li><b>F5 → E19:</b> Die Tätigkeit ist ein Wert der Verwendung; Gewerbeanmeldung unter „Arbeit &amp; Einkommen / Selbstständigkeit“.</li>
+<li><b>F6 → E12:</b> Zeitgliederung am Dokumenttyp; unter einem Vorgang kein Zeitordner.</li>
+<li><b>F7 → E6:</b> Aufbewahrung bis zum späteren Ende von Typfrist und den Pflichten und Ansprüchen, an denen das Dokument hängt;
+die Laufzeit eines Dings allein reicht nicht.</li>
+<li><b>F8 → E20:</b> Der Haushalt bleibt Stamm; jedes Ding und Verhältnis nennt seine Beteiligten.</li>
+</ul>
+</body></html>

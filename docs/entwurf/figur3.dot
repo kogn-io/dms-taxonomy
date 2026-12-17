@@ -1,0 +1,52 @@
+digraph figur3 {
+  graph [rankdir=LR, fontname="Sans", fontsize=12, nodesep=0.12, ranksep=0.45];
+  node  [shape=folder, style="filled", fontname="Sans", fontsize=10, fillcolor="#dce8f7", color="#3b6ea8"];
+  edge  [color="#888888", arrowhead=none];
+  g [label="Werkbank Linde GmbH\nTischlerei, 6 Beschäftigte", fillcolor="#fff6c8", color="#b8a000"];
+  hl [label="Haushalt Linde\nMira Linde: Gesellschafterin\nund Geschäftsführerin", fillcolor="#fff6c8", color="#b8a000"];
+
+  gs [label="Gesellschaft"]; g -> gs;
+  gs_d [shape=note, fillcolor="#fff6c8", label="3.1 Gesellschaftsvertrag · 3.2 Handelsregisterauszug\n[Annahme: Dokument begründet Rechtsträger]"]; gs -> gs_d;
+  gs_j [shape=note, fillcolor="white", label="Jahresabschluss 2025 (Vorgang):\n3.16 Abschluss · Offenlegung"]; gs -> gs_j;
+
+  pe [label="Personal"]; g -> pe;
+  gf [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="Geschäftsführung Mira Linde:\n3.3 Anstellungsvertrag (F4)"]; pe -> gf;
+  m1 [shape=note, fillcolor="white", label="Arbeitsverhältnis M1: 3.5 Arbeitsvertrag"]; pe -> m1;
+  lo [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="3.6 Lohnabrechnungen 11/2026, eine PDF\nfür sechs Personen: welcher Ordner? (F1)"]; pe -> lo;
+  sv [shape=note, fillcolor="#fff6c8", label="Sozialversicherung: 3.7 Beitragsnachweise/2026\n[Annahme: gesetzliches Verhältnis als Ebene]"]; pe -> sv;
+  bg [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="3.19 Berufsgenossenschaft:\nPersonal oder Versicherungen?"]; pe -> bg;
+
+  bs [label="Betriebsstätte"]; g -> bs;
+  ws [label="Werkstatt (gemietet)", fillcolor="#fff6c8", color="#2e8b57"]; bs -> ws;
+  ws_d [shape=note, fillcolor="white", label="3.8 Gewerbemietvertrag ·\n3.20 Gefährdungsbeurteilung"]; ws -> ws_d;
+
+  ba [label="Betriebsausstattung"]; g -> ba;
+  cnc [shape=note, fillcolor="#fff6c8", label="CNC-Maschine (geleast): 3.9 Leasingvertrag\n[Annahme: „nutzt“ statt „gehört“]"]; ba -> cnc;
+
+  mo [label="Mobilität"]; g -> mo;
+  fw [shape=note, fillcolor="#fff6c8", label="Firmenwagen: 3.15 Leasingvertrag\nprivat genutzt von Mira\n[Annahme: Verwendung mit Nutzer]"]; mo -> fw;
+
+  fi [label="Finanzen"]; g -> fi;
+  gd [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="Gesellschafterdarlehen:\n3.4 Darlehensvertrag (F4)"]; fi -> gd;
+
+  ku [label="Kunden"]; g -> ku;
+  kk [label="Kunde K", fillcolor="#dff3e6", color="#2e8b57"]; ku -> kk;
+  ak [label="Auftrag Einbauküche", fillcolor="#dff3e6", color="#2e8b57"]; kk -> ak;
+  ak_d [shape=note, fillcolor="white", label="3.10 Angebot, Auftragsbestätigung ·\n3.12 Abnahmeprotokoll · 3.11 Rechnungen/2026"]; ak -> ak_d;
+
+  li [label="Lieferanten"]; g -> li;
+  hh [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="Holzhandel: 3.13 Eingangsrechnungen/2026\noder beim Auftrag Küche? (F1, F3)"]; li -> hh;
+  hh -> ak [style=dashed, color="#c0392b"];
+  bel [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="3.14 Kassenbons Baumarkt:\nkein Ding, Belegstapel? (F3)"]; g -> bel [style=dashed, color="#c0392b"];
+
+  st [label="Steuern"]; g -> st;
+  st_d [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="3.17 KSt- und GewSt-Bescheid für 2025,\ndatiert 2026 (F2)"]; st -> st_d;
+  st_p [shape=note, fillcolor="white", label="Außenprüfung 2022–2024 (Vorgang):\n3.18 Prüfungsanordnung"]; st -> st_p;
+
+  ha [label="Arbeit & Einkommen"]; hl -> ha;
+  ha_d [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="3.3 Anstellungsvertrag:\nzweites Exemplar? (F4)"]; ha -> ha_d;
+  hf [label="Finanzen & Vermögen"]; hl -> hf;
+  hf_d [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="3.4 Darlehen an die GmbH:\nzweites Exemplar? (F4)"]; hf -> hf_d;
+  gd -> hf_d [style=dashed, color="#c0392b", constraint=false];
+  gf -> ha_d [style=dashed, color="#c0392b", constraint=false];
+}

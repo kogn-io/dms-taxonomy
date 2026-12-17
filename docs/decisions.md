@@ -32,10 +32,18 @@ Dokumente erzeugen (Urkunden, Verträge, Zusammenveranlagung).
 relevante Belege bleiben in ihrem Lebensbereich und bekommen eine Markierung, die später auf
 Anlagen der Steuererklärung bzw. SKR03/04-Konten gemappt wird.
 
-## E6 Aufbewahrungsfristen hängen am Dokumenttyp
+## E6 Aufbewahrung folgt Dokumenttyp und Bindungen
 
-Fristen (z. B. 8 Jahre für Buchungsbelege seit 2025, 10 Jahre für Bücher und Abschlüsse,
-6 Jahre für Geschäftsbriefe) werden dem Dokumenttyp zugeordnet, nicht einem Ordner.
+Ein Dokument wird aufbewahrt bis zum späteren von zwei Zeitpunkten: dem Ende der Frist seines
+Dokumenttyps (z. B. 8 Jahre für Buchungsbelege seit 2025, 10 Jahre für Bücher und Abschlüsse,
+6 Jahre für Geschäftsbriefe) und dem Ende der Pflichten und Ansprüche, an denen es hängt (etwa
+eine Gewährleistung ab Abnahme, Eigentum am Haus). Bei mehreren Verwendungen gilt die längste
+Frist (E13). Nie hängt die Aufbewahrung an einem Ordner. Die Laufzeit eines Dings allein reicht
+nicht: Eine Umsatzsteuer-Voranmeldung hinge sonst an der unbefristeten Steuerpflicht. Das Datum
+ist abgeleitet (eine Sicht), kein gespeicherter Wert.
+
+Geändert am 2026-12-17 nach der Simulation (`docs/entwurf/simulation.html`); vorher hing die
+Frist nur am Dokumenttyp.
 
 ## E7 IRIs
 
@@ -82,7 +90,9 @@ Merkmal ist, und was bei einem Wechsel der Verwendung mit dem Ordner geschieht.
 Belegdatum ist das Ausstellungsdatum auf dem Dokument. Fehlt es, gibt es keinen Ersatzwert; wie
 ein System dann vorgeht (etwa den Nutzer fragen), ist Ablauf und nicht Teil der Taxonomie. Die
 Zeitgliederung hängt von der Art ab: keine für Dauerdokumente (Vertrag, Police, Urkunde), Jahr oder
-Monat (etwa Kassenbons). Offen ist, ob sie am Dokumenttyp oder am Bereich hängt. Steuerliche
+Monat (etwa Kassenbons). Sie hängt am Dokumenttyp, nicht am Bereich, weil im selben Ding
+Dauerdokumente und laufende Belege liegen (Kaufvertrag und Handwerkerrechnung am Haus). Unter
+einem Vorgang (E16) gibt es keinen Zeitordner; der Vorgang trägt seinen Zeitraum. Steuerliche
 Zeiträume (Zahlungs- oder Leistungsdatum) ergeben sich aus Bezügen zwischen Belegen und werden als
 Sicht erzeugt.
 
@@ -110,9 +120,59 @@ Buchführungspflicht), sind Pflichten, die von Merkmalen des Akteurs abhängen, 
 Stamm. Die Module der Taxonomie (E2) bleiben: Sie sagen, welche Arten für wen relevant sind,
 nicht, wo ein Ordner liegt.
 
-Offen: wohin laufende Belege eines Dings kommen, die die Buchhaltung als Stapel braucht
-(etwa Tankbelege), und wie ein Ablagesystem einem Prüfer nur die betrieblichen Unterlagen
-zeigt.
+Laufende Belege regelt E17. Einem Prüfer zeigt ein Ablagesystem die betrieblichen Unterlagen
+als Sicht über die Facette Verwendung, nicht über Ordner.
+
+## E15 Ablageort, wenn ein Dokument an mehreren Dingen hängt
+
+Ein Dokument liegt beim Verhältnis, das es begründet oder erfüllt; „betrifft“ ist nur ein
+Verweis. Ein Verhältnis liegt bei dem Gegenstand, um den es geht, nicht bei seiner Sicherheit:
+Das Baudarlehen liegt unter Finanzen, die Grundschuld am Haus, die Kfz-Police am Auto. Ein
+Sammelbeleg (Lohnabrechnungen aller Beschäftigten) liegt bei dem einen Verhältnis, das ihn
+erzeugt, und erfüllt mehrere Ansprüche.
+
+Eine Folge begründet die Handlung, die ein Dokument erzeugt, nicht ein anderes Dokument: Eine
+Arztrechnung begründet nur die Zahlungspflicht an den Arzt. Den Erstattungsanspruch begründet
+erst der Erstattungsantrag, den die Person stellen oder lassen kann. Die Rechnung bleibt an
+ihrem ersten Ort; der Antrag liegt bei der Krankenversicherung und verweist auf sie („Anlage
+zu“). Ein Dokument wechselt seinen Ablageort nicht wegen einer späteren Handlung.
+
+## E16 Vorgänge für Verfahren mit Bezugszeitraum
+
+Bescheide und Abrechnungen für einen Zeitraum hängen an einem Vorgang, der den Zeitraum trägt
+(„Veranlagung 2025“, „Nebenkosten 2025“); Erklärung, Bescheid und Einspruch liegen dort
+zusammen. E12 bleibt: Der Zeitordner bedeutet Belegdatum. Vorgang wird nur ein echtes
+Verfahren mit Frist oder mehreren Dokumenten; ein Jahreskontoauszug oder eine
+Lohnabrechnung behalten ihr Belegdatum. Unter dem Bereich gibt es höchstens drei Ebenen
+(Ding, Verhältnis, Vorgang).
+
+## E17 Belegstapel für Einzelgeschäfte
+
+Ein Einzelgeschäft ohne Laufzeit (Tanken, Kassenbon, Reise, Verkauf an einen Einmalkunden)
+bekommt keinen eigenen Ordner. Hängt es an einem Ding, liegt es dort in einem Stapel mit Jahr
+oder Monat („Auto / Belege / 2026-02“, „Projekt / Belege“); sonst im Stapel des Rechtsträgers
+(„Belege / 2026 / 09“). Laufende Lieferverhältnisse (ein Holzhandel, der monatlich liefert)
+sind Verhältnisse mit eigenem Ordner, keine Einzelgeschäfte.
+
+## E18 Ein Exemplar je Rechtsträger
+
+Betrifft ein Verhältnis zwei Stämme (Anstellungsvertrag der Geschäftsführerin, Darlehen der
+Gesellschafterin an ihre GmbH), hält jeder Stamm sein eigenes Exemplar als eigenes Dokument,
+verbunden durch „Exemplar von“. E11 bleibt gewahrt. Ob ein System gleiche Dateien zusammenführt,
+ist Ablauf.
+
+## E19 Die Tätigkeit einer natürlichen Person ist eine Verwendung
+
+Ein Einzelunternehmen oder eine freiberufliche Tätigkeit bekommt keinen eigenen Ordner; die
+Tätigkeit ist ein Wert der Facette Verwendung („betrieblich: Keramikshop“). Kunden und
+Lieferanten liegen direkt unter dem Stamm; bei zwei Tätigkeiten trennt die Facette die
+Gewinnermittlungen. Die Gewerbeanmeldung liegt unter „Arbeit & Einkommen / Selbstständigkeit“.
+
+## E20 Der Haushalt bleibt Stamm, Dinge kennen ihre Beteiligten
+
+Der Haushalt bündelt die natürlichen Personen, damit gemeinsame Dinge (ein Haus je zur Hälfte)
+einen Ort haben. Jedes Ding und Verhältnis nennt seine Beteiligten; so lässt sich bei Auszug
+oder Trennung bestimmen, was wohin gehört. Den Umzug selbst führt ein Agent aus; das ist Ablauf.
 
 ## Offene Fragen
 

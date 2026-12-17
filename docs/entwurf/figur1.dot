@@ -1,0 +1,47 @@
+digraph figur1 {
+  graph [rankdir=LR, fontname="Sans", fontsize=12, nodesep=0.12, ranksep=0.45];
+  node  [shape=folder, style="filled", fontname="Sans", fontsize=10, fillcolor="#dce8f7", color="#3b6ea8"];
+  edge  [color="#888888", arrowhead=none];
+  node [shape=folder];
+  h [label="Haushalt Ahorn\nLena Ahorn: Keramik-Onlineshop\n(Gewerbe, umsatzsteuerpflichtig)\nTom Birke: angestellt", fillcolor="#fff6c8", color="#b8a000"];
+
+  wo [label="Wohnen"]; h -> wo;
+  rh [label="Reihenhaus (je ½)\nVerwendung: 85 % Wohnen,\n15 % betrieblich (Werkstatt)", fillcolor="#dff3e6", color="#2e8b57"]; wo -> rh;
+  rh_d [shape=note, fillcolor="white", label="1.1 Kaufvertrag · 1.7 Wohngebäudeversicherung"]; rh -> rh_d;
+  rh_g [label="Grundsteuer"]; rh -> rh_g;
+  rh_gd [shape=note, fillcolor="white", label="1.5 Grundsteuerbescheid"]; rh_g -> rh_gd;
+  rh_v [label="Dachreparatur (Vorgang)", fillcolor="#fff6c8"]; rh -> rh_v;
+  rh_vd [shape=note, fillcolor="#fff6c8", label="1.6 Handwerkerrechnung\n[Annahme: Vorgang als Ebene]"]; rh_v -> rh_vd;
+  rh_dl [label="Baudarlehen?", fillcolor="#ffd6d6", color="#c0392b", style="filled,dashed"]; rh -> rh_dl;
+  dl_d [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="1.2 Darlehensvertrag · 1.3 Grundschuld ·\n1.4 Jahreskontoauszug/2026\nhier oder unter Finanzen? (F1)"]; rh_dl -> dl_d;
+
+  fa [label="Familie & Beziehungen"]; h -> fa;
+  fa_d [shape=note, fillcolor="#fff6c8", label="Ehe: 1.8 Heiratsurkunde\n[Annahme: Verhältnis ohne Gegenpartei]"]; fa -> fa_d;
+
+  ar [label="Arbeit & Einkommen"]; h -> ar;
+  ar1 [label="Arbeitsverhältnis Tom bei Y", fillcolor="#dff3e6", color="#2e8b57"]; ar -> ar1;
+  ar_d [shape=note, fillcolor="white", label="1.9 Arbeitsvertrag · 1.10 Lohnabrechnungen/2026"]; ar1 -> ar_d;
+
+  fi [label="Finanzen & Vermögen"]; h -> fi;
+  fi1 [shape=note, fillcolor="white", label="Zahlungsdienstleister: 1.14 Monatsabrechnungen/2026"]; fi -> fi1;
+  fi2 [label="Baudarlehen?", fillcolor="#ffd6d6", color="#c0392b", style="filled,dashed"]; fi -> fi2;
+  fi2 -> dl_d [style=dashed, color="#c0392b"];
+
+  ve [label="Versicherungen"]; h -> ve;
+  ve_d [shape=note, fillcolor="white", label="Betriebshaftpflicht: 1.17 Police"]; ve -> ve_d;
+
+  st [label="Steuern"]; h -> st;
+  st_u [shape=note, fillcolor="#fff6c8", label="Umsatzsteuer: 1.15 Voranmeldungen/2026\n[Annahme: gesetzliches Verhältnis als Ebene]"]; st -> st_u;
+  st_e [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="Einkommensteuer: 1.16 Bescheid für 2025,\ndatiert 08/2026 → /2025 oder /2026? (F2)"]; st -> st_e;
+
+  ku [label="Kunden"]; h -> ku;
+  ku_d [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="1.13 rund 400 Rechnungen an Endkunden:\nje Kunde ein Ordner? (F3)"]; ku -> ku_d;
+  li [label="Lieferanten"]; h -> li;
+  li_d [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="Tonhandel Z: 1.12 Lieferantenrechnungen/2026\noder Belegstapel? (F3)"]; li -> li_d;
+
+  ta [label="Tätigkeit Keramikshop?", fillcolor="#ffd6d6", color="#c0392b", style="filled,dashed"]; h -> ta [style=dashed, color="#c0392b"];
+  ta_d [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="1.11 Gewerbeanmeldung:\nkein Ort für die Tätigkeit (F5)"]; ta -> ta_d;
+
+  rk [label="Restkorb", fillcolor="#f0f0f0", color="#999999"]; h -> rk;
+  rk_d [shape=note, fillcolor="white", color="#999999", label="1.18 Werbebrief"]; rk -> rk_d;
+}

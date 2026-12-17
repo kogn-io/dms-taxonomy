@@ -1,0 +1,48 @@
+digraph figur2 {
+  graph [rankdir=LR, fontname="Sans", fontsize=12, nodesep=0.12, ranksep=0.45];
+  node  [shape=folder, style="filled", fontname="Sans", fontsize=10, fillcolor="#dce8f7", color="#3b6ea8"];
+  edge  [color="#888888", arrowhead=none];
+  h [label="Haushalt Erle\nJonas Erle: IT-Berater, freiberuflich,\numsatzsteuerpflichtig, privat versichert", fillcolor="#fff6c8", color="#b8a000"];
+
+  wo [label="Wohnen"]; h -> wo;
+  mw [label="Mietwohnung\n(nutzt, gehört dem Vermieter)\nArbeitszimmer 20 % betrieblich", fillcolor="#fff6c8", color="#2e8b57"]; wo -> mw;
+  mv [label="Mietvertrag"]; mw -> mv;
+  mv_d [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="2.1 Mietvertrag ·\n2.2 Nebenkostenabrechnung 2025 von 05/2026:\n/2025 oder /2026? (F2)"]; mv -> mv_d;
+
+  ku [label="Kunden"]; h -> ku;
+  ag [label="Agentur A (Rahmenvertrag)", fillcolor="#fff6c8", color="#2e8b57"]; ku -> ag;
+  ag_d [shape=note, fillcolor="white", label="2.3 Rahmenvertrag"]; ag -> ag_d;
+  pr [label="Projekt Datenmigration\n(Verhältnis im Verhältnis)", fillcolor="#fff6c8", color="#2e8b57"]; ag -> pr;
+  pr_d [shape=note, fillcolor="white", label="2.4 Projektvertrag · 2.5 Ausgangsrechnungen/2026"]; pr -> pr_d;
+  pr_r [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="2.6 Bahnticket, Hotel:\nhier oder Belegstapel? (F3)"]; pr -> pr_r;
+  sf [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="2.16 Statusfeststellung:\nhier oder bei der Rentenversicherung? (F1)"]; ag -> sf;
+
+  be [label="Besitz & Anschaffungen"]; h -> be;
+  be_d [shape=note, fillcolor="white", label="Laptop: 2.7 Rechnung (90 % betrieblich)"]; be -> be_d;
+
+  ko [label="Kommunikation & Medien"]; h -> ko;
+  ko_d [shape=note, fillcolor="#fff6c8", label="Mobilfunkvertrag: 2.8 Vertrag · 2.9 Rechnungen/2026\n[Annahme: Verwendung am Verhältnis]"]; ko -> ko_d;
+  ko_s [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="2.10 Software-Abo:\nBereich unklar (hier oder neuer Geschäftsbereich)"]; ko -> ko_s;
+
+  ge [label="Gesundheit"]; h -> ge;
+  kv [label="Krankenversicherung", fillcolor="#dff3e6", color="#2e8b57"]; ge -> kv;
+  kv_d [shape=note, fillcolor="white", label="2.11 Police · 2.13 Leistungsabrechnungen/2026"]; kv -> kv_d;
+  kv_a [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="2.12 Arztrechnung: hier\noder eigener Behandlungsordner? (F1)"]; kv -> kv_a;
+
+  ve [label="Versicherungen"]; h -> ve;
+  ve_d [shape=note, fillcolor="white", label="Berufshaftpflicht: 2.14 Police"]; ve -> ve_d;
+  vo [label="Vorsorge & Nachlass"]; h -> vo;
+  vo_d [shape=note, fillcolor="white", label="Basisrente: 2.15 Vertrag · Beitragsbescheinigung/2026"]; vo -> vo_d;
+  vo -> sf [style=dashed, color="#c0392b"];
+
+  fi [label="Finanzen & Vermögen"]; h -> fi;
+  fi_d [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="Girokonto: 2.17 Kontoauszüge/2026\n(gemischt: Prüfer sieht alles oder nichts)"]; fi -> fi_d;
+
+  st [label="Steuern"]; h -> st;
+  es [label="Einkommensteuer"]; st -> es;
+  es_d [shape=note, fillcolor="#fff6c8", label="Erklärung 2025 (Vorgang): 2.18 Steuerberaterrechnung"]; es -> es_d;
+  es_v [shape=note, fillcolor="#ffd6d6", color="#c0392b", label="2.19 Vorauszahlungsbescheid für 2027,\ndatiert 2026: wohin? (F2)"]; es -> es_v;
+
+  rk [label="Restkorb", fillcolor="#f0f0f0", color="#999999"]; h -> rk;
+  rk_d [shape=note, fillcolor="white", color="#999999", label="2.20 Newsletter"]; rk -> rk_d;
+}

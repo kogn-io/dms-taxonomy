@@ -2,7 +2,7 @@
 # Rendert die Skizzen (Graphviz) und setzt skizze.html zusammen.
 set -eu
 cd "$(dirname "$0")"
-for f in modell beispiel ablage; do
+for f in modell beispiel ablage figur1 figur2 figur3; do
   dot -Tsvg "$f.dot" -o "$f.svg"
 done
 svg() { sed -n '/<svg/,$p' "$1.svg"; }
@@ -54,11 +54,22 @@ cat <<'EOF'
 <ul>
 <li>Pfadregel (E14): Rechtsträger / Bereich / Ding / Verhältnis am Ding / Jahr oder Monat. Der Bereich folgt aus der Art des Dings.</li>
 <li>[Annahme] Gestaltungsfristen sind eine eigene Klasse, keine Pflicht.</li>
-<li>Offen: Ablageort laufender Belege wie Tankbelege (am Ding oder als Belegstapel).</li>
-<li>Offen: Korrektur der Entscheidung E6 (Aufbewahrung) und Gliederung der Verhältnisarten (W2) sind hier nur vorgeschlagen.</li>
-<li>Offen: Zeitgliederung am Dokumenttyp oder am Bereich.</li>
+<li>Offen: Regel, nach der ein neues Ding seinen Ordner ohne Rückfrage bekommt; sonst fragt das automatische Einsortieren bei jeder Datei nach (Hinweis der Büro-Agent-Session).</li>
+<li>Entschieden nach der <a href="simulation.html">Simulation</a>: Belegstapel (E17), Aufbewahrung (E6), Zeitgliederung am Dokumenttyp (E12), dazu E15–E20.</li>
+<li>Offen: Gliederung der Verhältnisarten (W2) ist hier nur vorgeschlagen.</li>
 <li>Vorbilder noch nicht geprüft: RiC-O, xdomea, MoReq2010, PIMO; Wiederverwendung von schema.org, DCTERMS, PROV-O, EN 16931.</li>
 </ul>
 </body></html>
 EOF
 } > skizze.html
+
+# Simulationsseite: <!--svg:NAME--> wird durch die Grafik ersetzt, <!--count--> durch die Auszählung.
+n() { grep -c "<tr class=\"$1\">" simulation.src.html || true; }
+count="$(n ok) glatt, $(n ann) mit Annahme, $(n zwei) mit zwei Antworten, $(n luecke) ohne Ergebnis."
+while IFS= read -r line; do
+  case "$line" in
+    '<!--svg:'*) name=${line#<!--svg:}; svg "${name%-->}" ;;
+    *'<!--count-->'*) printf '%s\n' "$line" | sed "s|<!--count-->|$count|" ;;
+    *) printf '%s\n' "$line" ;;
+  esac
+done < simulation.src.html > simulation.html

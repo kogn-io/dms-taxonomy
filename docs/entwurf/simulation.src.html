@@ -1,0 +1,180 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><title>Simulation Zielmodell</title>
+<style>body{font-family:sans-serif;max-width:1200px;margin:2em auto;line-height:1.45;color:#222}svg{max-width:100%;height:auto}h2{margin-top:2em}
+.k{display:inline-block;padding:0 .4em;border-radius:4px}li{margin:.2em 0}
+table{border-collapse:collapse;width:100%;font-size:.9em}td,th{border:1px solid #ccc;padding:.3em .5em;vertical-align:top;text-align:left}th{background:#f4f4f4}
+tr.ok td:last-child{background:#e8f5e9}tr.ann td:last-child{background:#fff6c8}tr.zwei td:last-child{background:#ffd6d6}tr.luecke td:last-child{background:#f3dcf3}
+code{font-size:.95em}</style></head><body>
+<h1>Simulation des Zielmodells an drei erfundenen Figuren</h1>
+<p>Gegenstand: das Zielmodell aus <a href="skizze.html">skizze.html</a> (2. Fassung) und den Entscheidungen E9–E14 in
+<code>docs/decisions.md</code>. Alle Personen, Firmen und Beträge sind erfunden. Jedes Dokument wird nach der Pfadregel
+aus E14 abgelegt: <b>Rechtsträger / Bereich (aus der Art des Dings) / Ding / Verhältnis am Ding / Jahr oder Monat</b>.
+Die Spalte „hängt an“ nutzt die Kanten aus K3: begründet, ändert, beendet, erfüllt, betrifft.</p>
+<p>Bewertung je Dokument:
+<span class="k" style="background:#e8f5e9">glatt</span>
+<span class="k" style="background:#fff6c8">geht mit einer Annahme (A…)</span>
+<span class="k" style="background:#ffd6d6">zwei Antworten möglich (F…)</span>
+<span class="k" style="background:#f3dcf3">Modell kommt nicht weiter</span>.
+In den Bäumen: gelb = Rechtsträger oder Annahme, grün = Ding, rot gestrichelt = offen.</p>
+
+<h2>Ergebnis in Kürze</h2>
+<ul>
+<li><b>58 Dokumente:</b> <!--count--></li>
+<li><b>Das Modell trägt</b> Gegenstände mit Verträgen (Haus, Auto, Laptop), Arbeitsverhältnisse, Kundenaufträge und
+alles bei der GmbH, deren Stamm rein betrieblich ist. Die Aufbewahrung über die Laufzeit des Dings (K4) bestätigt sich
+am Abnahmeprotokoll (3.12).</li>
+<li><b>Fünf Stellen lassen zwei Antworten zu</b> und brauchen eine Entscheidung (F1–F5); drei weitere bestätigen nur
+bisherige Empfehlungen (F6–F8).</li>
+<li><b>Neun technische Lücken</b> schließe ich mit Annahmen (A1–A9); sie ändern die Ontologie, nicht die Ablage für den Nutzer.</li>
+</ul>
+
+<h2>Figur 1: Haushalt Ahorn</h2>
+<p>Lena Ahorn betreibt als Einzelunternehmerin einen Keramik-Onlineshop (Gewerbe, umsatzsteuerpflichtig,
+Einnahmenüberschussrechnung). Tom Birke ist angestellt. Beide sind verheiratet, werden zusammen veranlagt und besitzen
+ein Reihenhaus je zur Hälfte; im Keller liegt Lenas Werkstatt (15 % der Fläche).</p>
+<!--svg:figur1-->
+<table>
+<tr><th>Nr.</th><th>Dokument</th><th>Pfad unter „Haushalt Ahorn“</th><th>hängt an</th><th>Befund</th></tr>
+<tr class="ok"><td>1.1</td><td>Notarieller Kaufvertrag Reihenhaus, 2021</td><td>Wohnen / Reihenhaus</td><td>begründet Eigentum (Gegenstand Reihenhaus, gehört Lena und Tom je ½)</td><td>Glatt. Verwendung 85 % Wohnen, 15 % betrieblich steht am Gegenstand. Ob Eigentum unter „Finanzen &amp; Vermögen“ gehört, bleibt offen (E11).</td></tr>
+<tr class="zwei"><td>1.2</td><td>Darlehensvertrag Baufinanzierung, Bank Y</td><td>A: Wohnen / Reihenhaus / Baudarlehen<br>B: Finanzen &amp; Vermögen / Baudarlehen</td><td>begründet Verhältnis Darlehen; das begründet Pflicht Zins und Tilgung, monatlich</td><td>Das Haus sichert das Darlehen, nicht umgekehrt. Bei der Kfz-Versicherung ist es andersherum, sie liegt beim Auto. Zwei Antworten (F1).</td></tr>
+<tr class="ann"><td>1.3</td><td>Grundschuldbestellung</td><td>wie 1.2</td><td>begründet Sicherungsrecht; betrifft Reihenhaus und Darlehen</td><td>Ein Verhältnis zwischen einem Gegenstand und einem anderen Verhältnis; die Skizze kennt „sichert ab“ nur von Verhältnis zu Gegenstand (A1).</td></tr>
+<tr class="ann"><td>1.4</td><td>Jahreskontoauszug Darlehen 2026</td><td>wie 1.2 / 2026</td><td>erfüllt Pflicht Zins und Tilgung (Nachweis)</td><td>Der Zinsanteil ist zu 15 % betrieblich. Die Verwendung muss dafür am Verhältnis stehen können, nicht nur am Gegenstand (A3).</td></tr>
+<tr class="ok"><td>1.5</td><td>Grundsteuerbescheid</td><td>Wohnen / Reihenhaus / Grundsteuer</td><td>begründet Verhältnis Grundsteuer (Gesetz, Gegenseite Gemeinde) und vierteljährliche Pflicht; löst Einspruchsfrist aus</td><td>Glatt, wie Kfz-Steuer in der Skizze.</td></tr>
+<tr class="ann"><td>1.6</td><td>Handwerkerrechnung Dachreparatur, 06/2026</td><td>Wohnen / Reihenhaus / Dachreparatur</td><td>begründet Zahlungspflicht an Dachdecker; betrifft Vorgang Dachreparatur</td><td>Die Pfadregel kennt keine Vorgangsebene, die Skizze nutzt sie aber (Parkschaden). Annahme: ein Vorgang darf Ebene unter dem Ding sein (A1). Verwendung zweifach: 15 % betrieblich, Lohnanteil als haushaltsnahe Leistung.</td></tr>
+<tr class="ok"><td>1.7</td><td>Wohngebäudeversicherung, Police</td><td>Wohnen / Reihenhaus / Wohngebäudeversicherung</td><td>begründet Verhältnis, sichert Reihenhaus ab</td><td>Glatt.</td></tr>
+<tr class="ann"><td>1.8</td><td>Heiratsurkunde</td><td>Familie &amp; Beziehungen / Ehe</td><td>begründet Verhältnis Ehe (Gesetz) zwischen Lena und Tom</td><td>Beide Parteien gehören zum Stamm, eine Gegenpartei von außen gibt es nicht; die Skizze verlangt aber eine (A7).</td></tr>
+<tr class="ok"><td>1.9</td><td>Arbeitsvertrag Tom</td><td>Arbeit &amp; Einkommen / Arbeitsverhältnis Tom bei Y</td><td>begründet Verhältnis; das begründet Anspruch auf Lohn</td><td>Glatt, wenn ein Verhältnis ohne Gegenstand selbst die Ding-Ebene sein darf (A1). Die Person steht nur im Namen des Dings.</td></tr>
+<tr class="ok"><td>1.10</td><td>Lohnabrechnung 11/2026</td><td>wie 1.9 / 2026</td><td>erfüllt Anspruch auf Lohn (Nachweis)</td><td>Glatt.</td></tr>
+<tr class="zwei"><td>1.11</td><td>Gewerbeanmeldung Lena</td><td>A: neuer Ordner „Keramikshop“ unter dem Stamm<br>B: kein eigener Ort, Tätigkeit als Wert der Verwendung</td><td>begründet Akteursmerkmal „Gewerbe“ an Lena; löst Pflichten aus (Gewerbesteuererklärung, Kammerbeitrag)</td><td>Die Skizze hat keine Kante vom Dokument zum Akteursmerkmal (A5) und keinen Ort für die Tätigkeit selbst (F5).</td></tr>
+<tr class="zwei"><td>1.12</td><td>Lieferantenrechnungen Ton und Glasur, etwa monatlich</td><td>A: Lieferanten / Tonhandel Z / 2026<br>B: Belegstapel / 2026</td><td>begründet Zahlungspflicht</td><td>Die Ware ist kein Gegenstand, den man verfolgen will. Massenbeleg (F3).</td></tr>
+<tr class="zwei"><td>1.13</td><td>Ausgangsrechnungen des Shops an Endkunden, rund 400 im Jahr</td><td>A: Kunden / je Kunde ein Ordner<br>B: Belegstapel / 2026</td><td>begründet Anspruch; eröffnet Widerrufsfrist von 14 Tagen für den Kunden</td><td>Pfadregel ergäbe 400 Ordner mit je einem Dokument (F3). Die Widerrufsfrist läuft gegen Lena: Gestaltungsfristen brauchen eine Richtung (A6).</td></tr>
+<tr class="ok"><td>1.14</td><td>Monatsabrechnung Zahlungsdienstleister</td><td>Finanzen &amp; Vermögen / Zahlungsdienstleister / 2026</td><td>erfüllt rund 35 Ansprüche aus 1.13; begründet Pflicht Gebühren</td><td>Glatt; ein Dokument erfüllt viele Leistungen (n:m).</td></tr>
+<tr class="ann"><td>1.15</td><td>Umsatzsteuer-Voranmeldung 10/2026 mit Übermittlungsprotokoll</td><td>Steuern / Umsatzsteuer / 2026</td><td>erfüllt Pflicht, ausgelöst durch das Merkmal „umsatzsteuerpflichtig“</td><td>Die Pflicht hängt an keinem Ding. Annahme: die gesetzliche Steuerpflicht ist ein Verhältnis und damit die Ding-Ebene (A4).</td></tr>
+<tr class="zwei"><td>1.16</td><td>Einkommensteuerbescheid 2025, datiert 08/2026</td><td>A: Steuern / Einkommensteuer / 2026 (Belegdatum, E12)<br>B: Steuern / Einkommensteuer / 2025 (Veranlagungsjahr)</td><td>begründet Nachzahlung oder Erstattung; löst Einspruchsfrist aus; betrifft beide Personen</td><td>E12 legt den Bescheid unter 2026, gesucht wird er unter 2025 (F2).</td></tr>
+<tr class="ann"><td>1.17</td><td>Betriebshaftpflicht, Police</td><td>Versicherungen / Betriebshaftpflicht</td><td>begründet Verhältnis; Verwendung 100 % betrieblich</td><td>Police ohne Ding, Bereich direkt (Regel kommt mit #2). Das Vokabular sagt „Versicherungen“, die Skizze „Absicherung“ (A8).</td></tr>
+<tr class="ok"><td>1.18</td><td>Werbebrief der Bank</td><td>Restkorb</td><td>nichts</td><td>Glatt.</td></tr>
+</table>
+<p><b>Gedankenexperiment Trennung:</b> Zieht Tom aus, bekommt er einen eigenen Haushalt. Das Haus gehört beiden je zur
+Hälfte und liegt danach in genau einem Stamm; Toms Arbeitsordner zieht mit ihm um. Weil der Haushalt kein Rechtsträger
+ist, muss die Ablage bei jeder Haushaltsänderung umziehen (F8).</p>
+
+<h2>Figur 2: Haushalt Erle</h2>
+<p>Jonas Erle ist IT-Berater, freiberuflich und umsatzsteuerpflichtig, lebt allein in einer Mietwohnung mit
+Arbeitszimmer (20 %), ist privat krankenversichert und arbeitet über eine Vermittlungsagentur.</p>
+<!--svg:figur2-->
+<table>
+<tr><th>Nr.</th><th>Dokument</th><th>Pfad unter „Haushalt Erle“</th><th>hängt an</th><th>Befund</th></tr>
+<tr class="ann"><td>2.1</td><td>Mietvertrag Wohnung</td><td>Wohnen / Mietwohnung / Mietvertrag</td><td>begründet Verhältnis Miete; betrifft Gegenstand Wohnung</td><td>Die Wohnung gehört dem Vermieter; die Skizze kennt nur „gehört“. Annahme: „nutzt“ über ein Verhältnis (A2).</td></tr>
+<tr class="zwei"><td>2.2</td><td>Nebenkostenabrechnung 2025, datiert 05/2026</td><td>A: … / Mietvertrag / 2026<br>B: … / Mietvertrag / 2025</td><td>begründet Pflicht Nachzahlung 180 €; Arbeitszimmeranteil 20 %</td><td>Belegdatum gegen Abrechnungszeitraum (F2).</td></tr>
+<tr class="ann"><td>2.3</td><td>Rahmenvertrag mit Agentur A</td><td>Kunden / Agentur A</td><td>begründet Verhältnis Rahmenvertrag</td><td>Der Ordner trägt den Namen eines Akteurs; Akteure sind keine Dinge (E3). Annahme: das Ding ist die Kundenbeziehung (A9).</td></tr>
+<tr class="ann"><td>2.4</td><td>Projektvertrag „Datenmigration“ (Einzelabruf)</td><td>Kunden / Agentur A / Projekt Datenmigration</td><td>begründet Verhältnis unter dem Rahmenvertrag</td><td>Verhältnis im Verhältnis: der Pfad wird eine Ebene tiefer, als die Regel vorsieht (A1).</td></tr>
+<tr class="ok"><td>2.5</td><td>Ausgangsrechnung 2026-031</td><td>… / Projekt Datenmigration / 2026</td><td>begründet Anspruch 8.330 € gegen Agentur A</td><td>Glatt.</td></tr>
+<tr class="zwei"><td>2.6</td><td>Bahnticket und Hotelrechnung zum Kundentermin</td><td>A: … / Projekt Datenmigration / 2026<br>B: Belegstapel / 2026</td><td>begründet Zahlungspflicht (sofort erfüllt); betrifft Projekt</td><td>Wie der Tankbeleg der Skizze (F3).</td></tr>
+<tr class="ok"><td>2.7</td><td>Laptop-Rechnung</td><td>Besitz &amp; Anschaffungen / Laptop</td><td>begründet Eigentum; begründet Gewährleistungsanspruch gegen den Händler, 2 Jahre</td><td>Glatt. Verwendung 90 % betrieblich; das Anlagenverzeichnis ist eine Sicht.</td></tr>
+<tr class="ann"><td>2.8</td><td>Mobilfunkvertrag</td><td>Kommunikation &amp; Medien / Mobilfunkvertrag</td><td>begründet Verhältnis; eröffnet Kündigungsfrist</td><td>50 % betrieblich, ohne Gegenstand: Verwendung am Verhältnis (A3).</td></tr>
+<tr class="ok"><td>2.9</td><td>Mobilfunk-Monatsrechnung</td><td>… / Mobilfunkvertrag / 2026</td><td>begründet monatliche Zahlungspflicht</td><td>Glatt.</td></tr>
+<tr class="luecke"><td>2.10</td><td>Jahresrechnung Software-Abo Entwicklungsumgebung</td><td>Kommunikation &amp; Medien oder ein noch fehlender Geschäftsbereich</td><td>begründet Verhältnis Abo, 100 % betrieblich</td><td>„Bereich aus der Art des Dings“ greift nicht: für Software-Abo gibt es keinen Bereich. Die Bereichsliste für Geschäftliches fehlt (#6).</td></tr>
+<tr class="ok"><td>2.11</td><td>Police private Krankenversicherung</td><td>Gesundheit / Krankenversicherung</td><td>begründet Verhältnis</td><td>Glatt.</td></tr>
+<tr class="zwei"><td>2.12</td><td>Arztrechnung Zahnarzt, 09/2026</td><td>A: Gesundheit / Krankenversicherung / 2026<br>B: Gesundheit / Behandlung Zahnarzt / 2026</td><td>begründet nur die Zahlungspflicht an den Arzt; den Erstattungsanspruch begründet erst ein Erstattungsantrag, falls die Person ihn stellt</td><td>Zwei Verhältnisse, ein Ort (F1). Entschieden (E15, E17): Die Rechnung liegt im Belegstapel und bleibt dort; ein Antrag liegt bei der Krankenversicherung und verweist auf sie.</td></tr>
+<tr class="ok"><td>2.13</td><td>Leistungsabrechnung der Krankenversicherung</td><td>Gesundheit / Krankenversicherung / 2026</td><td>erfüllt Erstattungsanspruch teilweise; Antwort auf Erstattungsantrag</td><td>Glatt.</td></tr>
+<tr class="ok"><td>2.14</td><td>Police Vermögensschaden-Haftpflicht</td><td>Versicherungen / Berufshaftpflicht</td><td>begründet Verhältnis; 100 % betrieblich</td><td>Glatt (Bereichsname wie 1.17).</td></tr>
+<tr class="ok"><td>2.15</td><td>Basisrentenvertrag und Beitragsbescheinigung</td><td>Vorsorge &amp; Nachlass / Basisrente (/ 2026)</td><td>begründet Verhältnis; erfüllt Beitragspflicht</td><td>Glatt.</td></tr>
+<tr class="zwei"><td>2.16</td><td>Antrag auf Statusfeststellung bei der Rentenversicherung, Bescheid</td><td>A: Kunden / Agentur A / Statusfeststellung<br>B: Vorsorge &amp; Nachlass / Rentenversicherung</td><td>Vorgang betrifft das Verhältnis zur Agentur; Bescheid löst Widerspruchsfrist aus</td><td>Inhalt beim Kunden, Gegenseite die Rentenversicherung (F1).</td></tr>
+<tr class="zwei"><td>2.17</td><td>Kontoauszug Girokonto 11/2026</td><td>Finanzen &amp; Vermögen / Girokonto / 2026</td><td>erfüllt rund 40 Leistungen, privat und betrieblich gemischt</td><td>Ort eindeutig, aber ein Prüfer sieht das ganze Konto oder nichts (offen seit E14, hängt an F3).</td></tr>
+<tr class="ann"><td>2.18</td><td>Steuerberaterrechnung Gewinnermittlung und Einkommensteuer 2025</td><td>Steuern / Einkommensteuer / Erklärung 2025</td><td>begründet Pflicht; betrifft Vorgang „Erklärung 2025“; Verwendung gemischt</td><td>Mit dem Vorgang als Ebene löst sich die Zeitfrage (Vorschlag zu F2).</td></tr>
+<tr class="zwei"><td>2.19</td><td>Vorauszahlungsbescheid Einkommensteuer für 2027, datiert 2026</td><td>A: Steuern / Einkommensteuer / 2026<br>B: Steuern / Einkommensteuer / Vorauszahlungen 2027</td><td>begründet vier Quartalspflichten 2027; löst Einspruchsfrist aus</td><td>Belegdatum gegen Bezugsjahr (F2).</td></tr>
+<tr class="ok"><td>2.20</td><td>Newsletter Hardwarehändler</td><td>Restkorb</td><td>nichts</td><td>Glatt.</td></tr>
+</table>
+
+<h2>Figur 3: Werkbank Linde GmbH</h2>
+<p>Tischlerei mit sechs Beschäftigten. Mira Linde hält alle Anteile und ist Geschäftsführerin; ihr Privatleben liegt im
+Stamm „Haushalt Linde“.</p>
+<!--svg:figur3-->
+<table>
+<tr><th>Nr.</th><th>Dokument</th><th>Pfad</th><th>hängt an</th><th>Befund</th></tr>
+<tr class="ann"><td>3.1</td><td>Gesellschaftsvertrag</td><td>GmbH / Gesellschaft</td><td>begründet den Rechtsträger selbst</td><td>Die Skizze hat keine Kante vom Dokument zum Rechtsträger (A5).</td></tr>
+<tr class="ok"><td>3.2</td><td>Handelsregisterauszug</td><td>GmbH / Gesellschaft</td><td>betrifft Rechtsträger; ersetzt den vorigen Auszug</td><td>Glatt über „ersetzt“.</td></tr>
+<tr class="zwei"><td>3.3</td><td>Anstellungsvertrag der Geschäftsführerin</td><td>A: nur GmbH / Personal / Geschäftsführung<br>B: zusätzlich Haushalt Linde / Arbeit &amp; Einkommen</td><td>begründet ein Verhältnis mit zwei Rechtsträgern als Parteien</td><td>E11 erlaubt genau einen Ablageort, beide Stämme brauchen den Vertrag (F4).</td></tr>
+<tr class="zwei"><td>3.4</td><td>Gesellschafterdarlehen Mira an GmbH</td><td>wie 3.3: GmbH / Finanzen und Haushalt Linde / Finanzen &amp; Vermögen</td><td>begründet Pflicht der GmbH, Anspruch von Mira</td><td>Wie 3.3 (F4).</td></tr>
+<tr class="ok"><td>3.5</td><td>Arbeitsvertrag Tischler M1</td><td>GmbH / Personal / Arbeitsverhältnis M1</td><td>begründet Verhältnis</td><td>Glatt; der Ding-Ordner ist die Personalakte.</td></tr>
+<tr class="zwei"><td>3.6</td><td>Lohnabrechnungen 11/2026, eine PDF für alle sechs</td><td>A: Personal / Lohnbuchhaltung / 2026<br>B: aufteilen, je Arbeitsverhältnis</td><td>erfüllt sechs Lohnansprüche</td><td>Ein Sammelbeleg für sechs Dinge (F1). Aufteilen wäre Ablauf, nicht Modell.</td></tr>
+<tr class="ann"><td>3.7</td><td>Beitragsnachweise an drei Krankenkassen</td><td>GmbH / Personal / Sozialversicherung / 2026</td><td>erfüllt Pflicht, ausgelöst durch Merkmal „Arbeitgeber“</td><td>Wie 1.15 (A4).</td></tr>
+<tr class="ann"><td>3.8</td><td>Gewerbemietvertrag Werkstatt</td><td>GmbH / Betriebsstätte / Werkstatt / Mietvertrag</td><td>begründet Verhältnis Miete; die GmbH nutzt die Werkstatt</td><td>Wie 2.1 (A2).</td></tr>
+<tr class="ann"><td>3.9</td><td>Leasingvertrag CNC-Maschine</td><td>GmbH / Betriebsausstattung / CNC-Maschine / Leasing</td><td>begründet Verhältnis; monatliche Rate; vertragliche Wartungspflicht</td><td>Die Maschine gehört dem Leasinggeber (A2). Die Wartungspflicht kommt hier aus dem Vertrag, beim Auto aus dem Gesetz; beides geht.</td></tr>
+<tr class="ok"><td>3.10</td><td>Angebot und Auftragsbestätigung Einbauküche, Kunde K</td><td>GmbH / Kunden / Kunde K / Auftrag Einbauküche</td><td>begründet Verhältnis Werkvertrag</td><td>Glatt.</td></tr>
+<tr class="ok"><td>3.11</td><td>Abschlags- und Schlussrechnung Küche</td><td>… / Auftrag Einbauküche / 2026</td><td>begründet Ansprüche gegen Kunde K</td><td>Glatt.</td></tr>
+<tr class="ok"><td>3.12</td><td>Abnahmeprotokoll Küche</td><td>… / Auftrag Einbauküche</td><td>erfüllt Pflicht der GmbH zur Herstellung; begründet Gewährleistungspflicht der GmbH ab Abnahme</td><td>Glatt. Aufbewahren muss die GmbH mindestens bis zum Ende der Gewährleistung, nicht nur nach Dokumenttyp: bestätigt K4 (F7).</td></tr>
+<tr class="zwei"><td>3.13</td><td>Eingangsrechnungen Holzhandel, Material teils für die Küche</td><td>A: Lieferanten / Holzhandel / 2026<br>B: Kunden / Kunde K / Auftrag Einbauküche</td><td>begründet Zahlungspflicht; betrifft teilweise den Auftrag</td><td>F1 und F3 zugleich.</td></tr>
+<tr class="luecke"><td>3.14</td><td>Kassenbons Baumarkt (Schrauben, Leim)</td><td>kein Ding, kein Bereich</td><td>begründet Zahlungspflicht, sofort erfüllt</td><td>Die Pfadregel hat für Belege ohne Ding keinen Ort außer dem Restkorb (F3).</td></tr>
+<tr class="ann"><td>3.15</td><td>Leasingvertrag Firmenwagen, privat genutzt von Mira</td><td>GmbH / Mobilität / Firmenwagen / Leasing</td><td>begründet Verhältnis; Privatnutzung wird in Miras Lohnabrechnung versteuert</td><td>„Privat“ heißt hier: privat durch Mira, nicht durch die GmbH. Die Verwendung braucht einen Nutzer (A3).</td></tr>
+<tr class="ok"><td>3.16</td><td>Jahresabschluss 2025 und Offenlegungsbestätigung</td><td>GmbH / Gesellschaft / Jahresabschluss 2025</td><td>erfüllt Pflicht zur Aufstellung und Offenlegung (Merkmal Kapitalgesellschaft)</td><td>Glatt mit dem Vorgang als Ebene; das Jahr steht im Namen, nicht als Zeitordner.</td></tr>
+<tr class="zwei"><td>3.17</td><td>Körperschaft- und Gewerbesteuerbescheid 2025, datiert 2026</td><td>A: Steuern / Körperschaftsteuer / 2026<br>B: Steuern / Körperschaftsteuer / Veranlagung 2025</td><td>begründet Zahlungspflicht; löst Einspruchsfrist aus; Gewerbesteuer mit Gegenseite Gemeinde</td><td>Wie 1.16 (F2).</td></tr>
+<tr class="ok"><td>3.18</td><td>Prüfungsanordnung Außenprüfung 2022–2024</td><td>GmbH / Steuern / Außenprüfung 2022–2024</td><td>Vorgang; betrifft drei Veranlagungen</td><td>Glatt. Der Prüfer darf den ganzen Stamm sehen, der rein betrieblich ist: bestätigt E14.</td></tr>
+<tr class="zwei"><td>3.19</td><td>Beitragsbescheid Berufsgenossenschaft</td><td>A: Personal / Berufsgenossenschaft<br>B: Versicherungen / Berufsgenossenschaft</td><td>begründet Pflicht aus gesetzlicher Pflichtmitgliedschaft</td><td>Die Verhältnisart braucht einen festen Bereich; das klärt die Gliederung der Verhältnisarten (W2), keine eigene Frage.</td></tr>
+<tr class="ok"><td>3.20</td><td>Gefährdungsbeurteilung Werkstatt</td><td>GmbH / Betriebsstätte / Werkstatt</td><td>erfüllt Arbeitsschutzpflicht (Merkmal Arbeitgeber); betrifft Werkstatt</td><td>Glatt.</td></tr>
+</table>
+
+<h2>Befunde und Empfehlungen</h2>
+<p>Stand der Simulation vor der Entscheidung. Entschieden ist am Ende der Seite; bei F1, F3 und F7 weicht die
+Entscheidung von der Empfehlung hier ab. 1.12 und 3.13 sind dabei keine Massenbelege, sondern laufende Lieferverhältnisse.</p>
+<ul>
+<li><b>F1 Ein Dokument hängt an mehreren Dingen</b> (1.2, 2.12, 2.16, 3.6, 3.13). E11 verlangt einen Ort, sagt aber nicht,
+welches Ding gewinnt. <i>Empfehlung:</i> Das Dokument liegt beim Ding des Verhältnisses, das es begründet oder erfüllt; „betrifft“
+ist nur ein Verweis. Ausnahme: Einzelgeschäfte ohne Laufzeit (eine Behandlung, ein Hotel) bilden kein eigenes Ding, das
+Dokument geht zum nächsten langlebigen Ding. Folge: Darlehen unter Finanzen, Arztrechnung bei der Krankenversicherung.</li>
+<li><b>F2 Belegdatum gegen Bezugszeitraum</b> (1.16, 2.2, 2.19, 3.17). <i>Empfehlung:</i> E12 bleibt; Dokumente mit Bezugszeitraum
+hängen an einem Vorgang oder Verhältnis, das den Zeitraum im Namen trägt („Veranlagung 2025“, „Nebenkosten 2025“). Folge:
+man findet den Bescheid unter 2025, der Zeitordner bleibt das Belegdatum.</li>
+<li><b>F3 Massenbelege ohne eigenes Ding</b> (1.12, 1.13, 2.6, 3.13, 3.14 und der Tankbeleg der Skizze): nur fünf von 58 Zeilen,
+aber bei Figur 1 mit rund 400 Rechnungen der größte Teil des Volumens. <i>Empfehlung:</i> Je Rechtsträger ein Bereich „Belege“ mit Jahr und
+Monat für Einzelgeschäfte ohne Laufzeit; der Bezug zum Ding bleibt als Verweis. Folge: kein Ordner je Einmalkunde, und der
+Prüfer bekommt einen Belegstapel, der gemischte Ordner nicht enthält.</li>
+<li><b>F4 Ein Dokument betrifft zwei Rechtsträger</b> (3.3, 3.4). <i>Empfehlung:</i> Jeder Rechtsträger hat sein eigenes Exemplar
+als eigenes Dokument, verbunden durch „Exemplar von“. Folge: E11 bleibt, jeder Stamm ist vollständig.</li>
+<li><b>F5 Tätigkeit einer natürlichen Person</b> (1.11–1.13). <i>Empfehlung:</i> Keine Ordnerebene; die Tätigkeit ist ein Wert der
+Facette Verwendung („betrieblich: Keramikshop“), Kunden und Lieferanten liegen direkt unter dem Haushalt. Folge: E14 bleibt;
+mit zwei Tätigkeiten trennt die Facette die Gewinnermittlungen.</li>
+<li><b>F6 Zeitgliederung am Dokumenttyp</b>: Im Ordner „Reihenhaus“ liegen Dauerdokumente (Kaufvertrag) neben Jahresbelegen
+(Handwerker); der Bereich kann das nicht steuern. Bestätigt die Empfehlung der Skizze.</li>
+<li><b>F7 Aufbewahrung</b>: Das Abnahmeprotokoll (3.12) muss bis zum Ende der Gewährleistung bleiben, der Kaufvertrag (1.1) so
+lange das Haus da ist. Bestätigt K4; E6 und die Projektregel in <code>CLAUDE.md</code> können korrigiert werden.</li>
+<li><b>F8 Haushalt als Stamm</b>: Bei Trennung oder Auszug muss die Ablage umziehen, weil der Haushalt kein Rechtsträger ist.
+<i>Empfehlung:</i> Haushalt bleibt Stamm (gemeinsame Verträge brauchen einen Ort); beim Umzug wandern Dinge mit ihrem
+Eigentümer, das ist ein Ablauf des Agenten.</li>
+</ul>
+
+<h2>Annahmen, die ich gesetzt habe</h2>
+<ul>
+<li><b>A1</b> Die Ding-Ebene darf ein Gegenstand, ein Verhältnis ohne Gegenstand oder ein Vorgang sein; Verhältnisse und Vorgänge
+dürfen verschachtelt werden (Projekt unter Rahmenvertrag, Dachreparatur unter Haus, Grundschuld zwischen Haus und Darlehen),
+höchstens drei Ebenen unter dem Bereich (E16).</li>
+<li><b>A2</b> Neben „gehört“ gibt es „nutzt“, vermittelt über ein Verhältnis (Miete, Leasing).</li>
+<li><b>A3</b> Verwendung steht an Gegenstand, Verhältnis oder Dokument und kann einen Nutzer und eine Tätigkeit nennen.</li>
+<li><b>A4</b> Pflichten aus Gesetz oder Akteursmerkmal ohne Ding hängen an einem gesetzlichen Verhältnis (Umsatzsteuer,
+Sozialversicherung); das ist ihre Ding-Ebene.</li>
+<li><b>A5</b> Ein Dokument kann einen Rechtsträger oder ein Akteursmerkmal begründen, ändern oder beenden.</li>
+<li><b>A6</b> Gestaltungsfristen haben einen Berechtigten und einen Verpflichteten, wie Leistungen.</li>
+<li><b>A7</b> Ein Verhältnis zwischen Personen desselben Stamms braucht keine Gegenpartei von außen (Ehe). Verhältnisse
+über zwei Stämme bleiben erlaubt (E18).</li>
+<li><b>A8</b> Bereichsnamen kommen aus dem Vokabular („Versicherungen“, nicht „Absicherung“). Für Geschäftliches fehlen Bereiche
+(Kunden, Lieferanten, Personal, Betriebsstätte, Betriebsausstattung, Gesellschaft); sie gehören in #6.</li>
+<li><b>A9</b> Ein Ordner mit Akteursnamen („Kunde K“, „Arbeitsverhältnis M1“) steht für das Verhältnis zum Akteur, nicht für den Akteur.</li>
+</ul>
+
+<h2>Entscheidungen (2026-12-17)</h2>
+<p>Die acht Fragen hat ein unabhängiger Agent geprüft; Fred hat seine Fassung übernommen und bei der Arztrechnung korrigiert.
+Wortlaut in <code>docs/decisions.md</code>.</p>
+<ul>
+<li><b>F1 → E15:</b> Das Dokument liegt beim Verhältnis, das es begründet oder erfüllt; das Verhältnis liegt bei dem Gegenstand,
+um den es geht, nicht bei seiner Sicherheit. Baudarlehen unter Finanzen, Grundschuld am Haus. Eine Folge begründet die Handlung
+(Erstattungsantrag), nicht die Arztrechnung; ein Dokument wandert nicht wegen einer späteren Handlung.</li>
+<li><b>F2 → E16:</b> Verfahren mit Bezugszeitraum werden Vorgänge („Veranlagung 2025“); E12 bleibt. Nur echte Verfahren werden Vorgang.</li>
+<li><b>F3 → E17:</b> Einzelgeschäfte ohne Laufzeit kommen in einen Belegstapel am Ding, ohne Ding in den Stapel des Rechtsträgers.
+Laufende Lieferverhältnisse sind keine Einzelgeschäfte.</li>
+<li><b>F4 → E18:</b> Jeder Rechtsträger hält sein eigenes Exemplar, verbunden durch „Exemplar von“.</li>
+<li><b>F5 → E19:</b> Die Tätigkeit ist ein Wert der Verwendung; Gewerbeanmeldung unter „Arbeit &amp; Einkommen / Selbstständigkeit“.</li>
+<li><b>F6 → E12:</b> Zeitgliederung am Dokumenttyp; unter einem Vorgang kein Zeitordner.</li>
+<li><b>F7 → E6:</b> Aufbewahrung bis zum späteren Ende von Typfrist und den Pflichten und Ansprüchen, an denen das Dokument hängt;
+die Laufzeit eines Dings allein reicht nicht.</li>
+<li><b>F8 → E20:</b> Der Haushalt bleibt Stamm; jedes Ding und Verhältnis nennt seine Beteiligten.</li>
+</ul>
+</body></html>

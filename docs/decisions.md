@@ -317,6 +317,19 @@ Regel, `vocab/LICENSE` gilt ohne Zusatz, und die Prüfung sieht Ontologie und Sc
 Graphen. `vocab/facet-doctype.ttl` wird dafür in `doctype.ttl` umbenannt; `ontology`,
 `alignment` und `vocab` sind als Schema-Slug ausgeschlossen.
 
+## E31 Arten sind SKOS-Konzepte mit Ontologieklasse, Wertebereiche sind eigene Vokabulare
+
+Gegenstands-, Verhältnis-, Termin- und Vorgangsarten sowie Aufbewahrungskategorien sind
+SKOS-Konzepte, die als zweiten Typ eine Klasse der Ontologie tragen (`ont:ItemKind` usw.); so
+bleiben sie in Viewer und Hierarchie, und `tools/build.py` prüft ihre Eigenschaften (E23, E25).
+Startereignis (`start-event`) und Rechtsgrund (`legal-ground`, E21) sind eigene Vokabulare, weil
+Dauer und Verhältnisart einen benannten Wertebereich brauchen. Die Ausnahme eines Stichtags steht
+als `ont:waivedByUsage` an der Stichtagsart (E26), nicht je Instanz. Das ist nur ein Merker: Die
+Zeitbedingung des § 23 EStG (durchgehend oder im Verkaufsjahr und den zwei Vorjahren selbst
+bewohnt) und die Mischnutzung (Anteil, Zeitraum an der Verwendungszuordnung) wertet das
+Ablagesystem aus. Beispielarten (Fahrzeug, Kfz-Versicherung) stehen in `docs/entwurf/beispiele/`
+und gehören mit #2 in `vocab/`.
+
 ## Offene Fragen
 
 Offene Fragen und geplante Arbeit stehen als

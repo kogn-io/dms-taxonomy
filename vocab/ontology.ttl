@@ -199,7 +199,7 @@ ont:counterparty
     rdfs:comment
         "Actor on the other side of a relationship, performance or deadline. A role, neither a class nor a facet (E27)."@en ,
         "Akteur auf der anderen Seite eines Verhältnisses, einer Leistung oder Frist. Rolle, keine Klasse und keine Facette (E27)."@de ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Relationship ont:DatedEvent ) ] ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:FormativeDeadline ) ] ;
     rdfs:range ont:Actor .
 
 ont:entitled
@@ -208,7 +208,7 @@ ont:entitled
     rdfs:comment
         "Actor entitled to the performance or to exercise the deadline (direction, A6)."@en ,
         "Akteur, dem die Leistung zusteht oder der die Frist ausüben darf (Richtung, A6)."@de ;
-    rdfs:domain ont:DatedEvent ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Performance ont:FormativeDeadline ) ] ;
     rdfs:range ont:Actor .
 
 ont:obligated
@@ -217,7 +217,7 @@ ont:obligated
     rdfs:comment
         "Actor who owes the performance or against whom the deadline runs (direction, A6)."@en ,
         "Akteur, der die Leistung schuldet bzw. gegen den die Frist läuft (Richtung, A6)."@de ;
-    rdfs:domain ont:DatedEvent ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Performance ont:FormativeDeadline ) ] ;
     rdfs:range ont:Actor .
 
 ont:ownedBy
@@ -278,28 +278,28 @@ ont:establishes
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "establishes"@en , "begründet"@de ;
     rdfs:comment
-        "The record establishes the relationship."@en ,
-        "Das Dokument begründet das Verhältnis."@de ;
+        "The record establishes a relationship, a performance (invoice → payment duty, E15) or a legal entity or feature (A5)."@en ,
+        "Das Dokument begründet ein Verhältnis, eine Leistung (Rechnung → Zahlungspflicht, E15) oder einen Rechtsträger bzw. ein Merkmal (A5)."@de ;
     rdfs:domain ont:Record ;
-    rdfs:range ont:Relationship .
+    rdfs:range [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:LegalEntity ) ] .
 
 ont:amends
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "amends"@en , "ändert"@de ;
     rdfs:comment
-        "The record amends the relationship."@en ,
-        "Das Dokument ändert das Verhältnis."@de ;
+        "The record amends a relationship, a performance or a legal entity or feature."@en ,
+        "Das Dokument ändert ein Verhältnis, eine Leistung oder einen Rechtsträger bzw. ein Merkmal."@de ;
     rdfs:domain ont:Record ;
-    rdfs:range ont:Relationship .
+    rdfs:range [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:LegalEntity ) ] .
 
 ont:terminates
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "terminates"@en , "beendet"@de ;
     rdfs:comment
-        "The record terminates the relationship."@en ,
-        "Das Dokument beendet das Verhältnis."@de ;
+        "The record terminates a relationship, a performance or a legal entity or feature."@en ,
+        "Das Dokument beendet ein Verhältnis, eine Leistung oder einen Rechtsträger bzw. ein Merkmal."@de ;
     rdfs:domain ont:Record ;
-    rdfs:range ont:Relationship .
+    rdfs:range [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:LegalEntity ) ] .
 
 ont:fulfils
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
@@ -467,8 +467,8 @@ ont:waivedByUsage
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "waived by usage"@en , "entfällt bei Verwendung"@de ;
     rdfs:comment
-        "Usage for which the key date lapses (own residential use for the holding period, E26)."@en ,
-        "Verwendung, bei der der Stichtag entfällt (Eigennutzung bei der Haltefrist, E26)."@de ;
+        "Usage for which the key date lapses (own residential use for the holding period, E26). A marker only: the filing system evaluates time condition and mixed use (share, period) (E31)."@en ,
+        "Verwendung, bei der der Stichtag entfällt (Eigennutzung bei der Haltefrist, E26). Nur ein Merker: Zeitbedingung und Mischnutzung (Anteil, Zeitraum) wertet das Ablagesystem aus (E31)."@de ;
     rdfs:domain ont:KeyDateKind ;
     rdfs:range skos:Concept .
 

@@ -14,6 +14,7 @@
 @prefix ex:      <https://example.org/records/haltefrist/> .
 
 # Beispiel zum Stichtag (E26): Haltefrist nach § 23 EStG. Erfundene Daten.
+# (Die Ausnahme ist nur als Merker abgebildet, E31: Zeitbedingung und Mischnutzung prüft das Ablagesystem.)
 # Rechtsangaben geprüft am Gesetzestext (https://www.gesetze-im-internet.de/estg/__23.html, Abruf 2026-12-17):
 #  - Grundstücke: Veräußerung innerhalb von zehn Jahren nach der Anschaffung (Abs. 1 Satz 1 Nr. 1).
 #    Ausgenommen sind Wirtschaftsgüter, die ausschließlich zu eigenen Wohnzwecken genutzt wurden oder im

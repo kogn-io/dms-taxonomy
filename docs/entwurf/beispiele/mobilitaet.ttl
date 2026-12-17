@@ -78,7 +78,7 @@ ex:fiesta
         [ a ont:UsageAssignment ; ont:usage use:private ; ont:share 0.85 ; ont:validFrom "2025-03-14"^^xsd:date ] ,
         [ a ont:UsageAssignment ; ont:usage use:business ; ont:activity "Keramikshop" ;
           ont:share 0.15 ; ont:validFrom "2025-03-14"^^xsd:date ] ;
-    ont:term ex:hu-2025 .
+    ont:term ex:hu-2025 , ex:hu-2027 .
 
 ex:police-vertrag
     a ont:Relationship ; ont:kind ex:car-insurance ;
@@ -94,9 +94,13 @@ ex:kfz-steuer
     ont:concernsItem ex:fiesta ;
     ont:validFrom "2025-03-14"^^xsd:date .
 
-# Die letzte Hauptuntersuchung war am 14.03.2025; die nächste ergibt sich aus Dauer und Startdatum
-# (14.03.2027) und wird nicht gespeichert (E6, E25).
+# Je Fälligkeit eine Leistung: hu-2025 ist erfüllt (Prüfbericht ex:dok-hu), hu-2027 ist offen. Ihr
+# Startdatum ist die letzte Erfüllung (14.03.2025); das Fälligkeitsdatum (14.03.2027) ergibt sich
+# aus Dauer und Startdatum und wird nicht gespeichert (E6, E25).
 ex:hu-2025
+    a ont:Performance ; ont:kind ex:vehicle-inspection ;
+    ont:obligated ex:erika .
+ex:hu-2027
     a ont:Performance ; ont:kind ex:vehicle-inspection ;
     ont:obligated ex:erika ;
     ont:startDate "2025-03-14"^^xsd:date .
@@ -116,7 +120,8 @@ ex:dok-makler-brief
     ont:sender ex:makler ;
     ont:attachedTo ex:police-vertrag .
 
-# Beitragsrechnung: Buchungsbeleg; die Pflicht gilt nur für den betrieblichen Anteil (E13, E29).
+# Beitragsrechnung: Buchungsbeleg. Das Fahrzeug hat auch eine betriebliche Verwendung, daher gilt für
+# das Dokument die längste Frist (E13, E29); wäre es rein privat, griffe die Pflicht meist nicht.
 ex:dok-beitrag
     a ont:Record ;
     ont:documentType dt:invoice ; ont:documentDate "2026-01-05"^^xsd:date ;

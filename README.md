@@ -38,7 +38,7 @@ geschäftlich ist kein Ordner, sondern die Facette Verwendung.
 | Geschäft-Kern | Funktionen jeder Geschäftstätigkeit | geplant |
 | Erweiterung Einzeltätigkeit | Freiberufler und Einzelunternehmer (EÜR, §19 UStG, KSK) | geplant |
 | Erweiterung Gesellschaft | GmbH, Personengesellschaften | mitgedacht, später |
-| Gemeinsame Facetten | Dokumenttyp, Aufbewahrungsfrist, Steuerbezug | Dokumenttyp im Entwurf |
+| Gemeinsame Facetten | Dokumenttyp, Verwendung, Aufbewahrungskategorie, Steuerbezug | Dokumenttyp, Verwendung, Aufbewahrungskategorie im Entwurf |
 
 Die Module sagen, welche Arten für wen relevant sind, nicht, wo ein Ordner liegt.
 

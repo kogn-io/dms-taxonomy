@@ -9,11 +9,16 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
 
 ## Struktur
 
-- `vocab/*.ttl`: die Vokabulare, Turtle, maßgebliche Quelle. Eine Datei je `skos:ConceptScheme`.
-  Dateiname = Slug des Schemas (`vocab/<schema>.ttl`), weil die w3id-Weiterleitung Turtle
-  allgemein dorthin führt; einzige Ausnahme ist `facet-doctype.ttl` für `rec:doctype`.
-- `tools/build.py`: prüft die Vokabulare und erzeugt `_site/` (Viewer, `data.json`, eine Seite je
-  Konzept unter seinem IRI-Pfad, Kopie der Turtle-Dateien).
+- `vocab/*.ttl`: die Vokabulare, Turtle, maßgebliche Quelle. Eine Datei je `skos:ConceptScheme`
+  oder `owl:Ontology`; Dateiname = letztes Segment der IRI (`vocab/<slug>.ttl`), weil die
+  w3id-Weiterleitung Turtle allgemein dorthin führt (E30). `ontology.ttl` ist die Ontologie der
+  zweiten Schicht, `alignment.ttl` die Verknüpfung zu RiC-O, PROV-O und DCTERMS; `ontology`,
+  `alignment` und `vocab` sind als Schema-Slug gesperrt.
+- `tools/build.py`: prüft die Vokabulare und die Beispiele und erzeugt `_site/` (Viewer,
+  `data.json`, eine Seite je Konzept unter seinem IRI-Pfad, `ontology/` mit Ankern je Klasse und
+  Eigenschaft, Kopie der Turtle-Dateien).
+- `docs/entwurf/beispiele/*.ttl`: erfundene Instanzdaten zum Durchspielen der Ontologie (nie unter
+  `vocab/`, E10); `tools/build.py` prüft sie zusammen mit den Vokabularen.
 - `site/`: statischer Viewer (HTML, CSS, JavaScript ohne Abhängigkeiten).
 - `.github/workflows/pages.yml`: prüft jeden Push und Pull Request, veröffentlicht `main` per
   GitHub Actions auf Pages (kein `gh-pages`-Branch).
@@ -29,6 +34,10 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
 - **Ablageort:** Der Bereich folgt aus der Art des Dings, nie aus Eigentum oder Verwendung (E24).
   Jede Art von Ding trägt als eigene Eigenschaften, ob sie einen eigenen Ordner bildet, in welchem
   Bereich er liegt und welches Merkmal ihn benennt (E23).
+- **Zweite Schicht:** `vocab/ontology.ttl` hält nur Klassen und Eigenschaften, nie Instanzen.
+  Arten (Gegenstands-, Verhältnis-, Termin-, Vorgangsarten, Aufbewahrungskategorien) sind
+  SKOS-Konzepte mit einer Klasse der Ontologie als zweitem Typ; ihre Eigenschaften (Ordnerregel,
+  Dauer, Startereignis) stehen als Eigenschaften, nicht im Text der `skos:scopeNote`.
 - **Aufbewahrung** reicht bis zum Ende der Frist des Dokumenttyps oder der Pflichten und Ansprüche,
   an denen das Dokument hängt, je nachdem, was später kommt; nie am Bereich (E6). Jede Frist nennt
   Dauer und Startereignis (E25).

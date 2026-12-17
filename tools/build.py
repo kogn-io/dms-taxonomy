@@ -11,7 +11,12 @@ Checks (build fails on any error):
   - top concepts have no broader concept; concepts without broader are top concepts
   - no cycles in the broader hierarchy
   - notations are unique within a scheme
-  - every scheme states dcterms:license
+  - every scheme and ontology states dcterms:license
+  - one file per scheme or ontology, named after the last segment of its IRI (E30)
+  - ontology terms have de/en labels and comments, domain and range; no unknown ont: term is used
+  - item and relationship kinds carry the folder properties (E23), terms and retention
+    categories carry duration with start event (E25), values come from the right vocabulary
+  - instances (only in docs/entwurf/beispiele/) match their kind; usage shares are in (0, 1]
 """
 import html
 import json
@@ -19,15 +24,22 @@ import shutil
 import sys
 from pathlib import Path
 
-from rdflib import Graph, Literal
-from rdflib.namespace import DCTERMS, RDF, SKOS
+import re
+
+from rdflib import BNode, Graph, Literal, Namespace, URIRef
+from rdflib.collection import Collection
+from rdflib.namespace import DCTERMS, OWL, RDF, RDFS, SKOS, XSD
 
 ROOT = Path(__file__).resolve().parent.parent
 VOCAB = ROOT / "vocab"
 SITE_SRC = ROOT / "site"
 OUT = ROOT / "_site"
+EXAMPLES = ROOT / "docs" / "entwurf" / "beispiele"
 BASE = "https://w3id.org/kognio/records/"
+ONT = Namespace(BASE + "ontology#")
 LANGS = ("de", "en")
+# Slugs that cannot name a scheme: they are taken by other files or by site directories (E30).
+RESERVED_SLUGS = {"ontology", "alignment", "vocab"}
 
 
 def labels(g, s, p):
@@ -51,16 +63,219 @@ def load():
     files = sorted(VOCAB.glob("*.ttl"))
     errors = []
     scheme_files = {}
+    ontology_files = {}
     for f in files:
         try:
             part = Graph().parse(f, format="turtle")
         except Exception as e:  # noqa: BLE001
             errors.append(f"{f.name}: parse error: {e}")
             continue
-        for s in part.subjects(RDF.type, SKOS.ConceptScheme):
-            scheme_files[str(s)] = f.name
+        declared = {str(s): ("scheme", scheme_files) for s in part.subjects(RDF.type, SKOS.ConceptScheme)}
+        declared.update({str(s): ("ontology", ontology_files) for s in part.subjects(RDF.type, OWL.Ontology)})
+        if len(declared) != 1:
+            errors.append(f"{f.name}: must declare exactly one skos:ConceptScheme or owl:Ontology, has {len(declared)}")
+        for iri, (kind, target) in declared.items():
+            slug = iri.rsplit("/", 1)[-1]
+            if not iri.startswith(BASE) or slug == "" or "/" in iri[len(BASE):]:
+                errors.append(f"{f.name}: {iri} must be {BASE}<slug>")
+            elif f.stem != slug:
+                errors.append(f"{f.name}: file name must be {slug}.ttl for {local(iri)}")
+            if kind == "scheme" and slug in RESERVED_SLUGS:
+                errors.append(f"{f.name}: {slug} is reserved and cannot be a scheme slug")
+            if kind == "ontology" and slug not in RESERVED_SLUGS:
+                errors.append(f"{f.name}: ontology slug must be ontology or alignment")
+            target[iri] = f.name
         g += part
-    return g, scheme_files, errors
+    return g, scheme_files, ontology_files, errors
+
+
+# Scheme that the values of a property must come from (E21, E25, E26, E13).
+VALUE_SCHEME = {
+    ONT.startEvent: "start-event",
+    ONT.ground: "legal-ground",
+    ONT.usage: "usage",
+    ONT.waivedByUsage: "usage",
+}
+# Instance class -> class of its kind.
+KIND_CLASS = {
+    ONT.Item: ONT.ItemKind,
+    ONT.Relationship: ONT.RelationshipKind,
+    ONT.Proceeding: ONT.ProceedingKind,
+    ONT.Performance: ONT.PerformanceKind,
+    ONT.FormativeDeadline: ONT.FormativeDeadlineKind,
+    ONT.KeyDate: ONT.KeyDateKind,
+}
+DURATION = re.compile(r"^P(?=\d)(\d+Y)?(\d+M)?(\d+D)?$")
+WIKIDATA = re.compile(r"^http://www\.wikidata\.org/entity/Q[1-9]\d*$")
+LEI = re.compile(r"^[A-Z0-9]{18}[0-9]{2}$")
+EXTERNAL = {RDFS.Resource, RDFS.Literal, SKOS.Concept, RDF.langString}
+
+
+def class_members(g, node):
+    """Classes named by a domain or range: the node itself or the members of an owl:unionOf."""
+    if isinstance(node, BNode):
+        lst = next(g.objects(node, OWL.unionOf), None)
+        return list(Collection(g, lst)) if lst is not None else [node]
+    return [node]
+
+
+def validate_ontology(g):
+    errors = []
+    ont_classes = set(g.subjects(RDF.type, OWL.Class))
+    props = set(g.subjects(RDF.type, OWL.ObjectProperty)) | set(g.subjects(RDF.type, OWL.DatatypeProperty))
+    terms = {t for t in ont_classes | props if str(t).startswith(str(ONT))}
+    known_classes = terms & ont_classes | EXTERNAL
+    known_ranges = known_classes | {XSD.boolean, XSD.date, XSD.decimal, XSD.duration, XSD.string}
+    for o in sorted(g.subjects(RDF.type, OWL.Ontology)):
+        name = local(str(o))
+        for lang in LANGS:
+            if len([x for x in g.objects(o, RDFS.label) if getattr(x, "language", None) == lang]) != 1:
+                errors.append(f"{name}: ontology needs exactly one rdfs:label@{lang}")
+        if (o, DCTERMS.license, None) not in g:
+            errors.append(f"{name}: ontology needs dcterms:license")
+    # Every ont: subject must be a defined term (catches dangling links in the alignment file).
+    for s in set(g.subjects()):
+        if str(s).startswith(str(ONT)) and s not in terms:
+            errors.append(f"{local(str(s))}: used as subject but not defined as class or property in the ontology")
+    for t in sorted(terms):
+        name = "ont:" + str(t)[len(str(ONT)):]
+        for p, what in ((RDFS.label, "rdfs:label"), (RDFS.comment, "rdfs:comment")):
+            for lang in LANGS:
+                if len([x for x in g.objects(t, p) if getattr(x, "language", None) == lang]) != 1:
+                    errors.append(f"{name}: needs exactly one {what}@{lang}")
+        if (t, RDFS.isDefinedBy, URIRef(BASE + "ontology")) not in g:
+            errors.append(f"{name}: needs rdfs:isDefinedBy rec:ontology")
+        for sup in g.objects(t, RDFS.subClassOf):
+            if sup not in known_classes and (str(sup).startswith(str(ONT)) or isinstance(sup, BNode)):
+                errors.append(f"{name}: rdfs:subClassOf points to unknown class {sup}")
+        if t in props:
+            for p, allowed in ((RDFS.domain, known_classes), (RDFS.range, known_ranges)):
+                values = list(g.objects(t, p))
+                if not values:
+                    errors.append(f"{name}: needs {p.split('#')[-1]}")
+                for v in values:
+                    for m in class_members(g, v):
+                        if m not in allowed:
+                            errors.append(f"{name}: {p.split('#')[-1]} contains unknown {m}")
+    # Kinds are SKOS concepts.
+    for cls in KIND_CLASS.values():
+        for c in g.subjects(RDF.type, cls):
+            if (c, RDF.type, SKOS.Concept) not in g:
+                errors.append(f"{local(str(c))}: a {cls.split('#')[-1]} must also be a skos:Concept")
+
+    def count(c, p):
+        return len(list(g.objects(c, p)))
+
+    def in_scheme(o, slug):
+        return (o, SKOS.inScheme, URIRef(BASE + slug)) in g
+
+    def feature_ok(c, name):
+        for lang in LANGS:
+            n = len([x for x in g.objects(c, ONT.folderNameFeature) if getattr(x, "language", None) == lang])
+            if n != 1:
+                errors.append(f"{name}: needs exactly one ont:folderNameFeature@{lang}")
+
+    def check_area(c, name):
+        for a in g.objects(c, ONT.folderArea):
+            if (a, SKOS.topConceptOf, None) not in g:
+                errors.append(f"{name}: ont:folderArea must be an area (a top concept), not {local(str(a))}")
+
+    # Item kinds (E23): own folder, area, naming feature.
+    for c in sorted(g.subjects(RDF.type, ONT.ItemKind)):
+        name = local(str(c))
+        own = next(g.objects(c, ONT.hasOwnFolder), None)
+        if count(c, ONT.hasOwnFolder) != 1 or not isinstance(own, Literal) or own.datatype != XSD.boolean:
+            errors.append(f"{name}: item kind needs exactly one ont:hasOwnFolder (xsd:boolean)")
+            continue
+        if own.toPython():
+            if count(c, ONT.folderArea) != 1:
+                errors.append(f"{name}: item kind with own folder needs exactly one ont:folderArea")
+            feature_ok(c, name)
+        elif count(c, ONT.folderArea) or count(c, ONT.folderNameFeature):
+            errors.append(f"{name}: item kind without own folder must not state folder area or naming feature")
+        check_area(c, name)
+    # Relationship kinds (E21, E23): legal ground, own folder, naming feature; area only without item.
+    for c in sorted(g.subjects(RDF.type, ONT.RelationshipKind)):
+        name = local(str(c))
+        if count(c, ONT.ground) != 1:
+            errors.append(f"{name}: relationship kind needs exactly one ont:ground")
+        own = next(g.objects(c, ONT.hasOwnFolder), None)
+        if count(c, ONT.hasOwnFolder) != 1 or not isinstance(own, Literal) or own.datatype != XSD.boolean:
+            errors.append(f"{name}: relationship kind needs exactly one ont:hasOwnFolder (xsd:boolean)")
+            continue
+        if own.toPython():
+            feature_ok(c, name)
+        elif count(c, ONT.folderNameFeature):
+            errors.append(f"{name}: relationship kind without own folder must not state a naming feature")
+        if count(c, ONT.folderArea) > 1:
+            errors.append(f"{name}: at most one ont:folderArea")
+        check_area(c, name)
+    # Durations and start events (E25, E26, E29).
+    term_kinds = {ONT.FormativeDeadlineKind, ONT.KeyDateKind}
+    for c in set(g.subjects(ONT.duration, None)) | set(g.subjects(ONT.startEvent, None)):
+        name = local(str(c))
+        if count(c, ONT.duration) != 1 or count(c, ONT.startEvent) != 1:
+            errors.append(f"{name}: needs both exactly one ont:duration and one ont:startEvent (E25)")
+        for d in g.objects(c, ONT.duration):
+            if not (isinstance(d, Literal) and d.datatype == XSD.duration and DURATION.match(str(d))
+                    and any(ch in "123456789" for ch in str(d))):
+                errors.append(f"{name}: ont:duration must be a positive xsd:duration, not {d}")
+    for cls in term_kinds:
+        for c in g.subjects(RDF.type, cls):
+            if count(c, ONT.duration) != 1 or count(c, ONT.startEvent) != 1:
+                errors.append(f"{local(str(c))}: {cls.split('#')[-1]} needs ont:duration and ont:startEvent (E25)")
+    for c in g.subjects(RDF.type, ONT.KeyDateKind):
+        if not count(c, ONT.appliesTo):
+            errors.append(f"{local(str(c))}: key date kind needs ont:appliesTo (E26)")
+    for c, o in g.subject_objects(ONT.appliesTo):
+        if (o, RDF.type, ONT.ItemKind) not in g:
+            errors.append(f"{local(str(c))}: ont:appliesTo must point to an item kind, not {local(str(o))}")
+    for c in g.subjects(ONT.waivedByUsage, None):
+        if (c, RDF.type, ONT.KeyDateKind) not in g:
+            errors.append(f"{local(str(c))}: ont:waivedByUsage only belongs on a key date kind")
+    for c in sorted(g.subjects(RDF.type, ONT.RetentionCategory)):
+        name = local(str(c))
+        if not in_scheme(c, "retention-category"):
+            errors.append(f"{name}: retention category must be in rec:retention-category")
+        for p in (ONT.duration, ONT.startEvent, ONT.legalBasis):
+            if count(c, p) != 1:
+                errors.append(f"{name}: retention category needs exactly one {p.split('#')[-1]}")
+    for c in g.subjects(SKOS.inScheme, URIRef(BASE + "retention-category")):
+        if (c, RDF.type, ONT.RetentionCategory) not in g:
+            errors.append(f"{local(str(c))}: concept of rec:retention-category must be an ont:RetentionCategory")
+    for c, o in g.subject_objects(ONT.suggestedRetentionCategory):
+        if (o, RDF.type, ONT.RetentionCategory) not in g:
+            errors.append(f"{local(str(c))}: ont:suggestedRetentionCategory must be a retention category")
+    for p, slug in VALUE_SCHEME.items():
+        for s_, o in g.subject_objects(p):
+            if not in_scheme(o, slug):
+                errors.append(f"{local(str(s_))}: {p.split('#')[-1]} must be a concept of rec:{slug}, not {o}")
+    # Instances (only in examples; the public vocabularies hold none, E10).
+    for inst_cls, kind_cls in KIND_CLASS.items():
+        for i in g.subjects(RDF.type, inst_cls):
+            kinds = list(g.objects(i, ONT.kind))
+            if len(kinds) != 1 or (kinds[0], RDF.type, kind_cls) not in g:
+                errors.append(f"{local(str(i))}: {inst_cls.split('#')[-1]} needs exactly one ont:kind of class {kind_cls.split('#')[-1]}")
+    for r in g.subjects(RDF.type, ONT.Record):
+        if count(r, ONT.attachedTo) > 1:
+            errors.append(f"{local(str(r))}: a record has at most one ont:attachedTo (E11)")
+    for u in g.subjects(RDF.type, ONT.UsageAssignment):
+        name = local(str(u))
+        if count(u, ONT.usage) != 1:
+            errors.append(f"{name}: usage assignment needs exactly one ont:usage")
+        shares = list(g.objects(u, ONT.share))
+        if len(shares) != 1 or not (0 < float(shares[0]) <= 1):
+            errors.append(f"{name}: usage assignment needs exactly one ont:share greater than 0 and at most 1")
+        a, b = next(g.objects(u, ONT.validFrom), None), next(g.objects(u, ONT.validUntil), None)
+        if a is not None and b is not None and a.toPython() > b.toPython():
+            errors.append(f"{name}: ont:validFrom is after ont:validUntil")
+    for a, o in g.subject_objects(ONT.wikidata):
+        if not WIKIDATA.match(str(o)):
+            errors.append(f"{local(str(a))}: ont:wikidata must be http://www.wikidata.org/entity/Q<number>")
+    for a, o in g.subject_objects(ONT.lei):
+        if not LEI.match(str(o)):
+            errors.append(f"{local(str(a))}: ont:lei must be 20 characters ending in two check digits")
+    return errors
 
 
 def validate(g):
@@ -118,10 +333,49 @@ def validate(g):
             if key in seen:
                 errors.append(f"{local(str(c))}: notation {n} also used by {local(str(seen[key]))}")
             seen[key] = c
-    return errors
+    return errors + validate_ontology(g)
 
 
-def to_data(g, scheme_files):
+def term_name(iri):
+    return str(iri)[len(str(ONT)):]
+
+
+def prop_value(o):
+    if isinstance(o, Literal):
+        return {"lit": str(o), "lang": o.language, "type": str(o.datatype) if o.datatype else None}
+    return {"iri": str(o)}
+
+
+def concept_props(g, c):
+    """Values of the ontology properties on a concept, for the viewer, grouped by property."""
+    out = {}
+    for p, o in g.predicate_objects(c):
+        if str(p).startswith(str(ONT)):
+            out.setdefault(term_name(p), []).append(prop_value(o))
+    for k in out:
+        out[k].sort(key=lambda v: (v.get("lang") or "", v.get("lit") or v.get("iri")))
+    return out
+
+
+def concept_kinds(g, c):
+    return sorted(term_name(t) for t in g.objects(c, RDF.type) if str(t).startswith(str(ONT)))
+
+
+def ontology_terms(g):
+    """Labels and comments of the ontology classes and properties, keyed by local name."""
+    terms = {}
+    for t in set(g.subjects(RDF.type, OWL.Class)) | set(g.subjects(RDF.type, OWL.ObjectProperty)) | set(
+            g.subjects(RDF.type, OWL.DatatypeProperty)):
+        if not str(t).startswith(str(ONT)):
+            continue
+        terms[term_name(t)] = {
+            "label": first(labels(g, t, RDFS.label)),
+            "comment": first(labels(g, t, RDFS.comment)),
+        }
+    return terms
+
+
+def to_data(g, scheme_files, ontology_files):
     concepts = {}
     for c in g.subjects(RDF.type, SKOS.Concept):
         broader = set(g.objects(c, SKOS.broader)) | set(g.subjects(SKOS.narrower, c))
@@ -137,6 +391,8 @@ def to_data(g, scheme_files):
             "broader": sorted(map(str, broader)),
             "narrower": sorted(map(str, narrower)),
             "related": sorted(map(str, related)),
+            "kinds": concept_kinds(g, c),
+            "props": concept_props(g, c),
             "mappings": {
                 p.split("#")[-1]: sorted(map(str, g.objects(c, p)))
                 for p in (SKOS.exactMatch, SKOS.closeMatch, SKOS.broadMatch, SKOS.narrowMatch, SKOS.relatedMatch)
@@ -156,7 +412,9 @@ def to_data(g, scheme_files):
             "file": scheme_files.get(str(s)),
         })
     schemes.sort(key=lambda s: (s["iri"] != BASE + "private", s["iri"]))
-    return {"base": BASE, "langs": list(LANGS), "schemes": schemes, "concepts": concepts}
+    ontologies = [{"iri": iri, "file": f} for iri, f in sorted(ontology_files.items())]
+    return {"base": BASE, "langs": list(LANGS), "schemes": schemes, "concepts": concepts,
+            "ontologies": ontologies, "terms": ontology_terms(g)}
 
 
 CONCEPT_PAGE = """<!DOCTYPE html>
@@ -174,8 +432,87 @@ CONCEPT_PAGE = """<!DOCTYPE html>
 """
 
 
-def build(g, scheme_files):
-    data = to_data(g, scheme_files)
+ONTOLOGY_PAGE = """<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ontologie der Ablage / Records Ontology</title>
+<link rel="stylesheet" href="../style.css">
+<link rel="alternate" type="text/turtle" href="../vocab/ontology.ttl">
+</head><body class="concept-page ontology-page"><main>
+<p class="iri">{iri}</p>
+<h1>{title_de} <span class="en">/ {title_en}</span></h1>
+<p>{comment_de}</p><p class="en">{comment_en}</p>
+<p><a href="../">Viewer</a> · <a href="../vocab/ontology.ttl">ontology.ttl</a> ·
+<a href="../vocab/alignment.ttl">alignment.ttl</a></p>
+<h2 id="classes">Klassen / Classes</h2>
+{classes}
+<h2 id="properties">Eigenschaften / Properties</h2>
+{properties}
+</main></body></html>
+"""
+
+
+def ref(g, node, e):
+    """Link to a class of this ontology, plain text for everything else."""
+    if isinstance(node, BNode):
+        return " | ".join(ref(g, m, e) for m in class_members(g, node))
+    n = str(node)
+    if n.startswith(str(ONT)):
+        return f'<a href="#{e(term_name(node))}">{e(term_name(node))}</a>'
+    return e(n.replace(str(XSD), "xsd:").replace(str(SKOS), "skos:").replace(str(RDFS), "rdfs:")
+             .replace(str(RDF), "rdf:"))
+
+
+def term_section(g, t, e, kind):
+    name = term_name(t)
+    lab, com = first(labels(g, t, RDFS.label)), first(labels(g, t, RDFS.comment))
+    rows = []
+    if kind == "class":
+        for sup in sorted(g.objects(t, RDFS.subClassOf)):
+            rows.append(("Oberklasse / superclass", ref(g, sup, e)))
+        subs = sorted(term_name(x) for x in g.subjects(RDFS.subClassOf, t) if str(x).startswith(str(ONT)))
+        if subs:
+            rows.append(("Unterklassen / subclasses", ", ".join(f'<a href="#{e(x)}">{e(x)}</a>' for x in subs)))
+        used = sorted(term_name(x) for x in g.subjects(RDFS.domain, None)
+                      if any(t in class_members(g, d) for d in g.objects(x, RDFS.domain)))
+        if used:
+            rows.append(("Eigenschaften / properties", ", ".join(f'<a href="#{e(x)}">{e(x)}</a>' for x in used)))
+    else:
+        rows.append(("Domäne / domain", " | ".join(ref(g, d, e) for d in g.objects(t, RDFS.domain))))
+        rows.append(("Wertebereich / range", " | ".join(ref(g, r, e) for r in g.objects(t, RDFS.range))))
+        if (t, RDF.type, OWL.FunctionalProperty) in g:
+            rows.append(("Hinweis / note", "höchstens ein Wert / at most one value"))
+    ext = [(p, o) for p, o in g.predicate_objects(t)
+           if p in (RDFS.subClassOf, RDFS.subPropertyOf, SKOS.closeMatch) and not str(o).startswith(str(ONT))
+           and not isinstance(o, BNode) and o != SKOS.Concept and o not in (RDFS.Resource,)]
+    for p, o in ext:
+        if p == RDFS.subClassOf and kind == "class" and (t, p, o) in g and (o == SKOS.Concept):
+            continue
+        rows.append((f"Alignment ({p.split('#')[-1]})", f'<a href="{e(str(o))}">{e(str(o))}</a>'))
+    dl = "".join(f"<dt>{k}</dt><dd>{v}</dd>" for k, v in rows)
+    return (f'<section id="{e(name)}"><h3><a href="#{e(name)}">{e(name)}</a> '
+            f'<span class="en">{e(lab.get("de", ""))} / {e(lab.get("en", ""))}</span></h3>'
+            f'<p>{e(com.get("de", ""))}</p><p class="en">{e(com.get("en", ""))}</p><dl>{dl}</dl></section>')
+
+
+def build_ontology_page(g):
+    e = html.escape
+    o = URIRef(BASE + "ontology")
+    names = lambda types: sorted(  # noqa: E731
+        {t for ty in types for t in g.subjects(RDF.type, ty) if str(t).startswith(str(ONT))}, key=term_name)
+    classes = "\n".join(term_section(g, t, e, "class") for t in names([OWL.Class]))
+    props = "\n".join(term_section(g, t, e, "property") for t in names([OWL.ObjectProperty, OWL.DatatypeProperty]))
+    lab, com = first(labels(g, o, RDFS.label)), first(labels(g, o, RDFS.comment))
+    target = OUT / "ontology"
+    target.mkdir(parents=True, exist_ok=True)
+    (target / "index.html").write_text(ONTOLOGY_PAGE.format(
+        iri=e(str(o)) + "#", title_de=e(lab.get("de", "")), title_en=e(lab.get("en", "")),
+        comment_de=e(com.get("de", "")), comment_en=e(com.get("en", "")), classes=classes, properties=props),
+        encoding="utf-8")
+
+
+def build(g, scheme_files, ontology_files):
+    data = to_data(g, scheme_files, ontology_files)
     if OUT.exists():
         shutil.rmtree(OUT)
     shutil.copytree(SITE_SRC, OUT)
@@ -183,6 +520,7 @@ def build(g, scheme_files):
     for f in sorted(VOCAB.glob("*.ttl")):
         shutil.copy(f, OUT / "vocab" / f.name)
     (OUT / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    build_ontology_page(g)
     by_scheme_file = {s["iri"]: s["file"] for s in data["schemes"]}
     # One page per concept at its IRI path, as target for w3id redirects.
     for iri, c in data["concepts"].items():
@@ -202,10 +540,23 @@ def build(g, scheme_files):
     return data
 
 
+def check_examples(g):
+    """Validate each example file together with the vocabularies; the vocabularies alone are clean."""
+    errors = []
+    for f in sorted(EXAMPLES.glob("*.ttl")) if EXAMPLES.exists() else []:
+        try:
+            part = Graph().parse(f, format="turtle")
+        except Exception as e:  # noqa: BLE001
+            errors.append(f"{f.name}: parse error: {e}")
+            continue
+        errors += [f"{f.name}: {m}" for m in validate(g + part)]
+    return errors
+
+
 def main():
-    g, scheme_files, errors = load()
+    g, scheme_files, ontology_files, errors = load()
     if not errors:
-        errors = validate(g)
+        errors = validate(g) or check_examples(g)
     if errors:
         print("Validation failed:", file=sys.stderr)
         for e in errors:
@@ -213,9 +564,10 @@ def main():
         sys.exit(1)
     n_c = len(set(g.subjects(RDF.type, SKOS.Concept)))
     n_s = len(set(g.subjects(RDF.type, SKOS.ConceptScheme)))
-    print(f"OK: {n_s} schemes, {n_c} concepts")
+    n_o = len(set(g.subjects(RDF.type, OWL.Ontology)))
+    print(f"OK: {n_s} schemes, {n_o} ontologies, {n_c} concepts")
     if "--check-only" not in sys.argv:
-        build(g, scheme_files)
+        build(g, scheme_files, ontology_files)
         print(f"Site written to {OUT.relative_to(ROOT)}/")
 
 

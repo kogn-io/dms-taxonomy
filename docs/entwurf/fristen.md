@@ -1,7 +1,7 @@
 # Entwurf: gesetzliche Aufbewahrungsfristen je Dokumenttyp (Issue #5)
 
 Stand der Recherche: 2026-12-17. Recherche als Grundlage für #5; noch nicht ins Vokabular übernommen.
-Dokumenttypen aus `vocab/facet-doctype.ttl` (15 Konzepte). Schreibweise nach E25: **Dauer + Startereignis**.
+Dokumenttypen aus `vocab/doctype.ttl` (15 Konzepte). Schreibweise nach E25: **Dauer + Startereignis**.
 
 ## 0. Prüfstatus der Quellen (ehrlich)
 

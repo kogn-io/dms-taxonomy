@@ -1,0 +1,88 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix se: <https://w3id.org/kognio/records/start-event/> .
+
+# Vokabular "Startereignis": gemeinsam für Aufbewahrungskategorien und Terminarten (ont:startEvent).
+# Stand: Entwurf; #5 ergänzt, was die Fristen brauchen.
+
+rec:start-event
+    a skos:ConceptScheme ;
+    skos:prefLabel "Start Event"@en , "Startereignis"@de ;
+    skos:definition
+        "The event with which a duration begins (E25): document date, acceptance, acquisition …"@en ,
+        "Das Ereignis, mit dem eine Dauer beginnt (E25): Belegdatum, Abnahme, Anschaffung …"@de ;
+    dcterms:title "Start Event"@en , "Startereignis"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-17"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    skos:hasTopConcept
+        se:document-date , se:calendar-year-end , se:acceptance , se:acquisition , se:relationship-end , se:last-performance .
+
+se:document-date
+    a skos:Concept ;
+    skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
+    skos:prefLabel "Document date"@en , "Belegdatum"@de ;
+    skos:definition
+        "The date printed on the document."@en ,
+        "Das Ausstellungsdatum auf dem Dokument."@de ;
+    skos:scopeNote
+        "E.g. invoice date, date of a letter. If it is missing there is no substitute value (E12)."@en ,
+        "Z. B. Rechnungsdatum, Briefdatum. Fehlt es, gibt es keinen Ersatzwert (E12)."@de .
+
+se:calendar-year-end
+    a skos:Concept ;
+    skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
+    skos:prefLabel "End of the calendar year"@en , "Ende des Kalenderjahres"@de ;
+    skos:definition
+        "The end of the calendar year in which the document arose, was issued or received."@en ,
+        "Das Ende des Kalenderjahres, in dem das Dokument entstanden, ausgestellt oder empfangen worden ist."@de ;
+    skos:scopeNote
+        "E.g. a receipt of 15 June 2026 starts its eight-year retention period on 31 December 2026 (E25). Used for most statutory retention periods."@en ,
+        "Z. B. beginnt für einen Beleg vom 15.06.2026 die achtjährige Aufbewahrungsfrist mit Ablauf des 31.12.2026 (E25). Gilt für die meisten gesetzlichen Aufbewahrungsfristen."@de .
+
+se:acceptance
+    a skos:Concept ;
+    skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
+    skos:prefLabel "Acceptance"@en , "Abnahme"@de ;
+    skos:definition
+        "The acceptance of work or goods as contractually complete."@en ,
+        "Die Abnahme einer Leistung oder Sache als vertragsgemäß."@de ;
+    skos:scopeNote
+        "E.g. acceptance of a craftsman's work; starts the warranty period (E25)."@en ,
+        "Z. B. die Abnahme einer Handwerkerleistung; beginnt die Gewährleistungsfrist (E25)."@de .
+
+se:acquisition
+    a skos:Concept ;
+    skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
+    skos:prefLabel "Acquisition"@en , "Anschaffung"@de ;
+    skos:definition
+        "The acquisition of an item by the legal entity."@en ,
+        "Die Anschaffung eines Gegenstands durch den Rechtsträger."@de ;
+    skos:scopeNote
+        "E.g. purchase of a plot of land or of an object held as investment; starts the holding period under § 23 EStG (E26)."@en ,
+        "Z. B. der Kauf eines Grundstücks oder eines als Geldanlage gehaltenen Gegenstands; beginnt die Haltefrist nach § 23 EStG (E26)."@de .
+
+se:relationship-end
+    a skos:Concept ;
+    skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
+    skos:prefLabel "End of the relationship"@en , "Ende des Verhältnisses"@de ;
+    skos:definition
+        "The end of the relationship to which the document or duty belongs."@en ,
+        "Das Ende des Verhältnisses, zu dem das Dokument oder die Pflicht gehört."@de ;
+    skos:scopeNote
+        "E.g. end of a contract or of ownership (E6, E25)."@en ,
+        "Z. B. Vertragsende oder Ende des Eigentums (E6, E25)."@de .
+
+se:last-performance
+    a skos:Concept ;
+    skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
+    skos:prefLabel "Last performance"@en , "Letzte Erfüllung"@de ;
+    skos:definition
+        "The last time a recurring performance was carried out."@en ,
+        "Das letzte Mal, dass eine wiederkehrende Leistung erbracht wurde."@de ;
+    skos:scopeNote
+        "E.g. the last vehicle inspection; the next one falls due one cycle later."@en ,
+        "Z. B. die letzte Hauptuntersuchung; die nächste wird einen Zyklus später fällig."@de .

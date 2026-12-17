@@ -1,0 +1,67 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix se:      <https://w3id.org/kognio/records/start-event/> .
+@prefix use: <https://w3id.org/kognio/records/usage/> .
+
+# Facette "Verwendung": steuerlich bedeutsame Nutzung, mit Anteil und Zeitraum an der Verwendungszuordnung
+# (ont:UsageAssignment). Bestimmt nie den Ordner (E24). Stand: Entwurf; #4 ergänzt die Buchhaltung.
+
+rec:usage
+    a skos:ConceptScheme ;
+    skos:prefLabel "Usage"@en , "Verwendung"@de ;
+    skos:definition
+        "What an item, relationship or record is used for: private, business, letting. Replaces “private/business” as a folder (E13, E19)."@en ,
+        "Wofür ein Gegenstand, ein Verhältnis oder ein Dokument genutzt wird: privat, betrieblich, Vermietung. Statt „privat/geschäftlich“ als Ordner (E13, E19)."@de ;
+    dcterms:title "Usage"@en , "Verwendung"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-17"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    skos:hasTopConcept
+        use:private , use:business , use:letting .
+
+use:private
+    a skos:Concept ;
+    skos:inScheme rec:usage ; skos:topConceptOf rec:usage ;
+    skos:prefLabel "Private"@en , "Privat"@de ;
+    skos:definition
+        "Use for the private sphere of a natural person."@en ,
+        "Nutzung im privaten Bereich einer natürlichen Person."@de ;
+    skos:scopeNote
+        "E.g. a car used for private trips, a flat for the household's own needs. Own residential use is a narrower usage."@en ,
+        "Z. B. ein Auto für Privatfahrten, eine Wohnung für den Eigenbedarf. Die Nutzung zu eigenen Wohnzwecken ist eine engere Verwendung."@de .
+
+use:own-residence
+    a skos:Concept ;
+    skos:inScheme rec:usage ; skos:broader use:private ;
+    skos:prefLabel "Own residential use"@en , "Eigene Wohnzwecke"@de ;
+    skos:definition
+        "Use of a dwelling by the owner as their own home."@en ,
+        "Nutzung einer Wohnung durch die Eigentümerin oder den Eigentümer als eigenes Zuhause."@de ;
+    skos:scopeNote
+        "E.g. owner-occupied house or flat, including a second home used for own residential purposes. Lets the holding period under § 23 EStG lapse for land if it applies throughout or in the year of sale and the two preceding years. Not: let or business-used parts."@en ,
+        "Z. B. selbst bewohntes Haus oder Eigentumswohnung, auch eine Zweitwohnung zu eigenen Wohnzwecken. Lässt die Haltefrist nach § 23 EStG bei Grundstücken entfallen, wenn sie durchgehend oder im Jahr der Veräußerung und den beiden Vorjahren vorliegt. Nicht: vermietete oder betrieblich genutzte Teile."@de .
+
+use:business
+    a skos:Concept ;
+    skos:inScheme rec:usage ; skos:topConceptOf rec:usage ;
+    skos:prefLabel "Business"@en , "Betrieblich"@de ;
+    skos:definition
+        "Use in a self-employed or commercial activity, for a named activity."@en ,
+        "Nutzung in einer selbstständigen oder gewerblichen Tätigkeit, für eine benannte Tätigkeit."@de ;
+    skos:scopeNote
+        "E.g. a car partly used for the ceramics shop, a home office room. The activity is named on the usage assignment (E19); several activities are kept apart by it. The documents of this usage form the view for an auditor (E14)."@en ,
+        "Z. B. ein Auto, das anteilig für den Keramikshop genutzt wird, ein Arbeitszimmer. Die Tätigkeit steht an der Verwendungszuordnung (E19); mehrere Tätigkeiten bleiben dadurch getrennt. Die Dokumente dieser Verwendung bilden die Sicht für eine Prüferin oder einen Prüfer (E14)."@de .
+
+use:letting
+    a skos:Concept ;
+    skos:inScheme rec:usage ; skos:topConceptOf rec:usage ;
+    skos:prefLabel "Letting"@en , "Vermietung"@de ;
+    skos:definition
+        "Use by letting or leasing to a third party."@en ,
+        "Nutzung durch Vermietung oder Verpachtung an Dritte."@de ;
+    skos:scopeNote
+        "E.g. a let flat or garage. Relevant for the income from letting and leasing (Anlage V). Not: a lodger in the own home if the usage stays own residential."@en ,
+        "Z. B. eine vermietete Wohnung oder Garage. Maßgeblich für die Einkünfte aus Vermietung und Verpachtung (Anlage V). Nicht: eine Untermieterin in der eigenen Wohnung, solange die Verwendung eigene Wohnzwecke bleibt."@de .

@@ -1,0 +1,581 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdf:     <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+
+# Ontologie der zweiten Schicht (E9): Dinge im Leben, an denen Dokumente als Belege hängen.
+# Nur Klassen und Eigenschaften, keine Instanzen (E10); Organisationen, Verträge und Fahrzeuge
+# legt ein Ablagesystem an. Verknüpfung mit RiC-O, PROV-O und DCTERMS: alignment.ttl (E30).
+# Nicht enthalten: SHACL für Instanzdaten, Akteurskategorien und -merkmale (#6).
+# Stand: Entwurf.
+
+rec:ontology
+    a owl:Ontology ;
+    rdfs:label "Records Ontology"@en , "Ontologie der Ablage"@de ;
+    rdfs:comment
+        "Classes and properties for the things in life (items, relationships, obligations, deadlines, proceedings) and for documents as evidence of them."@en ,
+        "Klassen und Eigenschaften für die Dinge im Leben (Gegenstände, Verhältnisse, Pflichten, Fristen, Vorgänge) und für Dokumente als Belege dafür."@de ;
+    dcterms:title "Records Ontology"@en , "Ontologie der Ablage"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-17"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> .
+
+
+# --- Klassen / classes ---
+
+ont:Actor
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "Actor"@en , "Akteur"@de ;
+    rdfs:comment
+        "Any party to a relationship, one's own or someone else's: person, company, authority, association. Concrete actors are instance data (E3, E27)."@en ,
+        "Jede Partei eines Verhältnisses, eigene wie fremde: Person, Unternehmen, Behörde, Verein. Konkrete Akteure sind Instanzdaten (E3, E27)."@de .
+
+ont:LegalEntity
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf ont:Actor ;
+    rdfs:label "Legal entity"@en , "Rechtsträger"@de ;
+    rdfs:comment
+        "Natural person or legally capable company; forms the top filing level (E14). Subclass of actor because one's own company can be a counterparty (E18, E27)."@en ,
+        "Natürliche Person oder rechtsfähige Gesellschaft; bildet die oberste Ablageebene (E14). Unterklasse von Akteur, weil auch die eigene GmbH Gegenpartei sein kann (E18, E27)."@de .
+
+ont:Item
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "Item"@en , "Gegenstand"@de ;
+    rdfs:comment
+        "A thing a legal entity owns or uses and to which documents attach: real estate, vehicle, device."@en ,
+        "Ein Ding, das ein Rechtsträger besitzt oder nutzt und an dem Dokumente hängen: Immobilie, Fahrzeug, Gerät."@de .
+
+ont:Relationship
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "Relationship"@en , "Verhältnis"@de ;
+    rdfs:comment
+        "A legal relationship between parties, such as a contract, membership, statutory relationship or administrative act (E21). May sit under another relationship."@en ,
+        "Ein Rechtsverhältnis zwischen Parteien, etwa Vertrag, Mitgliedschaft, gesetzliches Verhältnis oder Verwaltungsakt (E21). Kann unter einem anderen Verhältnis liegen."@de .
+
+ont:DatedEvent
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "Dated event"@en , "Termin"@de ;
+    rdfs:comment
+        "Common superclass of everything with a date or a period, so that a calendar can list them together (E22, E26). The kind states duration and start event (E25); the date is derived."@en ,
+        "Gemeinsame Oberklasse aller Dinge mit einem Zeitpunkt oder einer Frist, damit ein Kalender sie in einer Liste zeigt (E22, E26). Die Art nennt Dauer und Startereignis (E25); das Datum ist abgeleitet."@de .
+
+ont:Performance
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf ont:DatedEvent ;
+    rdfs:label "Performance"@en , "Leistung"@de ;
+    rdfs:comment
+        "A duty matched by a claim: payment, vehicle inspection, filing. It stays open until fulfilled and is then chased."@en ,
+        "Eine Pflicht, der ein Anspruch gegenübersteht: Zahlung, Hauptuntersuchung, Meldung. Sie bleibt offen, bis sie erfüllt ist, und wird dann gemahnt."@de .
+
+ont:FormativeDeadline
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf ont:DatedEvent ;
+    rdfs:label "Formative deadline"@en , "Gestaltungsfrist"@de ;
+    rdfs:comment
+        "A right with an expiry date: terminate, revoke, object, appeal. After expiry the right has lapsed and nothing remains open (E22)."@en ,
+        "Ein Recht mit Ablaufdatum: kündigen, widerrufen, widersprechen, Einspruch einlegen. Nach Ablauf ist das Recht verfallen, es bleibt nichts offen (E22)."@de .
+
+ont:KeyDate
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf ont:DatedEvent ;
+    rdfs:label "Key date"@en , "Stichtag"@de ;
+    rdfs:comment
+        "A date from which a legal consequence changes, without a duty or a lapsing right, such as the holding period under § 23 EStG. Never overdue or lapsed; irrelevant for retention (E26)."@en ,
+        "Ein Datum, ab dem sich eine Rechtsfolge ändert, ohne Pflicht und ohne verfallendes Recht, etwa die Haltefrist nach § 23 EStG. Nie überfällig oder verfallen; zählt nicht für die Aufbewahrung (E26)."@de .
+
+ont:Proceeding
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "Proceeding"@en , "Vorgang"@de ;
+    rdfs:comment
+        "A procedure with a reference period, a deadline or several documents (assessment 2025, insurance claim); carries its own period (E16)."@en ,
+        "Ein Verfahren mit Bezugszeitraum, Frist oder mehreren Dokumenten (Veranlagung 2025, Schadensfall); trägt seinen Zeitraum selbst (E16)."@de .
+
+ont:Record
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "Record"@en , "Dokument"@de ;
+    rdfs:comment
+        "Evidence, independent of the medium (E7). Has exactly one filing location, derived from the item, relationship or proceeding it hangs on (E11, E15)."@en ,
+        "Ein Nachweis, unabhängig vom Medium (E7). Hat genau einen Ablageort, abgeleitet von dem Ding, Verhältnis oder Vorgang, an dem es hängt (E11, E15)."@de .
+
+ont:UsageAssignment
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "Usage assignment"@en , "Verwendungszuordnung"@de ;
+    rdfs:comment
+        "Assigns a usage with share and period to an item, relationship or record (E13, E19). When the usage changes, a new assignment is added; the folder stays (E24)."@en ,
+        "Ordnet einem Gegenstand, Verhältnis oder Dokument eine Verwendung mit Anteil und Zeitraum zu (E13, E19). Ändert sich die Verwendung, kommt eine neue Zuordnung hinzu; der Ordner bleibt (E24)."@de .
+
+ont:ItemKind
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Item kind"@en , "Gegenstandsart"@de ;
+    rdfs:comment
+        "Kind of item (vehicle, real estate). States whether it forms its own folder, in which area it lies and which feature names it (E23). A SKOS concept."@en ,
+        "Art eines Gegenstands (Fahrzeug, Immobilie). Sagt, ob sie einen eigenen Ordner bildet, in welchem Bereich er liegt und welches Merkmal ihn benennt (E23). Ein SKOS-Konzept."@de .
+
+ont:RelationshipKind
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Relationship kind"@en , "Verhältnisart"@de ;
+    rdfs:comment
+        "Kind of relationship (car insurance, vehicle tax), arranged by subject matter; the legal ground is a feature (E21). A SKOS concept."@en ,
+        "Art eines Verhältnisses (Kfz-Versicherung, Kfz-Steuer), gegliedert nach Gegenstand; der Rechtsgrund ist ein Merkmal (E21). Ein SKOS-Konzept."@de .
+
+ont:ProceedingKind
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Proceeding kind"@en , "Vorgangsart"@de ;
+    rdfs:comment
+        "Kind of proceeding (insurance claim, tax assessment). A SKOS concept."@en ,
+        "Art eines Vorgangs (Schadensfall, Veranlagung). Ein SKOS-Konzept."@de .
+
+ont:TermKind
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Term kind"@en , "Terminart"@de ;
+    rdfs:comment
+        "Common superclass of the kinds of performance, formative deadline and key date. A SKOS concept."@en ,
+        "Gemeinsame Oberklasse der Arten von Leistung, Gestaltungsfrist und Stichtag. Ein SKOS-Konzept."@de .
+
+ont:PerformanceKind
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf ont:TermKind ;
+    rdfs:label "Performance kind"@en , "Leistungsart"@de ;
+    rdfs:comment
+        "Kind of performance (payment, vehicle inspection). For recurring performances it states duration and start event of the cycle."@en ,
+        "Art einer Leistung (Zahlung, Hauptuntersuchung). Bei wiederkehrenden Leistungen nennt sie Dauer und Startereignis des Zyklus."@de .
+
+ont:FormativeDeadlineKind
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf ont:TermKind ;
+    rdfs:label "Formative deadline kind"@en , "Gestaltungsfristart"@de ;
+    rdfs:comment
+        "Kind of formative deadline (termination, revocation, appeal). States duration and start event (E25)."@en ,
+        "Art einer Gestaltungsfrist (Kündigung, Widerruf, Einspruch). Nennt Dauer und Startereignis (E25)."@de .
+
+ont:KeyDateKind
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf ont:TermKind ;
+    rdfs:label "Key date kind"@en , "Stichtagsart"@de ;
+    rdfs:comment
+        "Kind of key date (holding period of a plot of land). States duration and start event, attaches to an item and can lapse for a given usage (E26)."@en ,
+        "Art eines Stichtags (Haltefrist eines Grundstücks). Nennt Dauer und Startereignis, hängt am Gegenstand und kann bei bestimmter Verwendung entfallen (E26)."@de .
+
+ont:RetentionCategory
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf skos:Concept ;
+    rdfs:label "Retention category"@en , "Aufbewahrungskategorie"@de ;
+    rdfs:comment
+        "Function of a document in bookkeeping (booking receipt, business letter) by which the law measures the period; carries duration, start event and legal basis (E29). A SKOS concept."@en ,
+        "Funktion eines Dokuments in der Buchführung (Buchungsbeleg, Geschäftsbrief), nach der das Gesetz die Frist bemisst; trägt Dauer, Startereignis und Rechtsgrundlage (E29). Ein SKOS-Konzept."@de .
+
+
+# --- Eigenschaften / properties ---
+
+ont:kind
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "kind"@en , "Art"@de ;
+    rdfs:comment
+        "The kind (SKOS concept) of an instance; the kind must fit the class (item → item kind etc.)."@en ,
+        "Die Art (SKOS-Konzept) einer Instanz; die Art muss zur Klasse passen (Gegenstand → Gegenstandsart usw.)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Proceeding ont:DatedEvent ) ] ;
+    rdfs:range skos:Concept .
+
+ont:party
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "party"@en , "Partei"@de ;
+    rdfs:comment
+        "Legal entity taking part in the relationship; two top-level folders are possible (E18, E20)."@en ,
+        "Rechtsträger, der am Verhältnis beteiligt ist; auch zwei Stämme sind möglich (E18, E20)."@de ;
+    rdfs:domain ont:Relationship ;
+    rdfs:range ont:LegalEntity .
+
+ont:counterparty
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "counterparty"@en , "Gegenpartei"@de ;
+    rdfs:comment
+        "Actor on the other side of a relationship, performance or deadline. A role, neither a class nor a facet (E27)."@en ,
+        "Akteur auf der anderen Seite eines Verhältnisses, einer Leistung oder Frist. Rolle, keine Klasse und keine Facette (E27)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Relationship ont:DatedEvent ) ] ;
+    rdfs:range ont:Actor .
+
+ont:entitled
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "entitled party"@en , "Berechtigter"@de ;
+    rdfs:comment
+        "Actor entitled to the performance or to exercise the deadline (direction, A6)."@en ,
+        "Akteur, dem die Leistung zusteht oder der die Frist ausüben darf (Richtung, A6)."@de ;
+    rdfs:domain ont:DatedEvent ;
+    rdfs:range ont:Actor .
+
+ont:obligated
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "obligated party"@en , "Verpflichteter"@de ;
+    rdfs:comment
+        "Actor who owes the performance or against whom the deadline runs (direction, A6)."@en ,
+        "Akteur, der die Leistung schuldet bzw. gegen den die Frist läuft (Richtung, A6)."@de ;
+    rdfs:domain ont:DatedEvent ;
+    rdfs:range ont:Actor .
+
+ont:ownedBy
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "owned by"@en , "gehört"@de ;
+    rdfs:comment
+        "Legal entity owning the item. Ownership determines neither area nor folder (E24)."@en ,
+        "Rechtsträger, dem der Gegenstand gehört. Eigentum bestimmt weder Bereich noch Ordner (E24)."@de ;
+    rdfs:domain ont:Item ;
+    rdfs:range ont:LegalEntity .
+
+ont:concernsItem
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "concerns item"@en , "betrifft Gegenstand"@de ;
+    rdfs:comment
+        "Item the relationship or proceeding is about or secures."@en ,
+        "Gegenstand, um den es im Verhältnis oder Vorgang geht bzw. den es absichert."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Proceeding ) ] ;
+    rdfs:range ont:Item .
+
+ont:subordinateTo
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "subordinate to"@en , "liegt unter"@de ;
+    rdfs:comment
+        "Superior relationship (project under a framework contract, A1)."@en ,
+        "Übergeordnetes Verhältnis (Projekt unter Rahmenvertrag, A1)."@de ;
+    rdfs:domain ont:Relationship ;
+    rdfs:range ont:Relationship .
+
+ont:term
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "has term"@en , "hat Termin"@de ;
+    rdfs:comment
+        "Performance, formative deadline or key date attached to the item, relationship or proceeding (e.g. vehicle inspection on the vehicle)."@en ,
+        "Leistung, Gestaltungsfrist oder Stichtag, die am Gegenstand, Verhältnis oder Vorgang hängt (etwa Hauptuntersuchung am Fahrzeug)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Proceeding ) ] ;
+    rdfs:range ont:DatedEvent .
+
+ont:attachedTo
+    a owl:ObjectProperty , owl:FunctionalProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "attached to"@en , "liegt bei"@de ;
+    rdfs:comment
+        "The thing the record is filed at; the filing location follows from it. At most one per record (E11, E15)."@en ,
+        "Das Ding, bei dem das Dokument liegt; daraus folgt der Ablageort. Höchstens eines je Dokument (E11, E15)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Proceeding ) ] .
+
+ont:refersTo
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "refers to"@en , "verweist auf"@de ;
+    rdfs:comment
+        "The record concerns a thing but is not filed there. A reference only, not a filing location (E15)."@en ,
+        "Dokument betrifft ein Ding, liegt aber nicht dort. Nur ein Verweis, kein Ablageort (E15)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Proceeding ont:DatedEvent ) ] .
+
+ont:establishes
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "establishes"@en , "begründet"@de ;
+    rdfs:comment
+        "The record establishes the relationship."@en ,
+        "Das Dokument begründet das Verhältnis."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:Relationship .
+
+ont:amends
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "amends"@en , "ändert"@de ;
+    rdfs:comment
+        "The record amends the relationship."@en ,
+        "Das Dokument ändert das Verhältnis."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:Relationship .
+
+ont:terminates
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "terminates"@en , "beendet"@de ;
+    rdfs:comment
+        "The record terminates the relationship."@en ,
+        "Das Dokument beendet das Verhältnis."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:Relationship .
+
+ont:fulfils
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "fulfils"@en , "erfüllt"@de ;
+    rdfs:comment
+        "The record evidences fulfilment of the performance. A collective receipt fulfils several (E15)."@en ,
+        "Das Dokument belegt die Erfüllung der Leistung. Ein Sammelbeleg erfüllt mehrere (E15)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:Performance .
+
+ont:triggers
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "triggers"@en , "löst aus"@de ;
+    rdfs:comment
+        "The record triggers the formative deadline (notice → appeal period)."@en ,
+        "Das Dokument löst die Gestaltungsfrist aus (Bescheid → Einspruchsfrist)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:FormativeDeadline .
+
+ont:sender
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "sender"@en , "Absender"@de ;
+    rdfs:comment
+        "Who sent the record. Not the counterparty: if a broker writes about the car insurance, the insurer remains counterparty (E27)."@en ,
+        "Wer das Dokument geschickt hat. Nicht die Gegenpartei: Schreibt ein Makler zur Kfz-Versicherung, bleibt der Versicherer Gegenpartei (E27)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:Actor .
+
+ont:replaces
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "replaces"@en , "ersetzt"@de ;
+    rdfs:comment
+        "The record replaces another."@en ,
+        "Das Dokument ersetzt ein anderes."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:Record .
+
+ont:supplements
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "supplements"@en , "Nachtrag zu"@de ;
+    rdfs:comment
+        "The record supplements another (addendum)."@en ,
+        "Das Dokument ergänzt ein anderes (Nachtrag)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:Record .
+
+ont:repliesTo
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "replies to"@en , "Antwort auf"@de ;
+    rdfs:comment
+        "The record replies to another."@en ,
+        "Das Dokument antwortet auf ein anderes."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:Record .
+
+ont:attachmentOf
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "attachment of"@en , "Anlage zu"@de ;
+    rdfs:comment
+        "The record is an attachment of another; it stays at its own location (E15)."@en ,
+        "Das Dokument ist Anlage eines anderen; es bleibt an seinem eigenen Ort (E15)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:Record .
+
+ont:copyOf
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "copy of"@en , "Exemplar von"@de ;
+    rdfs:comment
+        "The record is the copy held by a second top-level folder for the same content (E18)."@en ,
+        "Das Dokument ist das Exemplar eines zweiten Stamms zu demselben Inhalt (E18)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:Record .
+
+ont:hasUsage
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "has usage"@en , "hat Verwendung"@de ;
+    rdfs:comment
+        "Usage assignment of an item, relationship or record. Without its own assignment a record inherits from item and relationship (A3, E14)."@en ,
+        "Verwendungszuordnung eines Gegenstands, Verhältnisses oder Dokuments. Ohne eigene Zuordnung erbt das Dokument von Gegenstand und Verhältnis (A3, E14)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Record ) ] ;
+    rdfs:range ont:UsageAssignment .
+
+ont:usage
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "usage"@en , "Verwendung"@de ;
+    rdfs:comment
+        "The usage (concept of the usage vocabulary: private, business, letting …)."@en ,
+        "Die Verwendung (Konzept aus dem Vokabular Verwendung: privat, betrieblich, Vermietung …)."@de ;
+    rdfs:domain ont:UsageAssignment ;
+    rdfs:range skos:Concept .
+
+ont:documentType
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "document type"@en , "Dokumenttyp"@de ;
+    rdfs:comment
+        "The document type (concept of the document type vocabulary)."@en ,
+        "Der Dokumenttyp (Konzept aus dem Vokabular Dokumenttyp)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range skos:Concept .
+
+ont:retentionCategory
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "retention category"@en , "Aufbewahrungskategorie"@de ;
+    rdfs:comment
+        "The category by which the law measures the record's period; whether the duty applies depends on the usage (E13, E29)."@en ,
+        "Die Kategorie, nach der das Gesetz die Frist des Dokuments bemisst; je nach Verwendung greift die Pflicht oder nicht (E13, E29)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range ont:RetentionCategory .
+
+ont:suggestedRetentionCategory
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "suggested retention category"@en , "Standard-Aufbewahrungskategorie"@de ;
+    rdfs:comment
+        "The document type only suggests a retention category; the duty attaches to the category (E29)."@en ,
+        "Der Dokumenttyp schlägt eine Aufbewahrungskategorie nur vor; die Pflicht hängt an der Kategorie (E29)."@de ;
+    rdfs:domain skos:Concept ;
+    rdfs:range ont:RetentionCategory .
+
+ont:wikidata
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "Wikidata entity"@en , "Wikidata-Entität"@de ;
+    rdfs:comment
+        "External identifier of the actor: IRI of the Wikidata entity (CC0). Lets an agent recognise “Allianz” and “Allianz SE” as the same insurer (E28)."@en ,
+        "Externe Kennung des Akteurs: IRI der Wikidata-Entität (CC0). Erlaubt, „Allianz“ und „Allianz SE“ als denselben Versicherer zu erkennen (E28)."@de ;
+    rdfs:domain ont:Actor ;
+    rdfs:range rdfs:Resource .
+
+ont:folderArea
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "folder area"@en , "Bereich des Ordners"@de ;
+    rdfs:comment
+        "Area in which the folder of this kind lies; follows from the kind of thing, never from ownership or usage (E23, E24)."@en ,
+        "Bereich, in dem der Ordner dieser Art liegt; folgt aus der Art des Dings, nie aus Eigentum oder Verwendung (E23, E24)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
+    rdfs:range skos:Concept .
+
+ont:ground
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "legal ground"@en , "Rechtsgrund"@de ;
+    rdfs:comment
+        "Legal ground of the relationship kind: contract, membership, statute, administrative act (E21)."@en ,
+        "Rechtsgrund der Verhältnisart: Vertrag, Mitgliedschaft, Gesetz, Verwaltungsakt (E21)."@de ;
+    rdfs:domain ont:RelationshipKind ;
+    rdfs:range skos:Concept .
+
+ont:appliesTo
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "applies to"@en , "gilt für"@de ;
+    rdfs:comment
+        "Item kind to which the term kind attaches (vehicle inspection on a vehicle, holding period on a plot of land)."@en ,
+        "Gegenstandsart, an der die Terminart hängt (Hauptuntersuchung am Fahrzeug, Haltefrist am Grundstück)."@de ;
+    rdfs:domain ont:TermKind ;
+    rdfs:range ont:ItemKind .
+
+ont:startEvent
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "start event"@en , "Startereignis"@de ;
+    rdfs:comment
+        "Event with which the duration begins (E25); concept of the start event vocabulary."@en ,
+        "Ereignis, mit dem die Dauer beginnt (E25); Konzept aus dem Vokabular Startereignis."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RetentionCategory ) ] ;
+    rdfs:range skos:Concept .
+
+ont:waivedByUsage
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "waived by usage"@en , "entfällt bei Verwendung"@de ;
+    rdfs:comment
+        "Usage for which the key date lapses (own residential use for the holding period, E26)."@en ,
+        "Verwendung, bei der der Stichtag entfällt (Eigennutzung bei der Haltefrist, E26)."@de ;
+    rdfs:domain ont:KeyDateKind ;
+    rdfs:range skos:Concept .
+
+ont:hasOwnFolder
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "has own folder"@en , "hat eigenen Ordner"@de ;
+    rdfs:comment
+        "Whether a thing of this kind forms its own folder. Otherwise its receipts go into the receipt stack (E17, E23)."@en ,
+        "Ob ein Ding dieser Art einen eigenen Ordner bildet. Sonst gehen seine Belege in den Belegstapel (E17, E23)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
+    rdfs:range xsd:boolean .
+
+ont:folderNameFeature
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "naming feature"@en , "benennendes Merkmal"@de ;
+    rdfs:comment
+        "Which feature of the document names the folder (make and model for a vehicle). If it is missing there is no substitute name (E23)."@en ,
+        "Welches Merkmal aus dem Dokument den Ordner benennt (beim Fahrzeug Marke und Modell). Fehlt es, gibt es keinen Ersatznamen (E23)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
+    rdfs:range rdf:langString .
+
+ont:duration
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "duration"@en , "Dauer"@de ;
+    rdfs:comment
+        "Duration as ISO 8601 duration (P8Y = 8 years); runs from the start event (E25)."@en ,
+        "Dauer als ISO-8601-Dauer (P8Y = 8 Jahre); gilt ab dem Startereignis (E25)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RetentionCategory ) ] ;
+    rdfs:range xsd:duration .
+
+ont:legalBasis
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "legal basis"@en , "Rechtsgrundlage"@de ;
+    rdfs:comment
+        "Provision from which the duration follows, e.g. “§ 147 para. 3 AO”."@en ,
+        "Norm, aus der die Dauer folgt, etwa „§ 147 Abs. 3 AO“."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RetentionCategory ) ] ;
+    rdfs:range xsd:string .
+
+ont:share
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "share"@en , "Anteil"@de ;
+    rdfs:comment
+        "Share of the usage, greater than 0 up to 1 (E13, A3)."@en ,
+        "Anteil der Verwendung, größer 0 bis höchstens 1 (E13, A3)."@de ;
+    rdfs:domain ont:UsageAssignment ;
+    rdfs:range xsd:decimal .
+
+ont:activity
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "activity"@en , "Tätigkeit"@de ;
+    rdfs:comment
+        "Name of the activity for business usage (“ceramics shop”, E19)."@en ,
+        "Bezeichnung der Tätigkeit bei betrieblicher Verwendung („Keramikshop“, E19)."@de ;
+    rdfs:domain ont:UsageAssignment ;
+    rdfs:range xsd:string .
+
+ont:validFrom
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "valid from"@en , "gültig ab"@de ;
+    rdfs:comment
+        "Start of the relationship, proceeding or usage."@en ,
+        "Beginn des Verhältnisses, Vorgangs oder der Verwendung."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Proceeding ont:UsageAssignment ) ] ;
+    rdfs:range xsd:date .
+
+ont:validUntil
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "valid until"@en , "gültig bis"@de ;
+    rdfs:comment
+        "End of the relationship, proceeding or usage."@en ,
+        "Ende des Verhältnisses, Vorgangs oder der Verwendung."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Proceeding ont:UsageAssignment ) ] ;
+    rdfs:range xsd:date .
+
+ont:startDate
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "start date"@en , "Startdatum"@de ;
+    rdfs:comment
+        "Day on which the start event of the kind occurred. The end follows from start date and duration and is not stored (E6)."@en ,
+        "Tag, an dem das Startereignis der Art eingetreten ist. Das Ende folgt aus Startdatum und Dauer und wird nicht gespeichert (E6)."@de ;
+    rdfs:domain ont:DatedEvent ;
+    rdfs:range xsd:date .
+
+ont:dueDate
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "due date"@en , "fällig am"@de ;
+    rdfs:comment
+        "Agreed or fixed due date of a performance."@en ,
+        "Vereinbarter oder festgesetzter Fälligkeitstag einer Leistung."@de ;
+    rdfs:domain ont:Performance ;
+    rdfs:range xsd:date .
+
+ont:documentDate
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "document date"@en , "Belegdatum"@de ;
+    rdfs:comment
+        "Issue date on the record; if missing there is no substitute (E12)."@en ,
+        "Ausstellungsdatum auf dem Dokument; fehlt es, gibt es keinen Ersatzwert (E12)."@de ;
+    rdfs:domain ont:Record ;
+    rdfs:range xsd:date .
+
+ont:lei
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "LEI"@en , "LEI"@de ;
+    rdfs:comment
+        "Legal Entity Identifier (20 characters), optional alternative to Wikidata (E28)."@en ,
+        "Legal Entity Identifier (20 Zeichen), wahlweise statt Wikidata (E28)."@de ;
+    rdfs:domain ont:Actor ;
+    rdfs:range xsd:string .

@@ -5,11 +5,13 @@ const UI = {
   de: { title: "DMS-Taxonomie", draft: "Entwurf", search: "Suchen …", download: "Download",
         definition: "Definition", scope: "Abgrenzung", alt: "Synonyme", broader: "Übergeordnet",
         narrower: "Untergeordnet", related: "Verwandt", notation: "Notation", mappings: "Mappings",
-        pick: "Wähle links ein Konzept.", none: "Keine Treffer." },
+        pick: "Wähle links ein Konzept.", none: "Keine Treffer.", kinds: "Klasse",
+        ontology: "Ontologie", yes: "Ja", no: "Nein", years: "Jahre", months: "Monate", days: "Tage" },
   en: { title: "DMS Taxonomy", draft: "Draft", search: "Search …", download: "Download",
         definition: "Definition", scope: "Scope note", alt: "Synonyms", broader: "Broader",
         narrower: "Narrower", related: "Related", notation: "Notation", mappings: "Mappings",
-        pick: "Pick a concept on the left.", none: "No matches." },
+        pick: "Pick a concept on the left.", none: "No matches.", kinds: "Class",
+        ontology: "Ontology", yes: "Yes", no: "No", years: "years", months: "months", days: "days" },
 };
 
 const state = { data: null, lang: localStorage.getItem("lang") || "de", scheme: null, selected: null, query: "" };
@@ -90,6 +92,34 @@ function ancestors(iri) {
   return out;
 }
 
+const termLabel = (name) => pick(state.data.terms[name]?.label) || name;
+
+// "P8Y" -> "8 Jahre"; other lexical forms stay as written.
+function duration(v) {
+  const m = /^P(?:(\d+)Y)?(?:(\d+)M)?(?:(\d+)D)?$/.exec(v);
+  if (!m) return v;
+  return [[m[1], "years"], [m[2], "months"], [m[3], "days"]].filter(([n]) => n).map(([n, u]) => `${n} ${t(u)}`).join(" ");
+}
+
+// Value of an ontology property on a concept: concept IRIs become chips, literals plain text.
+function propValue(v) {
+  if (v.iri) return state.data.concepts[v.iri] ? chips([v.iri])[0] : el("a", { class: "chip", href: v.iri }, v.iri);
+  if (v.type?.endsWith("#boolean")) return v.lit === "true" ? t("yes") : t("no");
+  if (v.type?.endsWith("#duration")) return duration(v.lit);
+  return v.lit;
+}
+
+function propRows(c) {
+  const out = [];
+  for (const [name, values] of Object.entries(c.props || {})) {
+    const own = values.filter((v) => !v.lang || v.lang === state.lang);
+    const shown = own.length ? own : values.filter((v) => v.lang === (state.lang === "de" ? "en" : "de"));
+    if (!shown.length) continue;
+    out.push(el("dt", {}, termLabel(name)), el("dd", {}, shown.flatMap((v, i) => [i ? ", " : "", propValue(v)])));
+  }
+  return out;
+}
+
 function chips(iris) {
   return iris.map((i) => el("a", { class: "chip", href: "#" + i, onclick: (e) => { e.preventDefault(); select(i); } }, label(i)));
 }
@@ -111,6 +141,8 @@ function renderDetail() {
   for (const [rel, targets] of Object.entries(c.mappings || {})) {
     add("mappings", [rel + ": ", ...targets.map((i) => state.data.concepts[i] ? chips([i])[0] : el("a", { class: "chip", href: i }, i))]);
   }
+  if ((c.kinds || []).length) rows.push(el("dt", {}, t("kinds")), el("dd", {}, c.kinds.map((k) => termLabel(k)).join(", ")));
+  rows.push(...propRows(c));
   d.replaceChildren(
     el("div", { class: "crumbs" }, crumbs.flatMap((i, n) => [n ? " › " : "", chips([i])[0]])),
     el("h2", {}, pick(c.pref)),
@@ -136,6 +168,8 @@ function renderChrome() {
   $("#schemes").replaceChildren(...state.data.schemes.map((s) =>
     el("button", { "aria-current": String(s.iri === state.scheme), onclick: () => { state.scheme = s.iri; state.selected = null; history.replaceState(null, "", "#"); render(); } }, pick(s.pref))));
   $("#downloads").replaceChildren(...state.data.schemes.flatMap((s, i) => [i ? ", " : "", el("a", { href: "vocab/" + s.file }, s.file)]));
+  $("#ontology-links").replaceChildren(...state.data.ontologies.flatMap((o, i) => [i ? ", " : "", el("a", { href: "vocab/" + o.file }, o.file)]),
+    ", ", el("a", { href: "ontology/" }, t("ontology") + " (HTML)"));
 }
 
 function render() { renderChrome(); renderTree(); renderDetail(); }

@@ -18,11 +18,12 @@ ordnet nur nach Lebensbereich bzw. Funktion; alles andere ist eine eigene Achse.
 | Facette | Frage | Datei |
 |---|---|---|
 | Bereich / Funktion | Worum geht es? | `vocab/private.ttl` (später weitere Module) |
-| Dokumenttyp | Was für ein Dokument ist es? | `vocab/facet-doctype.ttl` |
+| Dokumenttyp | Was für ein Dokument ist es? | `vocab/doctype.ttl` |
 | Gegenpartei | Mit wem besteht das Verhältnis? | Rolle am Verhältnis, Akteure sind Instanzdaten (E27) |
 | Steuerbezug | Für welche Anlage bzw. welches Konto relevant? | geplant |
-| Verwendung | Privat, betrieblich, Vermietung, mit Anteil? | geplant (E13, E19) |
-| Status / Frist | Aktiv, abgeschlossen, aufbewahren bis? | geplant (E6, E25) |
+| Verwendung | Privat, betrieblich, Vermietung, mit Anteil? | `vocab/usage.ttl` (E13, E19) |
+| Aufbewahrung | Welche gesetzliche Frist gilt, ab welchem Ereignis? | `vocab/retention-category.ttl` (E6, E25, E29), Startereignisse in `vocab/start-event.ttl` |
+| Status | Aktiv, abgeschlossen? | geplant |
 
 Wem ein Dokument gehört (Person, Haushalt, Unternehmen), ist keine Kategorie der Taxonomie. Im
 Ablagebaum steht der Rechtsträger aber ganz oben (E14): Privatperson, Freiberufler und
@@ -57,8 +58,16 @@ E25). Die Taxonomie liefert dafür nur die Arten; die Dinge selbst legt ein Abla
 - Beide Seiten erzeugt `docs/entwurf/build.sh` (benötigt Graphviz).
 - Geprüfte Vorbilder (xdomea, MoReq2010, RiC-O, PROV-O, DCTERMS, schema.org, E-Rechnung): [`docs/entwurf/vorbilder.md`](docs/entwurf/vorbilder.md)
 
-Noch nicht als Turtle umgesetzt; die Ontologie folgt. Verhältnis, Leistung, Gestaltungsfrist
-und Gegenstand sind Eigenbau, einige Klassen werden mit RiC-O und PROV-O verknüpft.
+Als Turtle umgesetzt (Entwurf):
+
+- [`vocab/ontology.ttl`](vocab/ontology.ttl): Klassen und Eigenschaften (Rechtsträger, Akteur,
+  Gegenstand, Verhältnis, Termin mit Leistung, Gestaltungsfrist und Stichtag, Vorgang, Dokument);
+  HTML-Darstellung mit Ankern unter `ontology/` im Viewer.
+- [`vocab/alignment.ttl`](vocab/alignment.ttl): Verknüpfung zu RiC-O, PROV-O und DCTERMS.
+- Vokabulare `usage`, `start-event`, `legal-ground`, `retention-category`.
+- Durchgespielt an erfundenen Daten: [`docs/entwurf/beispiele/`](docs/entwurf/beispiele/)
+  (Mobilität mit Ableitung der Ordner, Haltefrist nach § 23 EStG). Verhältnis, Leistung,
+  Gestaltungsfrist und Gegenstand sind Eigenbau.
 
 ## Entscheidungen und offene Fragen
 

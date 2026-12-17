@@ -1,0 +1,139 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix prv:     <https://w3id.org/kognio/records/private/> .
+@prefix dt:      <https://w3id.org/kognio/records/doctype/> .
+@prefix use:     <https://w3id.org/kognio/records/usage/> .
+@prefix se:      <https://w3id.org/kognio/records/start-event/> .
+@prefix lg:      <https://w3id.org/kognio/records/legal-ground/> .
+@prefix rc:      <https://w3id.org/kognio/records/retention-category/> .
+@prefix ex:      <https://example.org/records/mobilitaet/> .
+
+# Abnahme-Beispiel zu #11: Bereich Mobilität mit Fahrzeug, Kfz-Versicherung, Kfz-Steuer und
+# Hauptuntersuchung. Erfundene Daten; die Ableitung der Ordner steht in mobilitaet.md.
+# Die Arten (Teil 1) gehören später in die Vokabulare von #2; hier stehen sie in einem eigenen
+# Beispiel-Schema, damit "python3 tools/build.py" die Datei samt Regeln prüfen kann.
+# Die Instanzen (Teil 2) legt später ein Ablagesystem an, nie das öffentliche Repo (E10).
+
+# --- Teil 1: Arten ---
+
+ex:kinds
+    a skos:ConceptScheme ;
+    skos:prefLabel "Mobility example kinds"@en , "Beispielarten Mobilität"@de ;
+    skos:definition "Kinds used by the mobility example."@en , "Arten des Beispiels Mobilität."@de ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    skos:hasTopConcept ex:vehicle , ex:car-insurance , ex:vehicle-tax , ex:vehicle-inspection .
+
+ex:vehicle
+    a skos:Concept , ont:ItemKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
+    skos:prefLabel "Vehicle"@en , "Fahrzeug"@de ;
+    skos:definition "A motor vehicle."@en , "Ein Kraftfahrzeug."@de ;
+    ont:hasOwnFolder true ;
+    ont:folderArea prv:mobility ;
+    ont:folderNameFeature "Marke und Modell"@de , "make and model"@en .
+
+ex:car-insurance
+    a skos:Concept , ont:RelationshipKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
+    skos:prefLabel "Car insurance"@en , "Kfz-Versicherung"@de ;
+    skos:definition "Insurance of a motor vehicle."@en , "Versicherung eines Kraftfahrzeugs."@de ;
+    ont:ground lg:contract ;
+    ont:hasOwnFolder true ;
+    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
+
+ex:vehicle-tax
+    a skos:Concept , ont:RelationshipKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
+    skos:prefLabel "Vehicle tax"@en , "Kfz-Steuer"@de ;
+    skos:definition "The tax on holding a registered vehicle."@en , "Die Steuer auf das Halten eines zugelassenen Fahrzeugs."@de ;
+    ont:ground lg:statute ;
+    ont:hasOwnFolder true ;
+    ont:folderNameFeature "Kennzeichen"@de , "registration plate"@en .
+
+# Wiederkehrend: Zyklus 2 Jahre ab der letzten Erfüllung. Die erste Hauptuntersuchung eines
+# Neuwagens folgt einem anderen Takt und ist hier nicht abgebildet [Annahme].
+ex:vehicle-inspection
+    a skos:Concept , ont:PerformanceKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
+    skos:prefLabel "Vehicle inspection"@en , "Hauptuntersuchung"@de ;
+    skos:definition "The periodic technical inspection of a vehicle."@en , "Die regelmäßige technische Prüfung eines Fahrzeugs."@de ;
+    ont:appliesTo ex:vehicle ;
+    ont:duration "P2Y"^^xsd:duration ;
+    ont:startEvent se:last-performance .
+
+# --- Teil 2: Instanzen (erfunden) ---
+
+ex:erika a ont:LegalEntity ; rdfs:label "Erika Mustermann" .
+ex:versicherer a ont:Actor ; rdfs:label "Beispiel-Versicherung AG" .
+ex:hauptzollamt a ont:Actor ; rdfs:label "Hauptzollamt (Kfz-Steuer)" .
+
+# Das Auto wird zu 85 % privat und zu 15 % für den Keramikshop genutzt (E13, E19). Es liegt trotzdem
+# einmal im Baum, unter Mobilität (E24). Die Verwendung erbt jedes Dokument von Gegenstand und Verhältnis.
+ex:fiesta
+    a ont:Item ; ont:kind ex:vehicle ;
+    rdfs:label "Ford Fiesta" ;
+    ont:ownedBy ex:erika ;
+    ont:hasUsage
+        [ a ont:UsageAssignment ; ont:usage use:private ; ont:share 0.85 ; ont:validFrom "2025-03-14"^^xsd:date ] ,
+        [ a ont:UsageAssignment ; ont:usage use:business ; ont:activity "Keramikshop" ;
+          ont:share 0.15 ; ont:validFrom "2025-03-14"^^xsd:date ] ;
+    ont:term ex:hu-2025 .
+
+ex:police-vertrag
+    a ont:Relationship ; ont:kind ex:car-insurance ;
+    rdfs:label "Beispiel-Versicherung AG" ;
+    ont:party ex:erika ; ont:counterparty ex:versicherer ;
+    ont:concernsItem ex:fiesta ;
+    ont:validFrom "2025-11-20"^^xsd:date .
+
+ex:kfz-steuer
+    a ont:Relationship ; ont:kind ex:vehicle-tax ;
+    rdfs:label "AB-CD 123" ;
+    ont:party ex:erika ; ont:counterparty ex:hauptzollamt ;
+    ont:concernsItem ex:fiesta ;
+    ont:validFrom "2025-03-14"^^xsd:date .
+
+# Die letzte Hauptuntersuchung war am 14.03.2025; die nächste ergibt sich aus Dauer und Startdatum
+# (14.03.2027) und wird nicht gespeichert (E6, E25).
+ex:hu-2025
+    a ont:Performance ; ont:kind ex:vehicle-inspection ;
+    ont:obligated ex:erika ;
+    ont:startDate "2025-03-14"^^xsd:date .
+
+ex:dok-police
+    a ont:Record ;
+    ont:documentType dt:policy ; ont:documentDate "2025-11-20"^^xsd:date ;
+    ont:sender ex:versicherer ;
+    ont:establishes ex:police-vertrag ;
+    ont:attachedTo ex:police-vertrag .
+
+# Ein Makler schreibt zur Police: Absender ist der Makler, Gegenpartei bleibt der Versicherer (E27).
+ex:makler a ont:Actor ; rdfs:label "Beispiel-Makler" .
+ex:dok-makler-brief
+    a ont:Record ;
+    ont:documentType dt:correspondence ; ont:documentDate "2026-01-12"^^xsd:date ;
+    ont:sender ex:makler ;
+    ont:attachedTo ex:police-vertrag .
+
+# Beitragsrechnung: Buchungsbeleg; die Pflicht gilt nur für den betrieblichen Anteil (E13, E29).
+ex:dok-beitrag
+    a ont:Record ;
+    ont:documentType dt:invoice ; ont:documentDate "2026-01-05"^^xsd:date ;
+    ont:sender ex:versicherer ;
+    ont:retentionCategory rc:booking-receipt ;
+    ont:attachedTo ex:police-vertrag .
+
+ex:dok-steuerbescheid
+    a ont:Record ;
+    ont:documentType dt:notice ; ont:documentDate "2025-04-02"^^xsd:date ;
+    ont:sender ex:hauptzollamt ;
+    ont:establishes ex:kfz-steuer ;
+    ont:attachedTo ex:kfz-steuer .
+
+# Der Prüfbericht hängt am Fahrzeug, nicht an einem Verhältnis, denn die Hauptuntersuchung hängt an keinem Vertrag.
+ex:dok-hu
+    a ont:Record ;
+    ont:documentType dt:certificate ; ont:documentDate "2025-03-14"^^xsd:date ;
+    ont:fulfils ex:hu-2025 ;
+    ont:attachedTo ex:fiesta .

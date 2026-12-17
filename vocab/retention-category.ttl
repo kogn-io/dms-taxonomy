@@ -1,0 +1,76 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix se:      <https://w3id.org/kognio/records/start-event/> .
+@prefix rc: <https://w3id.org/kognio/records/retention-category/> .
+
+# Vokabular "Aufbewahrungskategorie": die gesetzliche Frist hängt an der Kategorie, der Dokumenttyp
+# schlägt nur eine vor (ont:suggestedRetentionCategory, E29). Stand: erste, an § 147 AO und § 257 HGB geprüfte
+# Kategorien (docs/entwurf/fristen.md); #5 vervollständigt.
+
+rec:retention-category
+    a skos:ConceptScheme ;
+    skos:prefLabel "Retention Category"@en , "Aufbewahrungskategorie"@de ;
+    skos:definition
+        "The function of a document in bookkeeping by which the law measures its retention period (E29). Each category states duration, start event and legal basis."@en ,
+        "Die Funktion eines Dokuments in der Buchführung, nach der das Gesetz die Aufbewahrungsfrist bemisst (E29). Jede Kategorie nennt Dauer, Startereignis und Rechtsgrundlage."@de ;
+    dcterms:title "Retention Category"@en , "Aufbewahrungskategorie"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-17"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    skos:hasTopConcept
+        rc:books-and-statements , rc:booking-receipt , rc:business-letter , rc:other-tax-document .
+
+rc:books-and-statements
+    a skos:Concept , ont:RetentionCategory ;
+    skos:inScheme rec:retention-category ; skos:topConceptOf rec:retention-category ;
+    skos:prefLabel "Books and financial statements"@en , "Bücher und Abschlüsse"@de ;
+    skos:definition
+        "Books, records, inventories, annual financial statements and similar organisational documents of a business."@en ,
+        "Bücher, Aufzeichnungen, Inventare, Jahresabschlüsse und vergleichbare Organisationsunterlagen eines Unternehmens."@de ;
+    skos:scopeNote
+        "E.g. ledger, inventory, annual accounts, management report, opening balance sheet. Statutory period of ten years from the end of the calendar year of the last entry or of the preparation of the statements. The duty only applies to the business usage (E13)."@en ,
+        "Z. B. Hauptbuch, Inventar, Jahresabschluss, Lagebericht, Eröffnungsbilanz. Gesetzliche Frist zehn Jahre ab Ende des Kalenderjahres der letzten Eintragung bzw. der Aufstellung. Die Pflicht greift nur bei betrieblicher Verwendung (E13)."@de ;
+    ont:duration "P10Y"^^xsd:duration ; ont:startEvent se:calendar-year-end ;
+    ont:legalBasis "§ 147 Abs. 1 Nr. 1, Abs. 3, 4 AO; § 257 Abs. 1 Nr. 1, Abs. 4, 5 HGB" .
+
+rc:booking-receipt
+    a skos:Concept , ont:RetentionCategory ;
+    skos:inScheme rec:retention-category ; skos:topConceptOf rec:retention-category ;
+    skos:prefLabel "Booking receipt"@en , "Buchungsbeleg"@de ;
+    skos:definition
+        "A document that serves as evidence for a booking in the books."@en ,
+        "Ein Dokument, das als Beleg für eine Buchung in den Büchern dient."@de ;
+    skos:scopeNote
+        "E.g. invoice, credit note, a reminder whose fee is booked. Statutory period of eight years from the end of the calendar year in which the receipt arose (since 2025). Applies to the business usage; privately it usually does not (E13, E29)."@en ,
+        "Z. B. Rechnung, Gutschrift, eine Mahnung, deren Gebühr gebucht wird. Gesetzliche Frist acht Jahre ab Ende des Kalenderjahres der Entstehung (seit 2025). Gilt bei betrieblicher Verwendung, privat meist nicht (E13, E29)."@de ;
+    ont:duration "P8Y"^^xsd:duration ; ont:startEvent se:calendar-year-end ;
+    ont:legalBasis "§ 147 Abs. 1 Nr. 4, Abs. 3, 4 AO; § 257 Abs. 1 Nr. 4, Abs. 4, 5 HGB" .
+
+rc:business-letter
+    a skos:Concept , ont:RetentionCategory ;
+    skos:inScheme rec:retention-category ; skos:topConceptOf rec:retention-category ;
+    skos:prefLabel "Business letter"@en , "Geschäftsbrief"@de ;
+    skos:definition
+        "Received business letters and copies of letters sent."@en ,
+        "Empfangene Handels- und Geschäftsbriefe und Wiedergaben abgesandter Briefe."@de ;
+    skos:scopeNote
+        "E.g. offer, order confirmation, a reminder without booked fee. Statutory period of six years from the end of the calendar year of receipt or dispatch (E29)."@en ,
+        "Z. B. Angebot, Auftragsbestätigung, eine Mahnung ohne gebuchte Gebühr. Gesetzliche Frist sechs Jahre ab Ende des Kalenderjahres des Empfangs bzw. Absendens (E29)."@de ;
+    ont:duration "P6Y"^^xsd:duration ; ont:startEvent se:calendar-year-end ;
+    ont:legalBasis "§ 147 Abs. 1 Nr. 2, 3, Abs. 3, 4 AO; § 257 Abs. 1 Nr. 2, 3, Abs. 4, 5 HGB" .
+
+rc:other-tax-document
+    a skos:Concept , ont:RetentionCategory ;
+    skos:inScheme rec:retention-category ; skos:topConceptOf rec:retention-category ;
+    skos:prefLabel "Other tax-relevant document"@en , "Sonstige steuerlich bedeutsame Unterlage"@de ;
+    skos:definition
+        "Any other document that matters for taxation and falls under no other category."@en ,
+        "Jede sonstige für die Besteuerung bedeutsame Unterlage, die unter keine andere Kategorie fällt."@de ;
+    skos:scopeNote
+        "E.g. papers a tax audit would ask for. Statutory period of six years from the end of the calendar year of arising. The period does not end while an assessment is still open (§ 147 Abs. 3 Satz 5 AO), a further binding under E6."@en ,
+        "Z. B. Unterlagen, die eine Außenprüfung anfordern würde. Gesetzliche Frist sechs Jahre ab Ende des Kalenderjahres der Entstehung. Die Frist läuft nicht ab, solange eine Steuerfestsetzung offen ist (§ 147 Abs. 3 Satz 5 AO), eine weitere Bindung nach E6."@de ;
+    ont:duration "P6Y"^^xsd:duration ; ont:startEvent se:calendar-year-end ;
+    ont:legalBasis "§ 147 Abs. 1 Nr. 5, Abs. 3, 4 AO" .

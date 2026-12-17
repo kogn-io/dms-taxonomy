@@ -6,7 +6,8 @@
 
 # Gemeinsame Facette "Dokumenttyp": was für ein Dokument es ist, unabhängig vom
 # Lebensbereich. Wird von allen Modulen genutzt (privat und geschäftlich).
-# Aufbewahrungsfristen hängen später am Dokumenttyp, nicht am Ordner.
+# Die gesetzliche Aufbewahrungsfrist hängt an der Aufbewahrungskategorie; der Dokumenttyp schlägt nur
+# eine vor (E29), nie der Ordner.
 # Stand: Entwurf.
 
 rec:doctype

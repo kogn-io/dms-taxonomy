@@ -1,0 +1,50 @@
+# dms-taxonomy
+
+## Projekt
+
+Modulare SKOS-Taxonomie für die Dokumentenablage von Privathaushalten und Selbstständigen in
+Deutschland, mit einem generierten Viewer auf GitHub Pages. Unabhängig von einem bestimmten
+Dokumentenmanagementsystem. Entscheidungen mit Begründung: `docs/decisions.md`; offene Fragen
+und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
+
+## Struktur
+
+- `vocab/*.ttl`: die Vokabulare, Turtle, maßgebliche Quelle. Eine Datei je `skos:ConceptScheme`.
+- `tools/build.py`: prüft die Vokabulare und erzeugt `_site/` (Viewer, `data.json`, eine Seite je
+  Konzept unter seinem IRI-Pfad, Kopie der Turtle-Dateien).
+- `site/`: statischer Viewer (HTML, CSS, JavaScript ohne Abhängigkeiten).
+- `.github/workflows/pages.yml`: prüft jeden Push und Pull Request, veröffentlicht `main` per
+  GitHub Actions auf Pages (kein `gh-pages`-Branch).
+
+## Modellierungsregeln
+
+- **Facetten statt eines Baums.** Ein Modulbaum gliedert nur nach Lebensbereich bzw. Funktion.
+  Dokumenttyp, Gegenpartei, Steuerbezug und Status sind eigene Facetten, keine Äste.
+- **Module:** Privathaushalt (für jeden nutzbar), Geschäft-Kern (jede Geschäftstätigkeit),
+  Erweiterungen je Rechtsform, gemeinsame Facetten. Kein Modul setzt eine Selbstständigkeit voraus,
+  der Privathaushalt keine Ehe.
+- **Akteure** (Personen, Haushalte, Unternehmen) sind keine Konzepte der Taxonomie.
+- **Aufbewahrungsfristen** hängen am Dokumenttyp, nicht am Bereich.
+- Jedes Konzept: genau ein `skos:prefLabel` je `@de` und `@en`, `skos:definition` in beiden
+  Sprachen, `skos:scopeNote` mit Beispielen und Abgrenzung, genau ein `skos:inScheme`. Eine
+  inhaltliche Änderung ist erst vollständig, wenn beide Sprachen sie tragen.
+- Top-Konzepte tragen `skos:topConceptOf` und stehen in `skos:hasTopConcept` des Schemas.
+- Deutsche Texte mit echten Umlauten und ß, nicht ae/oe/ue/ss.
+
+## IRIs
+
+- Basis `https://w3id.org/kognio/dms/`; Schema `dms:<modul>`, Konzepte `dms:<modul>/<slug>`.
+- Slugs englisch, klein, mit Bindestrich (`work-income`). Notationen (`P01`) sind
+  Sortierschlüssel, keine Identität.
+- Ein veröffentlichtes Konzept wird nicht umbenannt oder gelöscht, sondern mit `owl:deprecated`
+  und `dcterms:isReplacedBy` stillgelegt.
+
+## Bauen
+
+```sh
+pip install rdflib
+python3 tools/build.py --check-only   # nur prüfen
+python3 tools/build.py                # prüfen und _site/ erzeugen
+```
+
+Neue Prüfregeln gehören in `validate()` in `tools/build.py`, damit sie auch im Workflow greifen.

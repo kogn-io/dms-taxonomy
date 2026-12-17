@@ -53,11 +53,14 @@ größenabhängigen Lizenz).
 
 ## Offene Fragen
 
-- **Versicherungen:** Entwurfsregel „gehört zum abgesicherten Bereich“ (Kranken → Gesundheit,
-  Kfz → Mobilität, Hausrat → Wohnen); unter „Versicherungen“ bleibt der Rest. Alternative: alle
-  Policen unter „Versicherungen“, weil Menschen sie dort suchen.
-- **Zweite Ebene** des privaten Moduls.
-- **Lizenz** der Vokabulare (z. B. CC BY 4.0) und des Codes.
-- **Facetten Steuerbezug und Status/Frist** ausarbeiten.
-- **Geschäft-Kern** und Erweiterung Einzeltätigkeit.
-- **Graph-Ansicht** im Viewer.
+Offene Fragen und geplante Arbeit stehen als Issues im Repository:
+
+- #1 Versicherungen: nach abgesichertem Bereich oder als eigener Bereich
+- #2 Zweite Ebene des Moduls Privathaushalt
+- #3 Lizenz für Vokabulare und Code
+- #4 Facette Steuerbezug mit Crosswalk zu Anlagen und SKR03/04
+- #5 Facette Status und Aufbewahrungsfristen
+- #6 Modul Geschäft-Kern
+- #7 Erweiterung Einzeltätigkeit
+- #8 Graph-Ansicht im Viewer
+- #9 w3id-Weiterleitung beantragen

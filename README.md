@@ -21,7 +21,7 @@ ordnet nur nach Lebensbereich bzw. Funktion; alles andere ist eine eigene Achse.
 | Gegenpartei | Von wem / an wen? | Instanzdaten, keine Taxonomie |
 | Steuerbezug | Für welche Anlage bzw. welches Konto relevant? | geplant |
 | Verwendung | Privat, betrieblich, Vermietung, mit Anteil? | geplant (E13, E19) |
-| Status / Frist | Aktiv, abgeschlossen, aufbewahren bis? | geplant |
+| Status / Frist | Aktiv, abgeschlossen, aufbewahren bis? | geplant (E6, E25) |
 
 Wem ein Dokument gehört (Person, Haushalt, Unternehmen), ist keine Kategorie der Taxonomie. Im
 Ablagebaum steht der Rechtsträger aber ganz oben (E14): Privatperson, Freiberufler und
@@ -44,15 +44,20 @@ Die Module sagen, welche Arten für wen relevant sind, nicht, wo ein Ordner lieg
 
 Über der Ablage entsteht eine zweite Schicht: die Dinge im Leben (Gegenstände, Verhältnisse,
 Pflichten und Ansprüche, Gestaltungsfristen, Vorgänge), an denen Dokumente als Belege hängen.
-Aus dem Ding folgt der Ablageort: Rechtsträger › Bereich › Ding › Verhältnis › Zeit, zum
-Beispiel Haushalt › Mobilität › Auto › Kfz-Versicherung. Die Taxonomie liefert dafür nur die
-Arten; die Dinge selbst legt ein Ablagesystem an.
+Aus dem Ding folgt der Ablageort in fester Reihenfolge: Rechtsträger › Bereich › Ding ›
+Verhältnis › Vorgang › Zeit, zum Beispiel Haushalt › Mobilität › Auto › Kfz-Versicherung. Der
+Bereich folgt aus der Art des Dings, nicht aus Eigentum oder Verwendung; ein vermietetes Haus
+bleibt unter „Wohnen & Immobilien“ (E24). Jede Art sagt, ob sie einen eigenen Ordner bildet und
+welches Merkmal ihn benennt (E23). Aufbewahrungsfristen nennen Dauer und Startereignis (E6,
+E25). Die Taxonomie liefert dafür nur die Arten; die Dinge selbst legt ein Ablagesystem an.
 
 - Skizze: [`docs/entwurf/skizze.html`](docs/entwurf/skizze.html)
 - Test an drei erfundenen Beispielfiguren: [`docs/entwurf/simulation.html`](docs/entwurf/simulation.html)
 - Beide Seiten erzeugt `docs/entwurf/build.sh` (benötigt Graphviz).
+- Geprüfte Vorbilder (xdomea, MoReq2010, RiC-O, PROV-O, DCTERMS, schema.org, E-Rechnung): [`docs/entwurf/vorbilder.md`](docs/entwurf/vorbilder.md)
 
-Noch nicht als Turtle umgesetzt; die Ontologie folgt.
+Noch nicht als Turtle umgesetzt; die Ontologie folgt. Verhältnis, Leistung, Gestaltungsfrist
+und Gegenstand sind Eigenbau, einige Klassen werden mit RiC-O und PROV-O verknüpft.
 
 ## Entscheidungen und offene Fragen
 

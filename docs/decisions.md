@@ -259,4 +259,4 @@ Vorbild ist der Auslöser der Aufbewahrung in MoReq2010 (`docs/entwurf/vorbilder
 ## Offene Fragen
 
 Offene Fragen und geplante Arbeit stehen als
-[Issues im Repository](https://github.com/kogn-io/dms-taxonomy/issues).
+[Issues im Repository](https://github.com/kogn-io/records/issues).

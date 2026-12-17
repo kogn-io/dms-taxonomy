@@ -4,7 +4,7 @@ Modulare SKOS-Taxonomie für die Dokumentenablage von Privathaushalten und Selbs
 Deutschland. Die Taxonomie ist zweisprachig (Deutsch, Englisch) und unabhängig von einem
 bestimmten Dokumentenmanagementsystem.
 
-**Viewer:** https://kogn-io.github.io/dms-taxonomy/
+**Viewer:** https://kogn-io.github.io/records/
 **Basis-IRI:** `https://w3id.org/kognio/records/` (Weiterleitung bei w3id noch nicht beantragt)
 
 > Status: Entwurf im Feldversuch. Bis Version 1.0 können sich IRIs, Notationen und Struktur
@@ -63,7 +63,7 @@ und Gegenstand sind Eigenbau, einige Klassen werden mit RiC-O und PROV-O verknü
 ## Entscheidungen und offene Fragen
 
 Entscheidungen mit Begründung: [`docs/decisions.md`](docs/decisions.md). Offene Fragen und
-geplante Arbeit stehen als [Issues](https://github.com/kogn-io/dms-taxonomy/issues).
+geplante Arbeit stehen als [Issues](https://github.com/kogn-io/records/issues).
 
 ## Bauen und prüfen
 

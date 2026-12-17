@@ -41,7 +41,8 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
 - Basis `https://w3id.org/kognio/dms/`; Schema `dms:<modul>`, Konzepte `dms:<modul>/<slug>`.
 - Slugs englisch, klein, mit Bindestrich (`work-income`). Notationen (`P01`) sind
   Sortierschlüssel, keine Identität.
-- Ein veröffentlichtes Konzept wird nicht umbenannt oder gelöscht, sondern mit `owl:deprecated`
+- Bis Version 1.0 (Feldversuch) dürfen Konzepte umbenannt, verschoben und gelöscht werden.
+  Ab 1.0 wird ein Konzept nicht mehr umbenannt oder gelöscht, sondern mit `owl:deprecated`
   und `dcterms:isReplacedBy` stillgelegt.
 
 ## Bauen

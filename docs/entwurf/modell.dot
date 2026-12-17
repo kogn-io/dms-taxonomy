@@ -6,7 +6,7 @@ digraph modell {
   subgraph cluster_inst {
     label="Schicht 3: Instanzen (legt der Agent an, nie im öffentlichen Repo)"; style="rounded,dashed"; color="#999999"; fontcolor="#777777";
     node [fillcolor="#f0f0f0", color="#999999"];
-    inst [label="unser Auto, Mietvertrag Lindenweg,\nKfz-Versicherung bei X, Kunde K,\nRechnung 2026-014 …"];
+    inst [label="unser Auto, Mietvertrag Lindenweg,\nKfz-Versicherung bei X, Kunde K,\nRechnung 2026-014 …\n(Ordner „Kunde K“ = Verhältnis zum Akteur,\nnicht der Akteur; A9)"];
   }
 
   subgraph cluster_onto {
@@ -14,20 +14,20 @@ digraph modell {
     node [fillcolor="#dff3e6", color="#2e8b57"];
     traeger    [label="Rechtsträger\nnatürliche Person | Gesellschaft\n(Haushalt bündelt Personen)"];
     akteur     [label="Akteur (Gegenseite)\nZoll, Versicherer X, Kunde K …"];
-    gegenstand [label="Gegenstand\nVerwendung: Anteil + Zeitraum"];
-    verh       [label="Verhältnis\nvon … bis"];
+    gegenstand [label="Gegenstand\nVerwendung: Anteil, Zeitraum,\nNutzer, Tätigkeit (A3)"];
+    verh       [label="Verhältnis\nvon … bis, Verwendung\nverschachtelbar (Projekt unter\nRahmenvertrag; A1)"];
     leistung   [label="Leistung\nPflicht ↔ Anspruch\nfällig, Betrag, wiederkehrend"];
     frist      [label="Gestaltungsfrist\nKündigen, Widerrufen,\nEinspruch einlegen bis …"];
     vorgang    [label="Vorgang\nvon … bis"];
-    dok        [label="Dokument\nBelegdatum, Zeitraum,\nAblageort (genau einer),\nAufbewahren bis (abgeleitet)", fillcolor="#dce8f7", color="#3b6ea8"];
+    dok        [label="Dokument\nBelegdatum, Zeitraum,\nAblageort (genau einer), Verwendung,\nAufbewahren bis (abgeleitet)", fillcolor="#dce8f7", color="#3b6ea8"];
   }
 
   subgraph cluster_arten {
     label="Schicht 1: Arten (SKOS, öffentliches Repo)"; style="rounded,dashed"; color="#3b6ea8"; fontcolor="#3b6ea8";
     node [fillcolor="#dce8f7", color="#3b6ea8"];
-    a_bereich [label="Bereich (bestehend)\nWohnen, Mobilität, Kunden …"];
+    a_bereich [label="Bereich (bestehend)\nWohnen, Mobilität, Versicherungen …\nfehlt für Geschäft (#6): Kunden, Lieferanten,\nPersonal, Betriebsstätte, Gesellschaft (A8)"];
     a_doc     [label="Dokumenttyp (bestehend)\nRechnung, Bescheid, Police …"];
-    a_verh    [label="Verhältnisarten\ngegliedert nach Gegenstand: Wohnen, Mobilität,\nAbsicherung, Arbeit, Geld, Kunden …\nMerkmal Rechtsgrund: Vertrag, Mitgliedschaft,\nGesetz, Verwaltungsakt"];
+    a_verh    [label="Verhältnisarten\ngegliedert nach Gegenstand: Wohnen, Mobilität,\nVersicherungen, Arbeit, Geld, Kunden …\nMerkmal Rechtsgrund: Vertrag, Mitgliedschaft,\nGesetz, Verwaltungsakt"];
     a_leist   [label="Leistungsarten\nZahlung, Hauptuntersuchung, Meldung (USt-VA),\nGewährleistung, Erstattung …"];
     a_frist   [label="Fristarten\nKündigung, Widerruf, Einspruch, Widerspruch"];
     a_gegen   [label="Gegenstandsarten\nImmobilie, Fahrzeug, Gerät …"];
@@ -47,21 +47,26 @@ digraph modell {
   inst -> verh [ltail=cluster_inst, lhead=cluster_onto, label="ist Instanz von"];
   verh -> a_verh [ltail=cluster_onto, lhead=cluster_arten, label="jede Instanz: hat Art →"];
 
-  verh -> traeger   [label="Partei"];
-  verh -> akteur    [label="Gegenpartei"];
+  verh -> traeger   [label="Partei\n(auch über zwei Stämme, E18)"];
+  verh -> akteur    [label="Gegenpartei\n(entfällt im selben Stamm,\netwa Ehe; A7)"];
+  verh -> verh      [label="liegt unter (A1)"];
   verh -> gegenstand [label="betrifft / sichert ab"];
   verh -> leistung  [label="begründet"];
   verh -> frist     [label="eröffnet"];
   leistung -> traeger [label="Schuldner oder\nGläubiger"];
   leistung -> akteur  [label="Gegenseite"];
   gegenstand -> traeger [label="gehört"];
+  traeger -> gegenstand [label="nutzt (über Verhältnis:\nMiete, Leasing; A2)", style=dashed];
   gegenstand -> leistung [label="verlangt (HU, Wartung)"];
-  traeger -> leistung [label="Merkmal löst aus\n(USt-VA)", style=dashed];
+  traeger -> verh [label="Merkmal begründet gesetzliches\nVerhältnis (Umsatzsteuer, SV; A4)", style=dashed];
   vorgang -> gegenstand [label="betrifft"];
   vorgang -> leistung  [label="begründet (Erstattung)"];
   dok -> verh [label="begründet / ändert / beendet", color="#2e8b57", fontcolor="#2e8b57"];
   dok -> leistung [label="begründet / erfüllt", color="#3b6ea8", fontcolor="#3b6ea8"];
   dok -> frist [label="löst aus (Bescheid)"];
+  frist -> traeger [label="Berechtigter oder\nVerpflichteter (A6)"];
+  frist -> akteur [label="Gegenseite (A6)"];
+  dok -> traeger [label="begründet / ändert / beendet\nRechtsträger oder Merkmal (A5)"];
   dok -> vorgang [label="betrifft", style=dashed];
   dok -> dok [label="ersetzt / Nachtrag zu /\nAntwort auf"];
 }

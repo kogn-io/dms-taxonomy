@@ -252,14 +252,5 @@ Vorbild ist der Auslöser der Aufbewahrung in MoReq2010 (`docs/entwurf/vorbilder
 
 ## Offene Fragen
 
-Offene Fragen und geplante Arbeit stehen als Issues im Repository:
-
-- #2 Zweite Ebene des Moduls Privathaushalt
-- #3 Lizenz für Vokabulare und Code
-- #4 Facette Steuerbezug mit Crosswalk zu Anlagen und SKR03/04
-- #5 Facette Status und Aufbewahrungsfristen
-- #6 Modul Geschäft-Kern
-- #7 Erweiterung Einzeltätigkeit
-- #8 Graph-Ansicht im Viewer
-- #9 w3id-Weiterleitung beantragen
-- #10 Bekannte Organisationen über eine externe Referenz zuordnen
+Offene Fragen und geplante Arbeit stehen als
+[Issues im Repository](https://github.com/kogn-io/dms-taxonomy/issues).

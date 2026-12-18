@@ -38,9 +38,11 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   Arten (Gegenstands-, Verhältnis-, Termin-, Vorgangsarten, Aufbewahrungskategorien) sind
   SKOS-Konzepte mit einer Klasse der Ontologie als zweitem Typ; ihre Eigenschaften (Ordnerregel,
   Dauer, Startereignis) stehen als Eigenschaften, nicht im Text der `skos:scopeNote`.
-- **Aufbewahrung** reicht bis zum Ende der Frist der Aufbewahrungskategorie seines Dokumenttyps oder der Pflichten und Ansprüche,
-  an denen das Dokument hängt, je nachdem, was später kommt; nie am Bereich (E6). Jede Frist nennt
-  Dauer und Startereignis (E25).
+- **Aufbewahrung** reicht bis zum Ende der Frist der Aufbewahrungskategorie des Belegs oder der
+  Pflichten und Ansprüche, an denen er hängt, je nachdem, was später kommt; nie am Bereich (E6).
+  Dokumenttyp, Verhältnis- und Leistungsart schlagen die Kategorie nur vor; sie hängt am Beleg und
+  ist dort änderbar (E29). Jede Frist nennt Dauer und Startereignis (E25); nur „dauerhaft“ hat
+  keine. Fristende heißt „darf gelöscht werden“, nie automatisches Löschen.
 - Jedes Konzept: genau ein `skos:prefLabel` je `@de` und `@en`, `skos:definition` in beiden
   Sprachen, `skos:scopeNote` mit Beispielen und Abgrenzung, genau ein `skos:inScheme`. Eine
   inhaltliche Änderung ist erst vollständig, wenn beide Sprachen sie tragen.

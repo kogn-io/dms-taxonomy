@@ -30,19 +30,8 @@ use:private
         "Use for the private sphere of a natural person."@en ,
         "Nutzung im privaten Bereich einer natürlichen Person."@de ;
     skos:scopeNote
-        "E.g. a car used for private trips, a flat for the household's own needs. Own residential use is a narrower usage."@en ,
-        "Z. B. ein Auto für Privatfahrten, eine Wohnung für den Eigenbedarf. Die Nutzung zu eigenen Wohnzwecken ist eine engere Verwendung."@de .
-
-use:own-residence
-    a skos:Concept ;
-    skos:inScheme rec:usage ; skos:broader use:private ;
-    skos:prefLabel "Own residential use"@en , "Eigene Wohnzwecke"@de ;
-    skos:definition
-        "Use of a dwelling by the owner as their own home."@en ,
-        "Nutzung einer Wohnung durch die Eigentümerin oder den Eigentümer als eigenes Zuhause."@de ;
-    skos:scopeNote
-        "E.g. owner-occupied house or flat, including a second home used for own residential purposes. Lets the holding period under § 23 EStG lapse for land if it applies throughout or in the year of sale and the two preceding years. Not: let or business-used parts."@en ,
-        "Z. B. selbst bewohntes Haus oder Eigentumswohnung, auch eine Zweitwohnung zu eigenen Wohnzwecken. Lässt die Haltefrist nach § 23 EStG bei Grundstücken entfallen, wenn sie durchgehend oder im Jahr der Veräußerung und den beiden Vorjahren vorliegt. Nicht: vermietete oder betrieblich genutzte Teile."@de .
+        "E.g. a car used for private trips, a flat for the household's own needs."@en ,
+        "Z. B. ein Auto für Privatfahrten, eine Wohnung für den Eigenbedarf."@de .
 
 use:business
     a skos:Concept ;
@@ -63,5 +52,5 @@ use:letting
         "Use by letting or leasing to a third party."@en ,
         "Nutzung durch Vermietung oder Verpachtung an Dritte."@de ;
     skos:scopeNote
-        "E.g. a let flat or garage. Relevant for the income from letting and leasing (Anlage V). Not: a lodger in the own home if the usage stays own residential."@en ,
-        "Z. B. eine vermietete Wohnung oder Garage. Maßgeblich für die Einkünfte aus Vermietung und Verpachtung (Anlage V). Nicht: eine Untermieterin in der eigenen Wohnung, solange die Verwendung eigene Wohnzwecke bleibt."@de .
+        "E.g. a let flat or garage. Relevant for the income from letting and leasing (Anlage V). Not: a lodger in the own home if the usage stays private."@en ,
+        "Z. B. eine vermietete Wohnung oder Garage. Maßgeblich für die Einkünfte aus Vermietung und Verpachtung (Anlage V). Nicht: eine Untermieterin in der eigenen Wohnung, solange die Verwendung privat bleibt."@de .

@@ -5,14 +5,13 @@
 @prefix dcterms: <http://purl.org/dc/terms/> .
 @prefix prov:    <http://www.w3.org/ns/prov#> .
 @prefix rico:    <https://www.ica.org/standards/RiC/ontology#> .
-@prefix schema:  <https://schema.org/> .
 @prefix rec:     <https://w3id.org/kognio/records/> .
 @prefix ont:     <https://w3id.org/kognio/records/ontology#> .
 
 # Verknüpfung der Ontologie mit RiC-O 1.1, PROV-O und DCTERMS (E30, docs/entwurf/vorbilder.md).
 # Die Ontologie selbst bleibt frei von diesen Namensräumen; hier steht nur, was sie verbindet.
-# Klassen: rdfs:subClassOf. Eigenschaften: rdfs:subPropertyOf, wo die Bedeutung deckt (DCTERMS,
-# PROV-O), sonst skos:closeMatch. Kein Bezug: Gegenstand, Verhältnis, Leistung, Gestaltungsfrist,
+# Nur rdfs:subClassOf für Klassen und rdfs:subPropertyOf für Eigenschaften, wo die Bedeutung deckt
+# (DCTERMS, PROV-O). Kein Bezug: Gegenstand, Verhältnis, Termin, Leistung, Gestaltungsfrist,
 # Stichtag, Verwendungszuordnung (Eigenbau). „begründet“ ist bewusst nicht prov:wasGeneratedBy:
 # PROV beschreibt Herkunft, nicht Rechtswirkung.
 # Anlage zu ist bewusst nicht dcterms:isPartOf: die Anlage bleibt an ihrem eigenen Ort (E15).
@@ -37,11 +36,8 @@ ont:Actor           rdfs:subClassOf rico:Agent , prov:Agent .
 ont:LegalEntity     rdfs:subClassOf rico:Agent .
 ont:Record          rdfs:subClassOf rico:Record .
 ont:Proceeding      rdfs:subClassOf rico:Activity , prov:Activity .
-ont:DatedEvent      rdfs:subClassOf rico:Event .
 
 # --- Eigenschaften ---
-ont:ownedBy         skos:closeMatch rico:hasOrHadOwner .
-ont:concernsItem    skos:closeMatch rico:affectsOrAffected .
 ont:replaces        rdfs:subPropertyOf dcterms:replaces , prov:wasRevisionOf .
 ont:attachmentOf    rdfs:subPropertyOf dcterms:relation .
 ont:repliesTo       rdfs:subPropertyOf dcterms:references .
@@ -50,4 +46,3 @@ ont:supplements     rdfs:subPropertyOf dcterms:relation .
 ont:copyOf          rdfs:subPropertyOf dcterms:relation .
 ont:documentDate    rdfs:subPropertyOf dcterms:issued .
 ont:documentType    rdfs:subPropertyOf dcterms:type .
-ont:dueDate         skos:closeMatch schema:paymentDueDate .

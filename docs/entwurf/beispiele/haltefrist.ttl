@@ -1,4 +1,3 @@
-@prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
@@ -6,31 +5,23 @@
 @prefix rec:     <https://w3id.org/kognio/records/> .
 @prefix ont:     <https://w3id.org/kognio/records/ontology#> .
 @prefix prv:     <https://w3id.org/kognio/records/private/> .
-@prefix dt:      <https://w3id.org/kognio/records/doctype/> .
 @prefix use:     <https://w3id.org/kognio/records/usage/> .
 @prefix se:      <https://w3id.org/kognio/records/start-event/> .
-@prefix lg:      <https://w3id.org/kognio/records/legal-ground/> .
-@prefix rc:      <https://w3id.org/kognio/records/retention-category/> .
 @prefix ex:      <https://example.org/records/haltefrist/> .
 
-# Beispiel zum Stichtag (E26): Haltefrist nach § 23 EStG. Erfundene Daten.
-# (Die Ausnahme ist nur als Merker abgebildet, E31: Zeitbedingung und Mischnutzung prüft das Ablagesystem.)
-# Rechtsangaben geprüft am Gesetzestext (https://www.gesetze-im-internet.de/estg/__23.html, Abruf 2026-12-17):
-#  - Grundstücke: Veräußerung innerhalb von zehn Jahren nach der Anschaffung (Abs. 1 Satz 1 Nr. 1).
-#    Ausgenommen sind Wirtschaftsgüter, die ausschließlich zu eigenen Wohnzwecken genutzt wurden oder im
-#    Jahr der Veräußerung und den beiden Vorjahren zu eigenen Wohnzwecken.
-#  - Andere Wirtschaftsgüter: ein Jahr (Abs. 1 Satz 1 Nr. 2); Gegenstände des täglichen Gebrauchs sind
-#    ausgenommen; erzielt das Wirtschaftsgut in mindestens einem Kalenderjahr Einkünfte aus der Nutzung,
-#    verlängert sich die Frist auf zehn Jahre. Beides ist hier nicht abgebildet [Annahme]: die Art kennt
-#    nur die Grundfrist; Ausnahme und Verlängerung entscheidet das Ablagesystem je Fall.
-# Nicht geprüft: Zeitpunkt der Anschaffung im Einzelfall (Kaufvertrag oder Übergang), Fristberechnung nach BGB.
+# Beispiel zum Stichtag (E26): Haltefrist für Grundstücke nach § 23 Abs. 1 Satz 1 Nr. 1 EStG
+# (zehn Jahre ab Anschaffung; Gesetzestext https://www.gesetze-im-internet.de/estg/__23.html,
+# Abruf 2026-12-17). Erfundene Daten.
+# Die Art trägt nur die Regelfrist. Ob sie im Einzelfall entfällt (Eigennutzung, § 23 Abs. 1 Satz 1
+# Nr. 1) oder abweicht (zehn Jahre bei Einkünften aus der Nutzung, Nr. 2; Gegenstände des
+# täglichen Gebrauchs), vermerkt ein Mensch am Einzelfall; das Vokabular modelliert es nicht.
 
 ex:kinds
     a skos:ConceptScheme ;
     skos:prefLabel "Holding period example kinds"@en , "Beispielarten Haltefrist"@de ;
     skos:definition "Kinds used by the holding period example."@en , "Arten des Beispiels Haltefrist."@de ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    skos:hasTopConcept ex:plot , ex:valuable , ex:holding-plot , ex:holding-valuable .
+    skos:hasTopConcept ex:plot , ex:holding-plot .
 
 ex:plot
     a skos:Concept , ont:ItemKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
@@ -40,15 +31,6 @@ ex:plot
     ont:folderArea prv:housing ;
     ont:folderNameFeature "Straße und Ort"@de , "street and town"@en .
 
-ex:valuable
-    a skos:Concept , ont:ItemKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
-    skos:prefLabel "Valuable held as investment"@en , "Sachwert als Geldanlage"@de ;
-    skos:definition "A tangible asset held as an investment, such as a gold bar or a painting."@en ,
-        "Ein Sachwert, der als Geldanlage gehalten wird, etwa ein Goldbarren oder ein Gemälde."@de ;
-    ont:hasOwnFolder true ;
-    ont:folderArea prv:possessions ;
-    ont:folderNameFeature "Bezeichnung des Gegenstands"@de , "name of the object"@en .
-
 ex:holding-plot
     a skos:Concept , ont:KeyDateKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
     skos:prefLabel "Holding period (plot of land)"@en , "Haltefrist (Grundstück)"@de ;
@@ -57,31 +39,21 @@ ex:holding-plot
     ont:appliesTo ex:plot ;
     ont:duration "P10Y"^^xsd:duration ;
     ont:startEvent se:acquisition ;
-    ont:waivedByUsage use:own-residence ;
     ont:legalBasis "§ 23 Abs. 1 Satz 1 Nr. 1 EStG" .
 
-ex:holding-valuable
-    a skos:Concept , ont:KeyDateKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
-    skos:prefLabel "Holding period (other asset)"@en , "Haltefrist (anderes Wirtschaftsgut)"@de ;
-    skos:definition "One year from acquisition, after which a sale is free of tax."@en ,
-        "Ein Jahr ab der Anschaffung, danach ist ein Verkauf steuerfrei."@de ;
-    ont:appliesTo ex:valuable ;
-    ont:duration "P1Y"^^xsd:duration ;
-    ont:startEvent se:acquisition ;
-    ont:legalBasis "§ 23 Abs. 1 Satz 1 Nr. 2 EStG" .
-
-# Gekauft am 15.03.2020, ab 16.03.2030 steuerfrei (E26). Die Eigennutzung lässt den Stichtag entfallen.
+# Gekauft am 15.03.2020, Regelfrist bis 15.03.2030 (steuerfrei ab dem 16.03.2030, E26).
 ex:erika a ont:LegalEntity ; rdfs:label "Erika Mustermann" .
 
 ex:haus-lindenweg
     a ont:Item ; ont:kind ex:plot ; rdfs:label "Lindenweg 3, Musterstadt" ;
     ont:ownedBy ex:erika ;
-    ont:hasUsage [ a ont:UsageAssignment ; ont:usage use:own-residence ; ont:share 1 ; ont:validFrom "2020-06-01"^^xsd:date ] ;
+    ont:hasUsage [ a ont:UsageAssignment ; ont:usage use:private ; ont:share 1 ; ont:validFrom "2020-06-01"^^xsd:date ] ;
     ont:term ex:haltefrist-lindenweg .
 ex:haltefrist-lindenweg
-    a ont:KeyDate ; ont:kind ex:holding-plot ; ont:startDate "2020-03-15"^^xsd:date .
+    a ont:KeyDate ; ont:kind ex:holding-plot ; ont:startDate "2020-03-15"^^xsd:date ;
+    rdfs:comment "Selbst bewohnt: entfällt voraussichtlich; vermerkt von einem Menschen, nicht vom Vokabular." .
 
-# Vermietet: die Haltefrist gilt, Verkauf ab 16.03.2030 steuerfrei.
+# Vermietet: die Regelfrist gilt.
 ex:haus-ringstr
     a ont:Item ; ont:kind ex:plot ; rdfs:label "Ringstraße 7, Musterstadt" ;
     ont:ownedBy ex:erika ;

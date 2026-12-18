@@ -55,5 +55,5 @@ biz:business-equipment
         "Records of commercial machines and installations, by their design, not by their use."@en ,
         "Belege zu gewerblichen Maschinen und Anlagen, bestimmt nach ihrer Bauart, nicht nach ihrer Nutzung."@de ;
     skos:scopeNote
-        "E.g. kiln, printing press, CNC machine with purchase, maintenance and inspection reports. Not: vehicles (Mobility), premises (Housing & Property, also a rented studio), laptops and phones (Possessions & Purchases); mixed or business use is the usage facet (E13, E24)."@en ,
-        "Z. B. Brennofen, Druckmaschine, CNC-Fräse mit Kauf, Wartung und Prüfprotokollen. Nicht: Fahrzeuge (Mobilität), Räume (Wohnen & Immobilien, auch ein gemietetes Atelier), Laptop und Handy (Besitz & Anschaffungen); gemischte oder betriebliche Nutzung ist die Facette Verwendung (E13, E24)."@de .
+        "E.g. industrial kiln, printing press, CNC machine with purchase, maintenance and inspection reports. Not: vehicles (Mobility), premises (Housing & Property, also a rented studio), laptops and phones (Possessions & Purchases); mixed or business use is the usage facet (E13, E24)."@en ,
+        "Z. B. Industrie-Brennofen, Druckmaschine, CNC-Fräse mit Kauf, Wartung und Prüfprotokollen. Nicht: Fahrzeuge (Mobilität), Räume (Wohnen & Immobilien, auch ein gemietetes Atelier), Laptop und Handy (Besitz & Anschaffungen); gemischte oder betriebliche Nutzung ist die Facette Verwendung (E13, E24)."@de .

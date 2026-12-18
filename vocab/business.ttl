@@ -43,8 +43,8 @@ biz:suppliers
         "Records of lasting supply relationships for the business."@en ,
         "Belege laufender Lieferverhältnisse für die Geschäftstätigkeit."@de ;
     skos:scopeNote
-        "E.g. supply contract, price lists, invoices of a timber merchant who delivers monthly, software or service subscriptions bought for the business. Single purchases go into the receipt stack (E17). Utilities, rent and insurance stay with the thing they concern (E11, E21)."@en ,
-        "Z. B. Liefervertrag, Preislisten, Rechnungen eines Holzhandels, der monatlich liefert, Software- oder Dienstleistungsabos für den Betrieb. Einzelkäufe gehen in den Belegstapel (E17). Versorgung, Miete und Versicherungen bleiben bei dem Ding, das sie betreffen (E11, E21)."@de .
+        "E.g. supply contract, price lists, invoices of a timber merchant who delivers monthly, a regular subcontractor: only material and outsourced work. Software and online subscriptions lie under Communication & Media. Single purchases go into the receipt stack (E17). Utilities, rent and insurance stay with the thing they concern (E11, E21)."@en ,
+        "Z. B. Liefervertrag, Preislisten, Rechnungen eines Holzhandels, der monatlich liefert, eines festen Subunternehmers: nur Material und Fremdleistungen. Software- und Online-Abos liegen unter Kommunikation & Medien. Einzelkäufe gehen in den Belegstapel (E17). Versorgung, Miete und Versicherungen bleiben bei dem Ding, das sie betreffen (E11, E21)."@de .
 
 biz:business-equipment
     a skos:Concept ;
@@ -52,8 +52,8 @@ biz:business-equipment
     skos:notation "G03" ;
     skos:prefLabel "Business Equipment"@en , "Betriebsausstattung"@de ;
     skos:definition
-        "Records of machines and equipment that only a business uses and that do not lie with an area of their kind."@en ,
-        "Belege zu Maschinen und Ausstattung, die nur ein Betrieb nutzt und die nicht ohnehin im Bereich ihrer Art liegen."@de ;
+        "Records of commercial machines and installations, by their design, not by their use."@en ,
+        "Belege zu gewerblichen Maschinen und Anlagen, bestimmt nach ihrer Bauart, nicht nach ihrer Nutzung."@de ;
     skos:scopeNote
         "E.g. kiln, printing press, CNC machine with purchase, maintenance and inspection reports. Not: vehicles (Mobility), premises (Housing & Property, also a rented studio), laptops and phones (Possessions & Purchases); mixed or business use is the usage facet (E13, E24)."@en ,
         "Z. B. Brennofen, Druckmaschine, CNC-Fräse mit Kauf, Wartung und Prüfprotokollen. Nicht: Fahrzeuge (Mobilität), Räume (Wohnen & Immobilien, auch ein gemietetes Atelier), Laptop und Handy (Besitz & Anschaffungen); gemischte oder betriebliche Nutzung ist die Facette Verwendung (E13, E24)."@de .

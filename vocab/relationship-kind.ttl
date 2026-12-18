@@ -385,7 +385,7 @@ rk:advance-directive
     skos:definition "A disposition for incapacity or death."@en , "Eine Verfügung für Handlungsunfähigkeit oder Tod."@de ;
     skos:scopeNote "E.g. lasting power of attorney, living will, will. No folder of its own; the records lie directly in Retirement Provision & Estate and are suggested for permanent retention."@en ,
         "Z. B. Vorsorgevollmacht, Patientenverfügung, Testament. Kein eigener Ordner; die Belege liegen direkt unter Vorsorge & Nachlass und werden zur dauerhaften Aufbewahrung vorgeschlagen."@de ;
-    ont:ground lg:contract ; ont:folderArea prv:provision-estate ; ont:hasOwnFolder false ;
+    ont:ground lg:unilateral-declaration ; ont:folderArea prv:provision-estate ; ont:hasOwnFolder false ;
     ont:suggestedRetentionCategory rc:permanent .
 
 
@@ -494,10 +494,10 @@ rk:internet-contract
 rk:media-subscription
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
     skos:prefLabel "Media subscription"@en , "Medienabo"@de ;
-    skos:definition "A subscription for streaming, newspapers or online services."@en ,
-        "Ein Abonnement für Streaming, Zeitungen oder Online-Dienste."@de ;
-    skos:scopeNote "E.g. streaming, newspaper, cloud storage: confirmations, cancellation. No folder of its own; the records lie directly in Communication & Media. The broadcasting fee also lies there."@en ,
-        "Z. B. Streaming, Zeitung, Cloud-Speicher: Bestätigungen, Kündigung. Kein eigener Ordner; die Belege liegen direkt unter Kommunikation & Medien. Dort liegt auch der Rundfunkbeitrag."@de ;
+    skos:definition "A subscription for streaming, newspapers, software or online services."@en ,
+        "Ein Abonnement für Streaming, Zeitungen, Software oder Online-Dienste."@de ;
+    skos:scopeNote "E.g. streaming, newspaper, cloud storage, office or design software: confirmations, cancellation. Also when used for a business; the usage facet says so (E24, E34). No folder of its own; the records lie directly in Communication & Media. The broadcasting fee also lies there."@en ,
+        "Z. B. Streaming, Zeitung, Cloud-Speicher, Büro- oder Grafiksoftware: Bestätigungen, Kündigung. Auch bei betrieblicher Nutzung; das sagt die Facette Verwendung (E24, E34). Kein eigener Ordner; die Belege liegen direkt unter Kommunikation & Medien. Dort liegt auch der Rundfunkbeitrag."@de ;
     ont:ground lg:contract ; ont:folderArea prv:communication-media ; ont:hasOwnFolder false .
 
 
@@ -556,7 +556,7 @@ rk:self-employment
         "Die Anmeldung eines Gewerbes oder einer freiberuflichen Tätigkeit einer natürlichen Person bei den Behörden."@de ;
     skos:scopeNote "E.g. trade registration, tax registration questionnaire, professional licence, deregistration. Only the registration has this folder; the business transactions of the activity lie with their things, and the activity itself is a value of the usage facet (E19). Not: small business declaration (VAT)."@en ,
         "Z. B. Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung, Zulassung, Abmeldung. Nur die Anmeldung hat diesen Ordner; die Geschäftsvorfälle der Tätigkeit liegen bei ihren Dingen, und die Tätigkeit selbst ist ein Wert der Facette Verwendung (E19). Nicht: Kleinunternehmer-Erklärung (Umsatzsteuer)."@de ;
-    ont:ground lg:administrative-act ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
+    ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
     ont:folderNameFeature "Bezeichnung der Tätigkeit"@de , "name of the activity"@en .
 
 rk:chamber-membership
@@ -584,8 +584,8 @@ rk:occupational-accident-insurance
     skos:prefLabel "Statutory accident insurance (Berufsgenossenschaft)"@en , "Berufsgenossenschaft"@de ;
     skos:definition "Membership of a business in the statutory accident insurance institution of its sector."@en ,
         "Die Mitgliedschaft einer Geschäftstätigkeit bei der Berufsgenossenschaft ihrer Branche."@de ;
-    skos:scopeNote "E.g. registration, contribution notice, entrepreneur's insurance. Without employees it lies under Work & Income (E21, E34)."@en ,
-        "Z. B. Anmeldung, Beitragsbescheid, Unternehmerversicherung. Ohne Beschäftigte liegt sie unter Arbeit & Einkommen (E21, E34)."@de ;
+    skos:scopeNote "E.g. registration, contribution notice, entrepreneur's insurance. As statutory social insurance of the working life it lies under Work & Income like the artists' social insurance, not under Insurance (E21, E34)."@en ,
+        "Z. B. Anmeldung, Beitragsbescheid, Unternehmerversicherung. Als gesetzliche Sozialversicherung des Erwerbslebens liegt sie wie die Künstlersozialkasse unter Arbeit & Einkommen, nicht unter Versicherungen (E21, E34)."@de ;
     ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
     ont:folderNameFeature "Berufsgenossenschaft"@de , "institution"@en .
 
@@ -602,10 +602,10 @@ rk:client-relationship
 rk:supply-relationship
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
     skos:prefLabel "Supply relationship"@en , "Lieferverhältnis"@de ;
-    skos:definition "A lasting relationship with a supplier of goods or services for the business."@en ,
-        "Ein laufendes Verhältnis zu einem Lieferanten von Waren oder Leistungen für den Betrieb."@de ;
-    skos:scopeNote "E.g. supply contract, price list, invoices, software subscription for the business (E17)."@en ,
-        "Z. B. Liefervertrag, Preisliste, Rechnungen, Software-Abo für den Betrieb (E17)."@de ;
+    skos:definition "A lasting relationship with a supplier of material or outsourced work for the business."@en ,
+        "Ein laufendes Verhältnis zu einem Lieferanten von Material oder Fremdleistungen für den Betrieb."@de ;
+    skos:scopeNote "E.g. supply contract, price list, invoices of a clay supplier or a regular subcontractor (E17). Not: software and online subscriptions (Media subscription)."@en ,
+        "Z. B. Liefervertrag, Preisliste, Rechnungen eines Tonlieferanten oder eines festen Subunternehmers (E17). Nicht: Software- und Online-Abos (Medienabo)."@de ;
     ont:ground lg:contract ; ont:folderArea biz:suppliers ; ont:hasOwnFolder true ;
     ont:folderNameFeature "Lieferant"@de , "supplier"@en .
 

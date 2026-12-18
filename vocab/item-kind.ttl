@@ -101,11 +101,11 @@ ik:business-machine
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
     skos:prefLabel "Business machine"@en , "Betriebsmaschine"@de ;
     skos:definition
-        "A machine or installation used for a business that does not lie with an area of its kind."@en ,
-        "Eine Maschine oder Anlage für eine Geschäftstätigkeit, die nicht ohnehin im Bereich ihrer Art liegt."@de ;
+        "A machine or installation built for commercial use, whoever uses it and for what."@en ,
+        "Eine Maschine oder Anlage gewerblicher Bauart, gleich wer sie wofür nutzt."@de ;
     skos:scopeNote
-        "E.g. kiln, printing press, CNC machine. Records: purchase receipt, maintenance contract, inspection reports. Not: vehicles, premises, laptops (they lie with their kind, E24)."@en ,
-        "Z. B. Brennofen, Druckmaschine, CNC-Fräse. Belege: Kaufbeleg, Wartungsvertrag, Prüfprotokolle. Nicht: Fahrzeuge, Räume, Laptops (sie liegen bei ihrer Art, E24)."@de ;
+        "E.g. industrial kiln, printing press, CNC machine. Records: purchase receipt, maintenance contract, inspection reports. The kind follows the design, not the use (E24): a hobby kiln stays an appliance under Possessions & Purchases, also after a trade registration. Not: vehicles, premises, laptops (they lie with their kind)."@en ,
+        "Z. B. Industrie-Brennofen, Druckmaschine, CNC-Fräse. Belege: Kaufbeleg, Wartungsvertrag, Prüfprotokolle. Die Art folgt der Bauart, nicht der Nutzung (E24): Ein Hobby-Brennofen bleibt ein Gerät unter Besitz & Anschaffungen, auch nach einer Gewerbeanmeldung. Nicht: Fahrzeuge, Räume, Laptops (sie liegen bei ihrer Art)."@de ;
     ont:hasOwnFolder true ;
     ont:folderArea biz:business-equipment ;
     ont:folderNameFeature "Bezeichnung und Modell"@de , "designation and model"@en .

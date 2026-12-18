@@ -24,6 +24,7 @@ Checks (build fails on any error):
   - domains and ranges are stated only in vocab/ontology.ttl; vocab/alignment.ttl holds only
     rdfs:subClassOf and rdfs:subPropertyOf
   - instances (only in docs/entwurf/beispiele/) match their kind
+  - a household is never party, counterparty, entitled, obligated or owner; a person has one household (E32)
 """
 import html
 import json
@@ -207,6 +208,15 @@ def validate_ontology(g):
             if not domains[p] & type_closure(s_):
                 errors.append(f"{local(str(s_))}: ont:{term_name(p)} is used on a subject that is no "
                               f"{' / '.join(term_name(m) for m in sorted(domains[p]))}")
+    # A household is an actor but never a party: its members are (E32). A person has one household.
+    for h in sorted(g.subjects(RDF.type, ONT.Household), key=str):
+        for p in (ONT.party, ONT.counterparty, ONT.entitled, ONT.obligated, ONT.ownedBy):
+            for s_ in sorted(g.subjects(p, h), key=str):
+                errors.append(f"{local(str(s_))}: ont:{term_name(p)} names household {local(str(h))}; "
+                              f"name its members instead (E32)")
+    for s_ in sorted(set(g.subjects(ONT.memberOfHousehold, None)), key=str):
+        if len(set(g.objects(s_, ONT.memberOfHousehold))) > 1:
+            errors.append(f"{local(str(s_))}: belongs to more than one household (E32)")
     for c in sorted(g.subjects(RDF.type, SKOS.Concept)):
         kinds = [k for k in KIND_CLASSES if (c, RDF.type, k) in g]
         if len(kinds) > 1:

@@ -18,8 +18,11 @@ Checks (build fails on any error):
   - every ont: property is used only on subjects typed with a class of its rdfs:domain; a concept
     carries at most one kind class
   - item and relationship kinds carry the folder properties (E23), formative deadline kinds, key
-    date kinds and retention categories carry duration with start event, recurring performance
-    kinds cycle with start event (E25), values come from the right vocabulary
+    date kinds and retention categories (except rc:permanent) carry duration with start event,
+    performance kinds cycle and/or duration with start event (E25), values come from the right
+    vocabulary
+  - domains and ranges are stated only in vocab/ontology.ttl; vocab/alignment.ttl holds only
+    rdfs:subClassOf and rdfs:subPropertyOf
   - instances (only in docs/entwurf/beispiele/) match their kind
 """
 import html
@@ -89,6 +92,12 @@ def load():
             if kind == "ontology" and slug not in RESERVED_SLUGS:
                 errors.append(f"{f.name}: ontology slug must be ontology or alignment")
             target[iri] = f.name
+        if f.stem == "alignment":
+            heads = set(part.subjects(RDF.type, OWL.Ontology))
+            for s_, p_, o_ in part:
+                if s_ not in heads and p_ not in (RDFS.subClassOf, RDFS.subPropertyOf):
+                    errors.append(f"{f.name}: only rdfs:subClassOf and rdfs:subPropertyOf allowed, "
+                                  f"not {local(str(s_))} {p_.n3(part.namespace_manager)}")
         g += part
     return g, scheme_files, ontology_files, errors
 
@@ -166,8 +175,15 @@ def validate_ontology(g):
                     for m in class_members(g, v):
                         if m not in allowed:
                             errors.append(f"{name}: {p.split('#')[-1]} contains unknown {m}")
+    # Domains and ranges come only from vocab/ontology.ttl: another file must not add or widen them.
+    ontology_file = VOCAB / "ontology.ttl"
+    og = Graph().parse(ontology_file, format="turtle") if ontology_file.exists() else Graph()
+    for t in sorted(terms):
+        for p in (RDFS.domain, RDFS.range):
+            if len(set(g.objects(t, p))) > len(set(og.objects(t, p))):
+                errors.append(f"ont:{term_name(t)}: {p.split('#')[-1]} may only be stated in vocab/ontology.ttl")
     # Kinds are SKOS concepts.
-    for cls in KIND_CLASS.values():
+    for cls in KIND_CLASSES:
         for c in g.subjects(RDF.type, cls):
             if (c, RDF.type, SKOS.Concept) not in g:
                 errors.append(f"{local(str(c))}: a {cls.split('#')[-1]} must also be a skos:Concept")
@@ -244,18 +260,25 @@ def validate_ontology(g):
             if count(c, ONT.appliesTo) + count(c, ONT.folderArea) != 1:
                 errors.append(f"{name}: relationship kind with own folder needs exactly one of "
                               "ont:appliesTo and ont:folderArea")
-        elif count(c, ONT.folderNameFeature):
-            errors.append(f"{name}: relationship kind without own folder must not state a naming feature")
+        elif count(c, ONT.folderNameFeature) or count(c, ONT.folderArea):
+            errors.append(f"{name}: relationship kind without own folder must not state folder area or naming feature")
         check_area(c, name)
-    # Durations, cycles and start events (E25, E26, E29): duration or cycle and start event come together;
-    # only a retention category and a performance kind may have neither (permanent, one-off).
+    # Durations, cycles and start events (E25, E26, E29): a deadline (duration) always has a start event; a
+    # performance kind may state a cycle, a deadline or both; only a one-off performance kind and rc:permanent
+    # (with its narrower concepts) may state none.
     term_kinds = {ONT.FormativeDeadlineKind, ONT.KeyDateKind}
     spans = (ONT.duration, ONT.cycle)
     for c in {x for p in spans + (ONT.startEvent,) for x in g.subjects(p, None)}:
         name = local(str(c))
-        if sum(count(c, p) for p in spans) != 1 or count(c, ONT.startEvent) != 1:
-            errors.append(f"{name}: needs exactly one ont:duration (ont:cycle for a performance kind) "
-                          "and exactly one ont:startEvent (E25)")
+        n_dur, n_cyc, n_ev = count(c, ONT.duration), count(c, ONT.cycle), count(c, ONT.startEvent)
+        perf = (c, RDF.type, ONT.PerformanceKind) in g
+        if max(n_dur, n_cyc, n_ev) > 1:
+            errors.append(f"{name}: at most one each of ont:duration, ont:cycle and ont:startEvent (E25)")
+        elif n_ev and not (n_dur or n_cyc):
+            errors.append(f"{name}: has ont:startEvent but no ont:duration"
+                          + (" or ont:cycle" if perf else "") + " (E25)")
+        elif (n_dur or n_cyc) and not n_ev:
+            errors.append(f"{name}: has {'ont:duration' if n_dur else 'ont:cycle'} but no ont:startEvent (E25)")
         for p in spans:
             for d in g.objects(c, p):
                 if not (isinstance(d, Literal) and d.datatype == XSD.duration and DURATION.match(str(d))
@@ -271,16 +294,38 @@ def validate_ontology(g):
     for c, o in g.subject_objects(ONT.appliesTo):
         if (o, RDF.type, ONT.ItemKind) not in g:
             errors.append(f"{local(str(c))}: ont:appliesTo must point to an item kind, not {local(str(o))}")
+        elif (c, RDF.type, ONT.RelationshipKind) in g and (c, ONT.hasOwnFolder, Literal(True)) in g \
+                and (o, ONT.hasOwnFolder, Literal(True)) not in g:
+            errors.append(f"{local(str(c))}: ont:appliesTo of a relationship kind with own folder must point to "
+                          f"an item kind with own folder, {local(str(o))} has none")
     for c in sorted(g.subjects(RDF.type, ONT.RetentionCategory)):
         name = local(str(c))
         if not in_scheme(c, "retention-category"):
             errors.append(f"{name}: retention category must be in rec:retention-category")
-        # Duration and start event come together (checked above); neither means "keep permanently".
+        # Duration and start event come together (checked above); neither means "keep permanently",
+        # which only rc:permanent and its narrower concepts may state.
+        ancestors, stack = {c}, [c]
+        while stack:
+            x = stack.pop()
+            for y in set(g.objects(x, SKOS.broader)) | set(g.subjects(SKOS.narrower, x)):
+                if y not in ancestors:
+                    ancestors.add(y)
+                    stack.append(y)
+        permanent = URIRef(BASE + "retention-category/permanent") in ancestors
+        if permanent and (count(c, ONT.duration) or count(c, ONT.startEvent)):
+            errors.append(f"{name}: rc:permanent and its narrower concepts state neither duration nor start event")
+        if not permanent and not count(c, ONT.duration):
+            errors.append(f"{name}: retention category needs ont:duration and ont:startEvent; only rc:permanent "
+                          "and its narrower concepts may state neither")
         if count(c, ONT.legalBasis) > 1:
             errors.append(f"{name}: retention category has at most one ont:legalBasis")
     for c in g.subjects(SKOS.inScheme, URIRef(BASE + "retention-category")):
         if (c, RDF.type, ONT.RetentionCategory) not in g:
             errors.append(f"{local(str(c))}: concept of rec:retention-category must be an ont:RetentionCategory")
+    for c in g.subjects(ONT.suggestedRetentionCategory, None):
+        if not ({ONT.RelationshipKind, ONT.PerformanceKind} & set(g.objects(c, RDF.type)) or in_scheme(c, "doctype")):
+            errors.append(f"{local(str(c))}: ont:suggestedRetentionCategory only on a document type, "
+                          "relationship kind or performance kind")
     for c, o in list(g.subject_objects(ONT.suggestedRetentionCategory)) + list(g.subject_objects(ONT.retentionCategory)):
         if (o, RDF.type, ONT.RetentionCategory) not in g:
             errors.append(f"{local(str(c))}: retention category link must point to an ont:RetentionCategory")

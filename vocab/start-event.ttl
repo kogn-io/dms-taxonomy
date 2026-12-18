@@ -26,8 +26,8 @@ se:document-date
     skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
     skos:prefLabel "Document date"@en , "Belegdatum"@de ;
     skos:definition
-        "The date printed on the document."@en ,
-        "Das Ausstellungsdatum auf dem Dokument."@de ;
+        "The date printed on the record."@en ,
+        "Das Ausstellungsdatum auf dem Beleg."@de ;
     skos:scopeNote
         "E.g. invoice date, date of a letter. If it is missing there is no substitute value (E12)."@en ,
         "Z. B. Rechnungsdatum, Briefdatum. Fehlt es, gibt es keinen Ersatzwert (E12)."@de .
@@ -70,8 +70,8 @@ se:relationship-end
     skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
     skos:prefLabel "End of the relationship"@en , "Ende des Verhältnisses"@de ;
     skos:definition
-        "The end of the relationship to which the document or duty belongs."@en ,
-        "Das Ende des Verhältnisses, zu dem das Dokument oder die Pflicht gehört."@de ;
+        "The end of the relationship to which the record or duty belongs."@en ,
+        "Das Ende des Verhältnisses, zu dem der Beleg oder die Pflicht gehört."@de ;
     skos:scopeNote
         "E.g. end of a contract or of ownership (E6, E25)."@en ,
         "Z. B. Vertragsende oder Ende des Eigentums (E6, E25)."@de .

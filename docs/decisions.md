@@ -54,6 +54,9 @@ Präzisiert: Der zweite Zeitpunkt (Pflichten und Ansprüche) umfasst auch nicht 
 etwa den Nachweis für Gewährleistung am Bauwerk (fünf Jahre ab Abnahme), und es gibt Belege, die
 ohne Ende aufbewahrt werden (Urkunden, Zeugnisse, Rentennachweise). Grundsatz: Ein Fristende heißt
 nur „darf gelöscht werden“, nie automatisches Löschen; die Entscheidung trifft ein Mensch.
+Der zweite Zeitpunkt ist kein zweiter Mechanismus neben den Aufbewahrungskategorien (E29): Auch ein
+Anspruch ist eine Kategorie. Ein Beleg trägt eine oder mehrere, das späteste Fristende gilt,
+unabhängig vom Ablageort.
 
 ## E7 IRIs
 
@@ -263,7 +266,9 @@ nur aus einer Dauer ab Belegdatum. Startereignisse sind etwa Belegdatum, Ende de
 Kalenderjahres, Abnahme oder Ende des Verhältnisses. Beispiel: Eine Handwerkerrechnung vom
 15.06.2026 wird als Beleg zwei Jahre ab Ende des Kalenderjahres aufbewahrt (bis 31.12.2028);
 die Gewährleistung aus der Abnahme am 10.07.2026 läuft fünf Jahre (bis 10.07.2031). E6 nimmt
-das spätere Ende. Die Arten tragen Dauer und Startereignis; das Datum bleibt eine Sicht.
+das spätere Ende. Die Arten tragen Dauer und Startereignis; das Datum bleibt eine Sicht. Ein Startdatum, das alle
+Belege eines Verhältnisses teilen (die Abnahme eines Werkvertrags), steht einmal am Verhältnis
+(`ont:startDate`), nicht an jedem Beleg.
 Vorbild ist der Auslöser der Aufbewahrung in MoReq2010 (`docs/entwurf/vorbilder.md`).
 
 ## E26 Stichtage sind eine dritte Art von Termin
@@ -313,7 +318,8 @@ eine gibt, die Rechtsgrundlage. Der Dokumenttyp schlägt eine Standardkategorie 
 Pflicht greift je nach Verwendung (E13), privat meist nicht. Die Kategorie gilt auch für nicht
 gesetzliche Fristen (Nachweis für Gewährleistung am Bauwerk, fünf Jahre ab Abnahme; E6): Eine
 Verhältnis- oder Leistungsart schlägt sie vor wie der Dokumenttyp die gesetzliche, und am
-einzelnen Beleg ist sie änderbar. Eine Kategorie „dauerhaft aufbewahren“ hat weder Dauer noch
+einzelnen Beleg ist sie änderbar. Ein Beleg kann mehrere Kategorien tragen (`ont:retentionCategory`), unabhängig vom Ablageort; das
+späteste Fristende gilt. Nur eine Kategorie „dauerhaft aufbewahren“ hat weder Dauer noch
 Startereignis. Das Fristende heißt nur „darf gelöscht werden“, nie automatisches Löschen. Eine Verlängerung durch eine noch offene
 Steuerfestsetzung (Ablaufhemmung, § 147 Abs. 3 AO) ist eine weitere Bindung nach E6.
 Verworfen: Frist direkt am Dokumenttyp, weil sie bei Mahnungen und Sammeltypen falsch wäre.
@@ -338,8 +344,11 @@ usw.); so bleiben sie in Viewer und Hierarchie, und `tools/build.py` prüft ihre
 (`start-event`) und Rechtsgrund (`legal-ground`, E21) sind eigene Vokabulare, weil Dauer und
 Verhältnisart einen benannten Wertebereich brauchen. `ont:appliesTo` (die Gegenstandsart, an der
 eine Termin- oder Verhältnisart hängt) gilt entlang `skos:broader` abwärts. Eine wiederkehrende
-Leistung (Hauptuntersuchung) nennt ihren Zyklus (`ont:cycle`, nicht `ont:duration`) und ist je
-Fälligkeit eine eigene Instanz; ihr Startdatum ist nur beim Startereignis `last-performance` die
+Leistung (Hauptuntersuchung) nennt ihren Zyklus (`ont:cycle`) und ist je Fälligkeit eine eigene
+Instanz. Eine Leistungsart darf Zyklus und Frist (`ont:duration` mit Startereignis) zugleich nennen
+(Umsatzsteuer-Voranmeldung: monatlich, fällig zehn Tage nach Monatsende; die Frist zählt ab dem Ende
+der jeweiligen Periode) oder nur eines von beiden (einmalige Leistung: Frist; Hauptuntersuchung: nur
+Zyklus); ihr Startdatum ist nur beim Startereignis `last-performance` die
 Erfüllung der vorigen, das Fälligkeitsdatum bleibt abgeleitet. Beispielarten (Fahrzeug,
 Kfz-Versicherung) stehen in `docs/entwurf/beispiele/` und gehören mit #2 in `vocab/`.
 

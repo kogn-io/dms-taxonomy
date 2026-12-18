@@ -17,7 +17,7 @@ rec:ontology
     a owl:Ontology ;
     rdfs:label "Records Ontology"@en , "Ontologie der Ablage"@de ;
     rdfs:comment
-        "Classes and properties for the things in life (items, relationships, obligations, deadlines, proceedings) and for documents as evidence of them."@en ,
+        "Classes and properties for the things in life (items, relationships, obligations, deadlines, proceedings) and for records as evidence of them."@en ,
         "Klassen und Eigenschaften für die Dinge im Leben (Gegenstände, Verhältnisse, Pflichten, Fristen, Vorgänge) und für Belege (Nachweise) dafür."@de ;
     dcterms:title "Records Ontology"@en , "Ontologie der Ablage"@de ;
     dcterms:language "de" , "en" ;
@@ -46,7 +46,7 @@ ont:Item
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Item"@en , "Gegenstand"@de ;
     rdfs:comment
-        "A thing a legal entity owns or uses and to which documents attach: real estate, vehicle, device."@en ,
+        "A thing a legal entity owns or uses and to which records attach: real estate, vehicle, device."@en ,
         "Ein Ding, das ein Rechtsträger besitzt oder nutzt und an dem Belege hängen: Immobilie, Fahrzeug, Gerät."@de .
 
 ont:Relationship
@@ -60,8 +60,8 @@ ont:DatedEvent
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Dated event"@en , "Termin"@de ;
     rdfs:comment
-        "Common superclass of everything with a date or a period, so that a calendar can list them together (E22, E26). The kind states duration and start event (E25); the date is derived."@en ,
-        "Gemeinsame Oberklasse aller Dinge mit einem Zeitpunkt oder einer Frist, damit ein Kalender sie in einer Liste zeigt (E22, E26). Die Art nennt Dauer und Startereignis (E25); das Datum ist abgeleitet."@de .
+        "Common superclass of everything with a date or a period, so that a calendar can list them together (E22, E26). The kind states duration or cycle and start event (E25); the date is derived."@en ,
+        "Gemeinsame Oberklasse aller Dinge mit einem Zeitpunkt oder einer Frist, damit ein Kalender sie in einer Liste zeigt (E22, E26). Die Art nennt Dauer oder Zyklus und Startereignis (E25); das Datum ist abgeleitet."@de .
 
 ont:Performance
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -91,7 +91,7 @@ ont:Proceeding
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Proceeding"@en , "Vorgang"@de ;
     rdfs:comment
-        "A procedure with a reference period, a deadline or several documents (assessment 2025, insurance claim); carries its own period (E16)."@en ,
+        "A procedure with a reference period, a deadline or several records (assessment 2025, insurance claim); carries its own period (E16)."@en ,
         "Ein Verfahren mit Bezugszeitraum, Frist oder mehreren Belegen (Veranlagung 2025, Schadensfall); trägt seinen Zeitraum selbst (E16)."@de .
 
 ont:Record
@@ -99,7 +99,7 @@ ont:Record
     rdfs:label "Record"@en , "Beleg"@de ;
     rdfs:comment
         "Evidence of something, independent of the medium (PDF, mail, scan; E7). Has exactly one filing location, derived from the item, relationship or proceeding it hangs on (E11, E15)."@en ,
-        "Der Nachweis, was etwas belegt, unabhängig vom Medium (PDF, Mail, Scan; E7). Hat genau einen Ablageort, abgeleitet von dem Ding, Verhältnis oder Vorgang, an dem er hängt (E11, E15)."@de .
+        "Nachweis für etwas, unabhängig vom Medium (PDF, Mail, Scan; E7). Hat genau einen Ablageort, abgeleitet von dem Ding, Verhältnis oder Vorgang, an dem er hängt (E11, E15)."@de .
 
 ont:UsageAssignment
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -145,8 +145,8 @@ ont:PerformanceKind
     rdfs:subClassOf ont:TermKind ;
     rdfs:label "Performance kind"@en , "Leistungsart"@de ;
     rdfs:comment
-        "Kind of performance (payment, vehicle inspection). A recurring performance states its cycle and the start event of the cycle; each due date is its own performance. Only with start event rec:start-event/last-performance is the start date the fulfilment of the previous one (E31)."@en ,
-        "Art einer Leistung (Zahlung, Hauptuntersuchung). Eine wiederkehrende Leistung nennt ihren Zyklus und das Startereignis des Zyklus; je Fälligkeit gibt es eine eigene Leistung. Nur beim Startereignis rec:start-event/last-performance ist das Startdatum die Erfüllung der vorigen (E31)."@de .
+        "Kind of performance (payment, vehicle inspection). It states a cycle (recurring), a duration with start event (deadline) or both, e.g. VAT return: monthly, due ten days after the end of the month; each due date is its own performance. With a cycle alone the start event is that of the cycle (only with rec:start-event/last-performance is the start date the fulfilment of the previous one); with a duration it is the start event of the deadline, which counts from the end of each period (E31)."@en ,
+        "Art einer Leistung (Zahlung, Hauptuntersuchung). Sie nennt einen Zyklus (wiederkehrend), eine Dauer mit Startereignis (Frist) oder beides, etwa Umsatzsteuer-Voranmeldung: monatlich, fällig zehn Tage nach Monatsende; je Fälligkeit gibt es eine eigene Leistung. Bei nur einem Zyklus ist das Startereignis das des Zyklus (nur bei rec:start-event/last-performance ist das Startdatum die Erfüllung der vorigen); bei einer Dauer ist es das Startereignis der Frist, die ab dem Ende der jeweiligen Periode zählt (E31)."@de .
 
 ont:FormativeDeadlineKind
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -404,8 +404,8 @@ ont:retentionCategory
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "retention category"@en , "Aufbewahrungskategorie"@de ;
     rdfs:comment
-        "The retention category of this record, taken over from the suggestion of its document type, relationship kind or performance kind and changeable on the record. For a statutory category the duty depends on the usage (E13, E29)."@en ,
-        "Die Aufbewahrungskategorie dieses Belegs, übernommen aus dem Vorschlag seines Dokumenttyps, seiner Verhältnis- oder Leistungsart und am Beleg änderbar. Bei einer gesetzlichen Kategorie hängt die Pflicht von der Verwendung ab (E13, E29)."@de ;
+        "The retention categories of this record (one or more; the latest end applies, independent of the filing location, E6, E11), taken over from the suggestion of its document type, relationship kind or performance kind and changeable on the record. For a statutory category the duty depends on the usage (E13, E29)."@en ,
+        "Die Aufbewahrungskategorien dieses Belegs (eine oder mehrere; das späteste Fristende gilt, unabhängig vom Ablageort, E6, E11), übernommen aus dem Vorschlag seines Dokumenttyps, seiner Verhältnis- oder Leistungsart und am Beleg änderbar. Bei einer gesetzlichen Kategorie hängt die Pflicht von der Verwendung ab (E13, E29)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:RetentionCategory .
 
@@ -413,8 +413,8 @@ ont:suggestedRetentionCategory
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "suggested retention category"@en , "Standard-Aufbewahrungskategorie"@de ;
     rdfs:comment
-        "A document type, relationship kind or performance kind only suggests a retention category; it is stored on the record (E6, E29)."@en ,
-        "Ein Dokumenttyp, eine Verhältnis- oder eine Leistungsart schlägt eine Aufbewahrungskategorie nur vor; sie wird am Beleg gespeichert (E6, E29)."@de ;
+        "Only a document type (concept of the document type vocabulary), a relationship kind or a performance kind suggests a retention category; it is stored on the record (E6, E29)."@en ,
+        "Nur ein Dokumenttyp (Konzept aus dem Vokabular Dokumenttyp), eine Verhältnis- oder eine Leistungsart schlägt eine Aufbewahrungskategorie vor; sie wird am Beleg gespeichert (E6, E29)."@de ;
     rdfs:domain skos:Concept ;
     rdfs:range ont:RetentionCategory .
 
@@ -458,8 +458,8 @@ ont:startEvent
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "start event"@en , "Startereignis"@de ;
     rdfs:comment
-        "Event with which the duration begins (E25); concept of the start event vocabulary."@en ,
-        "Ereignis, mit dem die Dauer beginnt (E25); Konzept aus dem Vokabular Startereignis."@de ;
+        "Event with which the duration begins (E25); concept of the start event vocabulary. For a performance kind with cycle and duration it is the start event of the deadline."@en ,
+        "Ereignis, mit dem die Dauer beginnt (E25); Konzept aus dem Vokabular Startereignis. Bei einer Leistungsart mit Zyklus und Dauer ist es das Startereignis der Frist."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RetentionCategory ) ] ;
     rdfs:range skos:Concept .
 
@@ -476,7 +476,7 @@ ont:folderNameFeature
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "naming feature"@en , "benennendes Merkmal"@de ;
     rdfs:comment
-        "Which feature of the document names the folder (make and model for a vehicle). If it is missing there is no substitute name (E23)."@en ,
+        "Which feature of the record names the folder (make and model for a vehicle). If it is missing there is no substitute name (E23)."@en ,
         "Welches Merkmal aus dem Beleg den Ordner benennt (beim Fahrzeug Marke und Modell). Fehlt es, gibt es keinen Ersatznamen (E23)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
     rdfs:range rdf:langString .
@@ -485,17 +485,17 @@ ont:duration
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "duration"@en , "Dauer"@de ;
     rdfs:comment
-        "Length of the period of a formative deadline, key date or retention category, as ISO 8601 duration (P8Y = 8 years); runs from the start event (E25). A retention category without duration is kept permanently. The cycle of a recurring performance is ont:cycle."@en ,
-        "Länge der Frist einer Gestaltungsfrist, eines Stichtags oder einer Aufbewahrungskategorie als ISO-8601-Dauer (P8Y = 8 Jahre); gilt ab dem Startereignis (E25). Eine Aufbewahrungskategorie ohne Dauer wird dauerhaft aufbewahrt. Der Zyklus einer wiederkehrenden Leistung ist ont:cycle."@de ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:FormativeDeadlineKind ont:KeyDateKind ont:RetentionCategory ) ] ;
+        "Length of the period of a formative deadline, key date, performance or retention category, as ISO 8601 duration (P8Y = 8 years); runs from the start event (E25). A retention category without duration is kept permanently. The rhythm of a recurring performance is ont:cycle; a performance kind may state both."@en ,
+        "Länge der Frist einer Gestaltungsfrist, eines Stichtags, einer Leistung oder einer Aufbewahrungskategorie als ISO-8601-Dauer (P8Y = 8 Jahre); gilt ab dem Startereignis (E25). Eine Aufbewahrungskategorie ohne Dauer wird dauerhaft aufbewahrt. Der Rhythmus einer wiederkehrenden Leistung ist ont:cycle; eine Leistungsart darf beides nennen."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:FormativeDeadlineKind ont:KeyDateKind ont:PerformanceKind ont:RetentionCategory ) ] ;
     rdfs:range xsd:duration .
 
 ont:cycle
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "cycle"@en , "Zyklus"@de ;
     rdfs:comment
-        "Interval at which a recurring performance falls due again (P2Y = every 2 years), counted from the start event (E25). No period of its own: each due date is a performance of its own."@en ,
-        "Abstand, in dem eine wiederkehrende Leistung erneut fällig wird (P2Y = alle 2 Jahre), gezählt ab dem Startereignis (E25). Keine Frist für sich: Jede Fälligkeit ist eine eigene Leistung."@de ;
+        "Interval at which a recurring performance falls due again (P2Y = every 2 years), counted from the start event (E25), or from the start date of the first one if the kind also states a duration. No period of its own: each due date is a performance of its own."@en ,
+        "Abstand, in dem eine wiederkehrende Leistung erneut fällig wird (P2Y = alle 2 Jahre), gezählt ab dem Startereignis (E25), bei zusätzlicher Dauer ab dem Startdatum der ersten. Keine Frist für sich: Jede Fälligkeit ist eine eigene Leistung."@de ;
     rdfs:domain ont:PerformanceKind ;
     rdfs:range xsd:duration .
 
@@ -503,9 +503,9 @@ ont:legalBasis
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "legal basis"@en , "Rechtsgrundlage"@de ;
     rdfs:comment
-        "Provision from which the duration follows, e.g. “§ 147 para. 3 AO”. Optional: a claim-based or permanent category has none."@en ,
-        "Norm, aus der die Dauer folgt, etwa „§ 147 Abs. 3 AO“. Optional: Eine Kategorie nach Anspruch oder eine dauerhafte hat keine."@de ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:FormativeDeadlineKind ont:KeyDateKind ont:RetentionCategory ) ] ;
+        "Provision from which the duration follows, e.g. “§ 147 para. 3 AO”. For a claim-based category the limitation provision (§ 634a BGB): no retention duty, the period follows from the claim. Optional: a permanent category has none."@en ,
+        "Norm, aus der die Dauer folgt, etwa „§ 147 Abs. 3 AO“. Bei einer Kategorie nach Anspruch die Verjährungsnorm (§ 634a BGB): keine Aufbewahrungspflicht, die Frist folgt aus dem Anspruch. Optional: Eine dauerhafte Kategorie hat keine."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:FormativeDeadlineKind ont:KeyDateKind ont:PerformanceKind ont:RetentionCategory ) ] ;
     rdfs:range xsd:string .
 
 ont:share
@@ -548,9 +548,9 @@ ont:startDate
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "start date"@en , "Startdatum"@de ;
     rdfs:comment
-        "Day on which the start event of the kind occurred. The end follows from start date and duration or cycle and is not stored (E6). For a recurring performance with start event last-performance this is the day the previous one was fulfilled."@en ,
-        "Tag, an dem das Startereignis der Art eingetreten ist. Das Ende folgt aus Startdatum und Dauer bzw. Zyklus und wird nicht gespeichert (E6). Bei einer wiederkehrenden Leistung mit Startereignis „Letzte Erfüllung“ ist es der Tag, an dem die vorige erfüllt wurde."@de ;
-    rdfs:domain ont:DatedEvent ;
+        "Day on which the start event of the kind occurred. On a relationship: the day of the event from which all its records are counted (acceptance of a work contract), stated once there and not on each record (E25). The end follows from start date and duration or cycle and is not stored (E6). For a recurring performance with start event last-performance this is the day the previous one was fulfilled."@en ,
+        "Tag, an dem das Startereignis der Art eingetreten ist. An einem Verhältnis: der Tag des Ereignisses, ab dem alle seine Belege zählen (Abnahme eines Werkvertrags); es steht einmal dort, nicht an jedem Beleg (E25). Das Ende folgt aus Startdatum und Dauer bzw. Zyklus und wird nicht gespeichert (E6). Bei einer wiederkehrenden Leistung mit Startereignis „Letzte Erfüllung“ ist es der Tag, an dem die vorige erfüllt wurde."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:DatedEvent ont:Relationship ) ] ;
     rdfs:range xsd:date .
 
 ont:dueDate

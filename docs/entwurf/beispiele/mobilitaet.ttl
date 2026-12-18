@@ -99,7 +99,7 @@ ex:kfz-steuer
 
 # Je Fälligkeit eine Leistung: hu-2025 ist erfüllt (Prüfbericht ex:dok-hu), hu-2027 ist offen. Ihr
 # Startdatum ist die letzte Erfüllung (14.03.2025); das Fälligkeitsdatum (14.03.2027) ergibt sich
-# aus Dauer und Startdatum und wird nicht gespeichert (E6, E25).
+# aus Zyklus und Startdatum und wird nicht gespeichert (E6, E25).
 ex:hu-2025
     a ont:Performance ; ont:kind ex:vehicle-inspection ;
     ont:obligated ex:erika .

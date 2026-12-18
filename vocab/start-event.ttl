@@ -52,8 +52,8 @@ se:period-end
         "The end of the period (month, quarter, year) to which a recurring performance refers."@en ,
         "Das Ende des Zeitraums (Monat, Quartal, Jahr), auf den sich eine wiederkehrende Leistung bezieht."@de ;
     skos:scopeNote
-        "E.g. VAT pre-return: monthly, due ten days after the end of the month (§ 18 para. 1 UStG); the deadline of each due date counts from the end of its own period (E31). Not the end of the calendar year of a document (end of the calendar year)."@en ,
-        "Z. B. Umsatzsteuer-Voranmeldung: monatlich, fällig zehn Tage nach Ende des Monats (§ 18 Abs. 1 UStG); die Frist jeder Fälligkeit zählt ab dem Ende ihrer eigenen Periode (E31). Nicht das Jahresende eines Belegs (Ende des Kalenderjahres)."@de .
+        "E.g. VAT pre-return: quarterly as a rule, monthly above 9,000 euros of tax in the previous year, due ten days after the end of the period (§ 18 Abs. 1, 2 UStG); the deadline of each due date counts from the end of its own period (E31). Not the end of the calendar year of a document (end of the calendar year)."@en ,
+        "Z. B. Umsatzsteuer-Voranmeldung: in der Regel vierteljährlich, bei mehr als 9.000 € Steuer im Vorjahr monatlich, fällig zehn Tage nach Ende des Zeitraums (§ 18 Abs. 1, 2 UStG); die Frist jeder Fälligkeit zählt ab dem Ende ihrer eigenen Periode (E31). Nicht das Jahresende eines Belegs (Ende des Kalenderjahres)."@de .
 
 se:notification
     a skos:Concept ;
@@ -63,7 +63,7 @@ se:notification
         "The notification of an administrative act or the receipt of a declaration or consignment to which the period refers."@en ,
         "Die Bekanntgabe eines Verwaltungsakts oder der Zugang einer Erklärung oder Sendung, an die die Frist anknüpft."@de ;
     skos:scopeNote
-        "E.g. objection against a tax assessment, one month from notification (§ 355 AO); withdrawal from a distance purchase, 14 days from receipt of the goods (§ 355 para. 2, § 356 para. 2 BGB); a donation receipt is kept one year from notification of the tax assessment. Not the document date: a notice posted counts as notified on the fourth day after posting (§ 122 para. 2 AO)."@en ,
+        "E.g. objection against a tax assessment, one month from notification (§ 355 AO); withdrawal from a distance purchase, 14 days from receipt of the goods (§ 355 Abs. 2, § 356 Abs. 2 BGB); a donation receipt is kept one year from notification of the tax assessment. Not the document date: a notice posted counts as notified on the fourth day after posting (§ 122 Abs. 2 AO)."@en ,
         "Z. B. Einspruch gegen einen Steuerbescheid, ein Monat ab Bekanntgabe (§ 355 AO); Widerruf eines Fernabsatzkaufs, 14 Tage ab Erhalt der Ware (§ 355 Abs. 2, § 356 Abs. 2 BGB); eine Zuwendungsbestätigung wird ein Jahr ab Bekanntgabe der Steuerfestsetzung aufbewahrt. Nicht das Belegdatum: Ein per Post versandter Bescheid gilt am vierten Tag nach Aufgabe zur Post als bekanntgegeben (§ 122 Abs. 2 AO)."@de .
 
 se:acceptance
@@ -74,7 +74,7 @@ se:acceptance
         "The acceptance of work as contractually complete, or for a purchase the delivery of the item."@en ,
         "Die Abnahme eines Werks als vertragsgemäß, bei einem Kauf die Ablieferung der Sache."@de ;
     skos:scopeNote
-        "E.g. acceptance of a craftsman's work (§ 634a para. 2 BGB), delivery of a washing machine (§ 438 para. 2 BGB; for a plot of land the handover); starts the warranty period (E25). Several partial acceptances under one contract are not modelled yet; the relationship holds one start date."@en ,
+        "E.g. acceptance of a craftsman's work (§ 634a Abs. 2 BGB), delivery of a washing machine (§ 438 Abs. 2 BGB; for a plot of land the handover); starts the warranty period (E25). Several partial acceptances under one contract are not modelled yet; the relationship holds one start date."@en ,
         "Z. B. die Abnahme einer Handwerkerleistung (§ 634a Abs. 2 BGB), die Ablieferung einer Waschmaschine (§ 438 Abs. 2 BGB; bei einem Grundstück die Übergabe); beginnt die Gewährleistungsfrist (E25). Mehrere Teilabnahmen an einem Vertrag bildet das Modell noch nicht ab; das Verhältnis trägt ein Startdatum."@de .
 
 se:acquisition

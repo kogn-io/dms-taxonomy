@@ -7,6 +7,9 @@
 @prefix prv:     <https://w3id.org/kognio/records/private/> .
 @prefix use:     <https://w3id.org/kognio/records/usage/> .
 @prefix se:      <https://w3id.org/kognio/records/start-event/> .
+@prefix dt:      <https://w3id.org/kognio/records/doctype/> .
+@prefix lg:      <https://w3id.org/kognio/records/legal-ground/> .
+@prefix rc:      <https://w3id.org/kognio/records/retention-category/> .
 @prefix ex:      <https://example.org/records/haltefrist/> .
 
 # Beispiel zum Stichtag (E26): Haltefrist für Grundstücke nach § 23 Abs. 1 Satz 1 Nr. 1 EStG
@@ -21,7 +24,7 @@ ex:kinds
     skos:prefLabel "Holding period example kinds"@en , "Beispielarten Haltefrist"@de ;
     skos:definition "Kinds used by the holding period example."@en , "Arten des Beispiels Haltefrist."@de ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    skos:hasTopConcept ex:plot , ex:holding-plot .
+    skos:hasTopConcept ex:plot , ex:holding-plot , ex:construction-work .
 
 ex:plot
     a skos:Concept , ont:ItemKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
@@ -40,6 +43,18 @@ ex:holding-plot
     ont:duration "P10Y"^^xsd:duration ;
     ont:startEvent se:acquisition ;
     ont:legalBasis "§ 23 Abs. 1 Satz 1 Nr. 1 EStG" .
+
+# Werkvertrag über Bauwerksleistungen: Die Art schlägt die Kategorie vor (E29); die Abnahme steht einmal am
+# Verhältnis (E25), alle Belege rechnen ab ihr.
+ex:construction-work
+    a skos:Concept , ont:RelationshipKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
+    skos:prefLabel "Construction work contract"@en , "Bauleistung"@de ;
+    skos:definition "A contract for construction work on a building."@en , "Ein Werkvertrag über Bauwerksleistungen an einem Gebäude."@de ;
+    ont:ground lg:contract ;
+    ont:appliesTo ex:plot ;
+    ont:hasOwnFolder true ;
+    ont:folderNameFeature "Gewerk"@de , "trade"@en ;
+    ont:suggestedRetentionCategory rc:warranty-construction .
 
 # Gekauft am 15.03.2020, Regelfrist bis 15.03.2030 (steuerfrei ab dem 16.03.2030, E26).
 ex:erika a ont:LegalEntity ; rdfs:label "Erika Mustermann" .
@@ -61,3 +76,14 @@ ex:haus-ringstr
     ont:term ex:haltefrist-ringstr .
 ex:haltefrist-ringstr
     a ont:KeyDate ; ont:kind ex:holding-plot ; ont:startDate "2020-03-15"^^xsd:date .
+
+# Neues Dach am Haus Ringstraße: abgenommen am 10.07.2026; die Gewährleistung läuft bis 10.07.2031. Die
+# Rechnung trägt zwei Kategorien (vorgeschlagene und Buchungsbeleg); das späteste Fristende gilt (E6).
+ex:dach-ringstr
+    a ont:Relationship ; ont:kind ex:construction-work ; rdfs:label "Dachdecker" ;
+    ont:party ex:erika ; ont:concernsItem ex:haus-ringstr ;
+    ont:startDate "2026-07-10"^^xsd:date .
+ex:dok-dach-rechnung
+    a ont:Record ; ont:documentType dt:invoice ; ont:documentDate "2026-06-15"^^xsd:date ;
+    ont:retentionCategory rc:warranty-construction , rc:booking-receipt ;
+    ont:attachedTo ex:dach-ringstr .

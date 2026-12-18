@@ -16,8 +16,8 @@ rec:retention-category
     a skos:ConceptScheme ;
     skos:prefLabel "Retention Category"@en , "Aufbewahrungskategorie"@de ;
     skos:definition
-        "The category by which the retention period of a record is measured: the function in bookkeeping, a claim, or permanent (E6, E29). Each category states duration and start event, and a legal basis if there is one; the end of a period only means “may be deleted”."@en ,
-        "Die Kategorie, nach der die Aufbewahrungsfrist eines Belegs bemessen wird: die Funktion in der Buchführung, ein Anspruch oder dauerhaft (E6, E29). Jede Kategorie nennt Dauer und Startereignis, eine Rechtsgrundlage nur, wenn es eine gibt; das Fristende heißt nur „darf gelöscht werden“."@de ;
+        "The category by which the retention period of a record is measured: the function in bookkeeping, a claim, or permanent (E6, E29). Each category except permanent states duration and start event, and a legal basis if there is one; the end of a period only means “may be deleted”."@en ,
+        "Die Kategorie, nach der die Aufbewahrungsfrist eines Belegs bemessen wird: die Funktion in der Buchführung, ein Anspruch oder dauerhaft (E6, E29). Jede Kategorie außer dauerhaft nennt Dauer und Startereignis, eine Rechtsgrundlage nur, wenn es eine gibt; das Fristende heißt nur „darf gelöscht werden“."@de ;
     dcterms:title "Retention Category"@en , "Aufbewahrungskategorie"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
@@ -86,9 +86,10 @@ rc:warranty-construction
         "Proof of work on a building that is kept as long as claims for defects can be made."@en ,
         "Nachweis über Arbeiten an einem Bauwerk, der so lange aufbewahrt wird, wie Mängelansprüche geltend gemacht werden können."@de ;
     skos:scopeNote
-        "E.g. a craftsman's invoice, acceptance record or warranty certificate for work on a house. Five years from acceptance. No statutory retention duty, but the proof for a claim; a relationship or performance kind suggests it, the record can change it. The end only means “may be deleted” (E6, E29)."@en ,
-        "Z. B. Handwerkerrechnung, Abnahmeprotokoll oder Gewährleistungsurkunde zu Arbeiten am Haus. Fünf Jahre ab Abnahme. Keine gesetzliche Aufbewahrungspflicht, sondern der Nachweis für einen Anspruch; eine Verhältnis- oder Leistungsart schlägt sie vor, am Beleg ist sie änderbar. Das Ende heißt nur „darf gelöscht werden“ (E6, E29)."@de ;
-    ont:duration "P5Y"^^xsd:duration ; ont:startEvent se:acceptance .
+        "E.g. invoice, acceptance record or warranty certificate for construction work on a building (new build, extension, roof, heating installation). Only work on a building: repairs or painting without structural connection do not belong here. Regular case of five years from acceptance (§ 634a para. 1 no. 2, para. 2 BGB); a construction contract under VOB/B or an agreed or extended warranty can differ. No statutory retention duty, but the proof for a claim; a relationship or performance kind suggests it, the record can change it. The end only means “may be deleted” (E6, E29)."@en ,
+        "Z. B. Rechnung, Abnahmeprotokoll oder Gewährleistungsurkunde zu Bauwerksleistungen an einem Gebäude (Neubau, Anbau, Dach, Heizungseinbau). Nur Arbeiten am Bauwerk: Reparaturen oder Malerarbeiten ohne Bauwerksbezug gehören nicht hierher. Regelfall fünf Jahre ab Abnahme (§ 634a Abs. 1 Nr. 2, Abs. 2 BGB); bei VOB/B-Verträgen oder vereinbarter bzw. verlängerter Gewährleistung kann sie abweichen. Keine gesetzliche Aufbewahrungspflicht, sondern der Nachweis für einen Anspruch; eine Verhältnis- oder Leistungsart schlägt sie vor, am Beleg ist sie änderbar. Das Ende heißt nur „darf gelöscht werden“ (E6, E29)."@de ;
+    ont:duration "P5Y"^^xsd:duration ; ont:startEvent se:acceptance ;
+    ont:legalBasis "§ 634a Abs. 1 Nr. 2, Abs. 2 BGB" .
 
 rc:permanent
     a skos:Concept , ont:RetentionCategory ;

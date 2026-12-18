@@ -30,8 +30,8 @@ dt:contract
     skos:prefLabel "Contract"@en , "Vertrag"@de ;
     skos:definition "A binding agreement between parties, including its amendments."@en ,
         "Eine verbindliche Vereinbarung zwischen Parteien, einschließlich ihrer Änderungen."@de ;
-    skos:scopeNote "E.g. rental, employment, purchase or insurance contract with its amendments. The legal ground of a relationship is a feature of the relationship kind (E21)."@en ,
-        "Z. B. Miet-, Arbeits-, Kauf- oder Versicherungsvertrag mit Nachträgen. Der Rechtsgrund eines Verhältnisses ist ein Merkmal der Verhältnisart (E21)."@de .
+    skos:scopeNote "E.g. rental, employment, purchase or insurance contract with its amendments. Not: the insurance policy (policy), general terms (general terms and conditions), a termination (termination notice)."@en ,
+        "Z. B. Miet-, Arbeits-, Kauf- oder Versicherungsvertrag mit Nachträgen. Nicht: der Versicherungsschein (Police), die AGB (Allgemeine Geschäftsbedingungen), eine Kündigung."@de .
 
 dt:policy
     a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:contract ;
@@ -56,16 +56,16 @@ dt:invoice
     skos:prefLabel "Invoice"@en , "Rechnung"@de ;
     skos:definition "A demand for payment for goods or services."@en ,
         "Eine Zahlungsaufforderung für Waren oder Leistungen."@de ;
-    skos:scopeNote "E.g. craftsman's invoice, premium invoice, online order invoice. Not: the proof of payment (receipt) or a reminder."@en ,
-        "Z. B. Handwerkerrechnung, Beitragsrechnung, Rechnung einer Onlinebestellung. Nicht: der Zahlungsnachweis (Zahlungsbeleg) oder eine Mahnung."@de .
+    skos:scopeNote "E.g. craftsman's invoice, premium invoice, online order invoice. Not: the proof of payment (receipt)."@en ,
+        "Z. B. Handwerkerrechnung, Beitragsrechnung, Rechnung einer Onlinebestellung. Nicht: der Zahlungsnachweis (Zahlungsbeleg)."@de .
 
 dt:reminder
     a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:invoice ;
     skos:prefLabel "Payment Reminder"@en , "Mahnung"@de ;
     skos:definition "A request to pay an overdue invoice."@en ,
         "Eine Aufforderung, eine fällige Rechnung zu bezahlen."@de ;
-    skos:scopeNote "E.g. first reminder, final reminder, enforcement notice. For retention it counts as a business letter, unless its fee is booked (E29)."@en ,
-        "Z. B. Zahlungserinnerung, letzte Mahnung, Inkassoschreiben. Für die Aufbewahrung ein Geschäftsbrief, außer die Gebühr wird gebucht (E29)."@de .
+    skos:scopeNote "E.g. first reminder, final reminder, debt collection letter. Not: a court order for payment (official notice). For retention it counts as a business letter, unless its fee is booked (E29)."@en ,
+        "Z. B. Zahlungserinnerung, letzte Mahnung, Inkassoschreiben. Nicht: ein gerichtlicher Mahnbescheid (Bescheid). Für die Aufbewahrung ein Geschäftsbrief, außer die Gebühr wird gebucht (E29)."@de .
 
 dt:receipt
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
@@ -106,16 +106,16 @@ dt:certificate
     skos:altLabel "Nachweis"@de , "Zeugnis"@de ;
     skos:definition "A document confirming a fact, qualification or status."@en ,
         "Ein Dokument, das eine Tatsache, Qualifikation oder einen Status bestätigt."@de ;
-    skos:scopeNote "E.g. inspection report, employer's certificate, certificate of enrolment. Not: certificates of civil status (civil status record)."@en ,
-        "Z. B. Prüfbericht, Arbeitgeberbescheinigung, Immatrikulationsbescheinigung. Nicht: Personenstandsurkunden (Urkunde)."@de .
+    skos:scopeNote "E.g. inspection report, employer's certificate, certificate of enrolment, employment reference, certificate of inheritance. Not: certificates of civil status (civil status record)."@en ,
+        "Z. B. Prüfbericht, Arbeitgeberbescheinigung, Immatrikulationsbescheinigung, Arbeitszeugnis, Erbschein. Nicht: Personenstandsurkunden (Urkunde)."@de .
 
 dt:civil-record
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Civil Status Record"@en , "Urkunde"@de ;
     skos:definition "An official record of a civil status event such as birth, marriage or death."@en ,
         "Eine amtliche Beurkundung eines Personenstandsfalls wie Geburt, Eheschließung oder Tod."@de ;
-    skos:scopeNote "E.g. birth, marriage or death certificate, certificate of inheritance. Not: a mere certificate (certificate)."@en ,
-        "Z. B. Geburts-, Heirats- oder Sterbeurkunde, Erbschein. Nicht: eine bloße Bescheinigung (Bescheinigung)."@de .
+    skos:scopeNote "E.g. birth, marriage or death certificate. Not: a mere certificate (certificate)."@en ,
+        "Z. B. Geburts-, Heirats- oder Sterbeurkunde. Nicht: eine bloße Bescheinigung (Bescheinigung), auch nicht der Erbschein."@de .
 
 dt:identity-document
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
@@ -148,5 +148,5 @@ dt:manual
     skos:altLabel "Bedienungsanleitung"@de , "Garantieschein"@de ;
     skos:definition "Product information supplied with a purchase, including warranty terms."@en ,
         "Produktinformation zu einer Anschaffung, einschließlich Garantiebedingungen."@de ;
-    skos:scopeNote "E.g. operating instructions, warranty card, installation guide. Kept as long as the item is used."@en ,
-        "Z. B. Bedienungsanleitung, Garantiekarte, Montageanleitung. Wird aufbewahrt, solange der Gegenstand genutzt wird."@de .
+    skos:scopeNote "E.g. operating instructions, warranty card, installation guide. Not: an invoice or a receipt of the purchase (invoice, receipt)."@en ,
+        "Z. B. Bedienungsanleitung, Garantiekarte, Montageanleitung. Nicht: Rechnung oder Zahlungsbeleg zum Kauf (Rechnung, Zahlungsbeleg)."@de .

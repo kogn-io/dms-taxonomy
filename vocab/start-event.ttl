@@ -37,11 +37,11 @@ se:calendar-year-end
     skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
     skos:prefLabel "End of the calendar year"@en , "Ende des Kalenderjahres"@de ;
     skos:definition
-        "The end of the calendar year in which the document arose, was issued or received."@en ,
-        "Das Ende des Kalenderjahres, in dem das Dokument entstanden, ausgestellt oder empfangen worden ist."@de ;
+        "The end of the calendar year in which the triggering event (arising, issue, receipt) falls."@en ,
+        "Das Ende des Kalenderjahres, in das das auslösende Ereignis (Entstehen, Ausstellen, Empfangen) fällt."@de ;
     skos:scopeNote
-        "E.g. a receipt of 15 June 2026 starts its eight-year retention period on 31 December 2026 (E25). Used for most statutory retention periods."@en ,
-        "Z. B. beginnt für einen Beleg vom 15.06.2026 die achtjährige Aufbewahrungsfrist mit Ablauf des 31.12.2026 (E25). Gilt für die meisten gesetzlichen Aufbewahrungsfristen."@de .
+        "E.g. a receipt of 15 June 2026 starts its eight-year retention period on 31 December 2026 (E25). Not an event of its own but the triggering event rounded up to the year end: the start date is 31 December, not the day of the event. Used for most statutory retention periods."@en ,
+        "Z. B. beginnt für einen Beleg vom 15.06.2026 die achtjährige Aufbewahrungsfrist mit Ablauf des 31.12.2026 (E25). Kein eigenes Ereignis, sondern das auslösende Ereignis aufgerundet aufs Jahresende: Das Startdatum ist der 31.12., nicht der Tag des Ereignisses. Gilt für die meisten gesetzlichen Aufbewahrungsfristen."@de .
 
 se:acceptance
     a skos:Concept ;

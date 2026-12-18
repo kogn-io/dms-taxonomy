@@ -6,22 +6,25 @@
 @prefix se:      <https://w3id.org/kognio/records/start-event/> .
 @prefix rc: <https://w3id.org/kognio/records/retention-category/> .
 
-# Vokabular "Aufbewahrungskategorie": die gesetzliche Frist hängt an der Kategorie, der Dokumenttyp
-# schlägt nur eine vor (ont:suggestedRetentionCategory, E29). Stand: erste, an § 147 AO und § 257 HGB geprüfte
-# Kategorien (docs/entwurf/fristen.md); #5 vervollständigt.
+# Vokabular "Aufbewahrungskategorie": die Frist hängt an der Kategorie, Dokumenttyp, Verhältnis- oder
+# Leistungsart schlagen nur eine vor (ont:suggestedRetentionCategory, E6, E29); gespeichert wird sie am
+# Beleg. Das Fristende heißt nur „darf gelöscht werden“, nie automatisches Löschen. Stand: erste, an
+# § 147 AO und § 257 HGB geprüfte Kategorien (docs/entwurf/fristen.md) und zwei Beispiele für Fristen
+# außerhalb der Buchführung; #5 vervollständigt.
 
 rec:retention-category
     a skos:ConceptScheme ;
     skos:prefLabel "Retention Category"@en , "Aufbewahrungskategorie"@de ;
     skos:definition
-        "The function of a document in bookkeeping by which the law measures its retention period (E29). Each category states duration, start event and legal basis."@en ,
-        "Die Funktion eines Dokuments in der Buchführung, nach der das Gesetz die Aufbewahrungsfrist bemisst (E29). Jede Kategorie nennt Dauer, Startereignis und Rechtsgrundlage."@de ;
+        "The category by which the retention period of a record is measured: the function in bookkeeping, a claim, or permanent (E6, E29). Each category states duration and start event, and a legal basis if there is one; the end of a period only means “may be deleted”."@en ,
+        "Die Kategorie, nach der die Aufbewahrungsfrist eines Belegs bemessen wird: die Funktion in der Buchführung, ein Anspruch oder dauerhaft (E6, E29). Jede Kategorie nennt Dauer und Startereignis, eine Rechtsgrundlage nur, wenn es eine gibt; das Fristende heißt nur „darf gelöscht werden“."@de ;
     dcterms:title "Retention Category"@en , "Aufbewahrungskategorie"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
-        rc:books-and-statements , rc:booking-receipt , rc:business-letter , rc:other-tax-document .
+        rc:books-and-statements , rc:booking-receipt , rc:business-letter , rc:other-tax-document ,
+        rc:warranty-construction , rc:permanent .
 
 rc:books-and-statements
     a skos:Concept , ont:RetentionCategory ;
@@ -74,3 +77,26 @@ rc:other-tax-document
         "Z. B. Unterlagen, die eine Außenprüfung anfordern würde. Gesetzliche Frist sechs Jahre ab Ende des Kalenderjahres der Entstehung. Für alle Kategorien läuft die Frist nicht ab, solange die Festsetzungsfrist einer Steuer, für die die Unterlage von Bedeutung ist, noch nicht abgelaufen ist (§ 147 Abs. 3 Satz 5 AO); das ist eine weitere Bindung nach E6."@de ;
     ont:duration "P6Y"^^xsd:duration ; ont:startEvent se:calendar-year-end ;
     ont:legalBasis "§ 147 Abs. 1 Nr. 5, Abs. 3, 4 AO" .
+
+rc:warranty-construction
+    a skos:Concept , ont:RetentionCategory ;
+    skos:inScheme rec:retention-category ; skos:topConceptOf rec:retention-category ;
+    skos:prefLabel "Proof for warranty on a building"@en , "Nachweis für Gewährleistung am Bauwerk"@de ;
+    skos:definition
+        "Proof of work on a building that is kept as long as claims for defects can be made."@en ,
+        "Nachweis über Arbeiten an einem Bauwerk, der so lange aufbewahrt wird, wie Mängelansprüche geltend gemacht werden können."@de ;
+    skos:scopeNote
+        "E.g. a craftsman's invoice, acceptance record or warranty certificate for work on a house. Five years from acceptance. No statutory retention duty, but the proof for a claim; a relationship or performance kind suggests it, the record can change it. The end only means “may be deleted” (E6, E29)."@en ,
+        "Z. B. Handwerkerrechnung, Abnahmeprotokoll oder Gewährleistungsurkunde zu Arbeiten am Haus. Fünf Jahre ab Abnahme. Keine gesetzliche Aufbewahrungspflicht, sondern der Nachweis für einen Anspruch; eine Verhältnis- oder Leistungsart schlägt sie vor, am Beleg ist sie änderbar. Das Ende heißt nur „darf gelöscht werden“ (E6, E29)."@de ;
+    ont:duration "P5Y"^^xsd:duration ; ont:startEvent se:acceptance .
+
+rc:permanent
+    a skos:Concept , ont:RetentionCategory ;
+    skos:inScheme rec:retention-category ; skos:topConceptOf rec:retention-category ;
+    skos:prefLabel "Keep permanently"@en , "Dauerhaft aufbewahren"@de ;
+    skos:definition
+        "Records that are kept without an end."@en ,
+        "Belege, die ohne Ende aufbewahrt werden."@de ;
+    skos:scopeNote
+        "E.g. certificates of civil status, school and degree certificates, proof of pension entitlements. Has neither duration nor start event; there is never a date from which deletion would be allowed (E6, E29)."@en ,
+        "Z. B. Urkunden, Zeugnisse, Rentennachweise. Hat weder Dauer noch Startereignis; es gibt nie ein Datum, ab dem Löschen erlaubt wäre (E6, E29)."@de .

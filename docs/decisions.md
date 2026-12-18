@@ -46,8 +46,14 @@ nicht: Eine Umsatzsteuer-Voranmeldung hinge sonst an der unbefristeten Steuerpfl
 ist abgeleitet (eine Sicht), kein gespeicherter Wert.
 
 Geändert am 2026-12-17 nach der Simulation (`docs/entwurf/simulation.html`); vorher hing die
-Frist nur am Dokumenttyp. Präzisiert durch E29: Die gesetzliche Frist hängt an der
-Aufbewahrungskategorie, die der Dokumenttyp nur vorschlägt.
+Frist nur am Dokumenttyp. Präzisiert durch E29: Die Frist hängt an der Aufbewahrungskategorie,
+die der Dokumenttyp (und eine Verhältnis- oder Leistungsart) nur vorschlägt; sie wird am Beleg
+gespeichert.
+
+Präzisiert: Der zweite Zeitpunkt (Pflichten und Ansprüche) umfasst auch nicht gesetzliche Fristen,
+etwa den Nachweis für Gewährleistung am Bauwerk (fünf Jahre ab Abnahme), und es gibt Belege, die
+ohne Ende aufbewahrt werden (Urkunden, Zeugnisse, Rentennachweise). Grundsatz: Ein Fristende heißt
+nur „darf gelöscht werden“, nie automatisches Löschen; die Entscheidung trifft ein Mensch.
 
 ## E7 IRIs
 
@@ -268,7 +274,9 @@ Datum eine Rechtsfolge: Ein am 15.03.2020 gekauftes Grundstück ist bei Verkauf 
 Ähnlich sind die Wartezeit einer Versicherung und das Ende einer Probezeit. Sie werden eine
 eigene Unterklasse von „Termin“ (E22), neben Leistung und Gestaltungsfrist, mit Dauer und
 Startereignis wie E25. Ein Stichtag ist nie überfällig oder verfallen. Er hängt an der Art des
-Gegenstands und kann je Fall entfallen (Eigennutzung). Verjährung gehört nicht dazu, sie ist das
+Gegenstands. Die Art trägt die Regelfrist; ob sie im Einzelfall entfällt oder abweicht
+(Eigennutzung, zehn Jahre bei Einkünften aus der Nutzung nach § 23 Abs. 1 Satz 1 Nr. 2 EStG,
+Gegenstände des täglichen Gebrauchs), vermerkt ein Mensch am Einzelfall. Verjährung gehört nicht dazu, sie ist das
 Ende einer Leistung. Für die Aufbewahrung zählt ein Stichtag nicht. Verworfen: nur eine
 Eigenschaft der Gegenstandsart, weil der Kalender dann eine zweite Quelle bräuchte und die
 Ausnahme im Einzelfall keinen Ort hätte.
@@ -300,9 +308,13 @@ Das Gesetz bemisst die Frist nach der Funktion eines Dokuments in der Buchführu
 seinem Typ: Eine Rechnung ist Buchungsbeleg (8 Jahre ab Ende des Kalenderjahres), die Mahnung
 dazu Geschäftsbrief (6 Jahre), außer die Mahngebühr wird gebucht. Ein eigenes Vokabular
 „Aufbewahrungskategorie“ (Buch, Buchungsbeleg, Geschäftsbrief, sonstige Unterlage,
-Rechnung über Grundstücksleistung an Private …) trägt Dauer, Startereignis (E25) und
-Rechtsgrundlage. Der Dokumenttyp schlägt eine Standardkategorie nur vor; die Pflicht greift je
-nach Verwendung (E13), privat meist nicht. Eine Verlängerung durch eine noch offene
+Rechnung über Grundstücksleistung an Private …) trägt Dauer, Startereignis (E25) und, wenn es
+eine gibt, die Rechtsgrundlage. Der Dokumenttyp schlägt eine Standardkategorie nur vor; die
+Pflicht greift je nach Verwendung (E13), privat meist nicht. Die Kategorie gilt auch für nicht
+gesetzliche Fristen (Nachweis für Gewährleistung am Bauwerk, fünf Jahre ab Abnahme; E6): Eine
+Verhältnis- oder Leistungsart schlägt sie vor wie der Dokumenttyp die gesetzliche, und am
+einzelnen Beleg ist sie änderbar. Eine Kategorie „dauerhaft aufbewahren“ hat weder Dauer noch
+Startereignis. Das Fristende heißt nur „darf gelöscht werden“, nie automatisches Löschen. Eine Verlängerung durch eine noch offene
 Steuerfestsetzung (Ablaufhemmung, § 147 Abs. 3 AO) ist eine weitere Bindung nach E6.
 Verworfen: Frist direkt am Dokumenttyp, weil sie bei Mahnungen und Sammeltypen falsch wäre.
 Recherche: `docs/entwurf/fristen.md`.
@@ -320,16 +332,16 @@ Graphen. `vocab/facet-doctype.ttl` wird dafür in `doctype.ttl` umbenannt; `onto
 ## E31 Arten sind SKOS-Konzepte mit Ontologieklasse, Wertebereiche sind eigene Vokabulare
 
 Gegenstands-, Verhältnis-, Termin- und Vorgangsarten sowie Aufbewahrungskategorien sind
-SKOS-Konzepte, die als zweiten Typ eine Klasse der Ontologie tragen (`ont:ItemKind` usw.); so
-bleiben sie in Viewer und Hierarchie, und `tools/build.py` prüft ihre Eigenschaften (E23, E25).
-Startereignis (`start-event`) und Rechtsgrund (`legal-ground`, E21) sind eigene Vokabulare, weil
-Dauer und Verhältnisart einen benannten Wertebereich brauchen. Die Ausnahme eines Stichtags steht
-als `ont:waivedByUsage` an der Stichtagsart (E26), nicht je Instanz. Das ist nur ein Merker: Die
-Zeitbedingung des § 23 EStG (durchgehend oder im Verkaufsjahr und den zwei Vorjahren selbst
-bewohnt) und die Mischnutzung (Anteil, Zeitraum an der Verwendungszuordnung) wertet das
-Ablagesystem aus. Eine wiederkehrende Leistung (Hauptuntersuchung) ist je Fälligkeit eine eigene Instanz; ihr
-Startdatum ist die Erfüllung der vorigen, das Fälligkeitsdatum bleibt abgeleitet. Beispielarten (Fahrzeug, Kfz-Versicherung) stehen in `docs/entwurf/beispiele/`
-und gehören mit #2 in `vocab/`.
+SKOS-Konzepte, die als zweiten Typ genau eine Artklasse der Ontologie tragen (`ont:ItemKind`
+usw.); so bleiben sie in Viewer und Hierarchie, und `tools/build.py` prüft ihre Eigenschaften
+(E23, E25) und dass jede `ont:`-Eigenschaft nur an Subjekten ihrer `rdfs:domain` steht. Startereignis
+(`start-event`) und Rechtsgrund (`legal-ground`, E21) sind eigene Vokabulare, weil Dauer und
+Verhältnisart einen benannten Wertebereich brauchen. `ont:appliesTo` (die Gegenstandsart, an der
+eine Termin- oder Verhältnisart hängt) gilt entlang `skos:broader` abwärts. Eine wiederkehrende
+Leistung (Hauptuntersuchung) nennt ihren Zyklus (`ont:cycle`, nicht `ont:duration`) und ist je
+Fälligkeit eine eigene Instanz; ihr Startdatum ist nur beim Startereignis `last-performance` die
+Erfüllung der vorigen, das Fälligkeitsdatum bleibt abgeleitet. Beispielarten (Fahrzeug,
+Kfz-Versicherung) stehen in `docs/entwurf/beispiele/` und gehören mit #2 in `vocab/`.
 
 ## Offene Fragen
 

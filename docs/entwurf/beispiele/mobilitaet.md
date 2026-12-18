@@ -18,10 +18,11 @@ Rechtsgrund (E21).
 ## Abgeleitete Ordner (Dokument → Ort)
 
 Der Ort entsteht aus dem Ding, an dem das Dokument liegt (`ont:attachedTo`), in der Reihenfolge
-Rechtsträger › Bereich › Ding › Verhältnis (E14, E23). Der Stamm ist der Haushalt des Besitzers.
+Stamm › Bereich › Ding › Verhältnis (E14, E23). Der Stamm ist der Haushalt der Besitzerin
+(`ont:memberOf`, E32); zu ihm gehören Erika Mustermann und Max Muster.
 
 ```
-Haushalt (Erika Mustermann)
+Haushalt Mustermann/Muster (Erika, Max)
 └── Mobilität                         (Bereich der Art „Fahrzeug“)
     └── Ford Fiesta                   (Marke und Modell)
         ├── Prüfbericht Hauptuntersuchung 2025-03-14      (liegt am Fahrzeug, kein Vertrag)

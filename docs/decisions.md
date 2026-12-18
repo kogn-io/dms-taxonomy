@@ -352,6 +352,16 @@ Zyklus); ihr Startdatum ist nur beim Startereignis `last-performance` die
 Erfüllung der vorigen, das Fälligkeitsdatum bleibt abgeleitet. Beispielarten (Fahrzeug,
 Kfz-Versicherung) stehen in `docs/entwurf/beispiele/` und gehören mit #2 in `vocab/`.
 
+## E32 Der Haushalt ist eine eigene Klasse
+
+Der Stamm der natürlichen Personen (E14) ist in der Ontologie die Klasse Haushalt
+(`ont:Household`). Er ist ein Akteur (E3), aber kein Rechtsträger: Partei eines Verhältnisses
+bleiben die Personen, der Haushalt gibt ihnen den gemeinsamen Ort. Eine Person gehört über
+`ont:memberOf` zu genau einem Haushalt, auch allein. Beispiel: Erika und Max, nicht verheiratet,
+schließen eine Hausratversicherung; Parteien sind beide, abgelegt wird sie einmal im Stamm ihres
+Haushalts. Jede juristische Person und jede rechtsfähige Personengesellschaft bleibt ein eigener
+Stamm. Die Mitgliedschaft hat noch keinen Zeitraum; Auszug und Trennung (E20) folgen später.
+
 ## Offene Fragen
 
 Offene Fragen und geplante Arbeit stehen als

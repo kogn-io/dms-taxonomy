@@ -46,8 +46,8 @@ Die Module sagen, welche Arten für wen relevant sind, nicht, wo ein Ordner lieg
 
 Über der Ablage entsteht eine zweite Schicht: die Dinge im Leben (Gegenstände, Verhältnisse,
 Pflichten und Ansprüche, Gestaltungsfristen, Vorgänge), an denen Dokumente als Belege hängen.
-Aus dem Ding folgt der Ablageort in fester Reihenfolge: Rechtsträger › Bereich › Ding ›
-Verhältnis › Vorgang › Zeit, zum Beispiel Haushalt › Mobilität › Auto › Kfz-Versicherung. Der
+Aus dem Ding folgt der Ablageort in fester Reihenfolge: Stamm (Haushalt oder Gesellschaft) ›
+Bereich › Ding › Verhältnis › Vorgang › Zeit, zum Beispiel Haushalt › Mobilität › Auto › Kfz-Versicherung. Der
 Bereich folgt aus der Art des Dings, nicht aus Eigentum oder Verwendung; ein vermietetes Haus
 bleibt unter „Wohnen & Immobilien“ (E24). Jede Art sagt, ob sie einen eigenen Ordner bildet und
 welches Merkmal ihn benennt (E23). Aufbewahrungsfristen nennen Dauer und Startereignis (E6,
@@ -60,8 +60,8 @@ E25). Die Taxonomie liefert dafür nur die Arten; die Dinge selbst legt ein Abla
 
 Als Turtle umgesetzt (Entwurf):
 
-- [`vocab/ontology.ttl`](vocab/ontology.ttl): Klassen und Eigenschaften (Rechtsträger, Akteur,
-  Gegenstand, Verhältnis, Termin mit Leistung, Gestaltungsfrist und Stichtag, Vorgang, Dokument);
+- [`vocab/ontology.ttl`](vocab/ontology.ttl): Klassen und Eigenschaften (Rechtsträger, Haushalt,
+  Akteur, Gegenstand, Verhältnis, Termin mit Leistung, Gestaltungsfrist und Stichtag, Vorgang, Dokument);
   HTML-Darstellung mit Ankern unter `ontology/` im Viewer.
 - [`vocab/alignment.ttl`](vocab/alignment.ttl): Verknüpfung zu RiC-O, PROV-O und DCTERMS.
 - Vokabulare `usage`, `start-event`, `legal-ground`, `retention-category`.

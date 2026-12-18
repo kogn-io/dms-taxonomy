@@ -51,7 +51,7 @@ Quellen: RiC-O 1.1 (22.05.2025, CC BY 4.0), <https://github.com/ICA-EGAD/RiC-O>;
 | Unser Begriff | Entsprechung | Grad |
 |---|---|---|
 | Rechtsträger | `rico:Person`, `rico:CorporateBody` | exakt |
-| Haushalt | `rico:Group` (ausdrücklich keine Körperschaft) | exakt |
+| Haushalt | `rico:Agent`; nicht `rico:Group`, die zwei oder mehr Akteure verlangt (Einpersonenhaushalt) | ähnlich |
 | Akteur | `rico:Agent`, `prov:Agent` | ähnlich |
 | Dokument | `rico:Record`; Datei/Papier `rico:Instantiation` | exakt/ähnlich |
 | Vorgang | `rico:Activity`, `prov:Activity` | ähnlich |

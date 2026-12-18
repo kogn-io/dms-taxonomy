@@ -31,16 +31,24 @@ ont:Actor
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Actor"@en , "Akteur"@de ;
     rdfs:comment
-        "Any party to a relationship, one's own or someone else's: person, company, authority, association. Concrete actors are instance data (E3, E27)."@en ,
-        "Jede Partei eines Verhältnisses, eigene wie fremde: Person, Unternehmen, Behörde, Verein. Konkrete Akteure sind Instanzdaten (E3, E27)."@de .
+        "Anyone who acts or is named in the records, one's own or someone else's: person, household, company, authority, association. Concrete actors are instance data (E3, E27)."@en ,
+        "Jeder, der in der Ablage handelt oder genannt wird, eigene wie fremde: Person, Haushalt, Unternehmen, Behörde, Verein. Konkrete Akteure sind Instanzdaten (E3, E27)."@de .
 
 ont:LegalEntity
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:subClassOf ont:Actor ;
     rdfs:label "Legal entity"@en , "Rechtsträger"@de ;
     rdfs:comment
-        "Natural person, legal person or legally capable partnership. Top filing level (E14): natural persons share one folder (the household, modelled as its own class later); each legal person and each legally capable partnership gets its own. Subclass of actor because one's own company can be a counterparty (E18, E27)."@en ,
-        "Natürliche Person, juristische Person oder rechtsfähige Personengesellschaft. Oberste Ablageebene (E14): Die natürlichen Personen teilen sich einen Stamm (den Haushalt, der als eigene Klasse folgt); jede juristische Person und jede rechtsfähige Personengesellschaft bekommt einen eigenen. Unterklasse von Akteur, weil auch die eigene GmbH Gegenpartei sein kann (E18, E27)."@de .
+        "Natural person, legal person or legally capable partnership. Top filing level (E14, E32): each legal person and each legally capable partnership is a top-level folder of its own; a natural person is filed under its household (ont:memberOf). Subclass of actor because one's own company can be a counterparty (E18, E27)."@en ,
+        "Natürliche Person, juristische Person oder rechtsfähige Personengesellschaft. Oberste Ablageebene (E14, E32): Jede juristische Person und jede rechtsfähige Personengesellschaft ist ein eigener Stamm; eine natürliche Person liegt unter ihrem Haushalt (ont:memberOf). Unterklasse von Akteur, weil auch die eigene GmbH Gegenpartei sein kann (E18, E27)."@de .
+
+ont:Household
+    a owl:Class ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:subClassOf ont:Actor ;
+    rdfs:label "Household"@en , "Haushalt"@de ;
+    rdfs:comment
+        "The natural persons who live and keep house together; also a single person. Top-level folder of its members, so that joint contracts (household contents insurance of an unmarried couple, a flat-share lease) have one place (E14, E20, E32). An actor, but not a legal entity: it is never party to a relationship, its members are."@en ,
+        "Die natürlichen Personen, die zusammen wohnen und wirtschaften; auch eine einzelne Person. Stamm seiner Mitglieder, damit gemeinsame Verträge (Hausratversicherung eines unverheirateten Paars, WG-Mietvertrag) einen Ort haben (E14, E20, E32). Ein Akteur, aber kein Rechtsträger: Partei eines Verhältnisses sind nie der Haushalt, sondern seine Mitglieder."@de .
 
 ont:Item
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -188,10 +196,19 @@ ont:party
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "party"@en , "Partei"@de ;
     rdfs:comment
-        "Legal entity taking part in the relationship; two top-level folders are possible (E18, E20)."@en ,
-        "Rechtsträger, der am Verhältnis beteiligt ist; auch zwei Stämme sind möglich (E18, E20)."@de ;
+        "Legal entity taking part in the relationship. Its top-level folder is the party itself, for a natural person its household (E32); two top-level folders are possible (E18, E20)."@en ,
+        "Rechtsträger, der am Verhältnis beteiligt ist. Sein Stamm ist er selbst, bei einer natürlichen Person ihr Haushalt (E32); auch zwei Stämme sind möglich (E18, E20)."@de ;
     rdfs:domain ont:Relationship ;
     rdfs:range ont:LegalEntity .
+
+ont:memberOf
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "member of household"@en , "gehört zum Haushalt"@de ;
+    rdfs:comment
+        "Household the natural person belongs to; it is the person's top-level folder (E14, E32). Only for natural persons. Without a period: who moved out when is not yet recorded."@en ,
+        "Haushalt, zu dem die natürliche Person gehört; er ist ihr Stamm (E14, E32). Nur für natürliche Personen. Ohne Zeitraum: wer wann ausgezogen ist, wird noch nicht erfasst."@de ;
+    rdfs:domain ont:LegalEntity ;
+    rdfs:range ont:Household .
 
 ont:counterparty
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;

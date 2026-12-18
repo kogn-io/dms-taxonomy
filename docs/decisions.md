@@ -227,9 +227,11 @@ Ob ein neues Ding einen eigenen Ordner bekommt, wo er liegt und wie er heißt, f
 Art, nicht aus der Einschätzung eines Agenten. Jede Art von Ding trägt dazu drei Angaben als
 eigene Eigenschaften (nicht im Text der `skos:scopeNote`, damit `tools/build.py` sie prüfen
 kann): ob sie einen eigenen Ordner bildet, in welchem Bereich er liegt und welches Merkmal aus
-dem Dokument ihn benennt (beim Fahrzeug Marke und Modell). Arten ohne eigenen Ordner gehen in
-den Belegstapel (E17). Fehlt das benennende Merkmal im Dokument, gibt es keinen abgeleiteten
-Ersatznamen; wie dann nachgefragt wird, ist Ablauf.
+dem Dokument ihn benennt (beim Fahrzeug Marke und Modell). Eine Art ohne eigenen Ordner nennt
+höchstens einen Ort für ihre Belege: den Gegenstand (die Grundschuld liegt im Ordner der
+Immobilie) oder den Bereich (der Ausweis direkt unter „Identität & Personenstand“); ohne beides
+gehen sie in den Belegstapel (E17). Fehlt das benennende Merkmal im Dokument, gibt es keinen
+abgeleiteten Ersatznamen; wie dann nachgefragt wird, ist Ablauf.
 
 Die Pfadregel aus E14 (Stamm / Bereich / Ding / Verhältnis / Vorgang / Zeit) ist eine
 feste Zitierreihenfolge: Aus den Facetten eines Dokuments entsteht in dieser Reihenfolge genau

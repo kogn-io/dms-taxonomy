@@ -14,7 +14,8 @@
 # Eine Verhältnisart mit eigenem Ordner liegt bei einer Gegenstandsart (ont:appliesTo) oder in einem
 # Bereich (ont:folderArea), eine ohne eigenen Ordner legt ihre Belege dort direkt ab (E23).
 # Eine Versicherung liegt bei dem Ding, das sie absichert (E21). Die Abschnitte folgen den Bereichen;
-# die Arten der Einzeltätigkeit (Modul Geschäft-Kern, E34) stehen am Ende.
+# die Arten der Einzeltätigkeit (Geschäft-Kern und Erweiterung Einzeltätigkeit, E34) stehen am Ende;
+# welche Art zu welchem Modul gehört, ist noch nicht maschinenlesbar.
 # Stand: Entwurf für den Feldversuch.
 
 rec:relationship-kind
@@ -546,7 +547,7 @@ rk:leisure-contract
     ont:folderNameFeature "Anbieter"@de , "provider"@en .
 
 
-# --- Einzeltätigkeit (Modul Geschäft-Kern, E19, E34) ---
+# --- Einzeltätigkeit (Geschäft-Kern und Erweiterung Einzeltätigkeit, E19, E34) ---
 
 rk:self-employment
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -571,8 +572,8 @@ rk:chamber-membership
 rk:artists-social-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
     skos:prefLabel "Artists' social insurance"@en , "Künstlersozialkasse"@de ;
-    skos:definition "Compulsory insurance of self-employed artists and publicists through the Künstlersozialkasse."@en ,
-        "Die Pflichtversicherung selbstständiger Künstler und Publizisten über die Künstlersozialkasse."@de ;
+    skos:definition "Compulsory insurance of self-employed artists and publicists through the Künstlersozialkasse, or the levy a business pays to it as a user of artistic work."@en ,
+        "Die Pflichtversicherung selbstständiger Künstler und Publizisten über die Künstlersozialkasse oder die Abgabe, die ein Betrieb als Verwerter künstlerischer Leistungen an sie zahlt."@de ;
     skos:scopeNote "E.g. notice of insurance obligation, contribution notice, annual income estimate. Also the levy a business pays as a user of artistic work."@en ,
         "Z. B. Feststellungsbescheid, Beitragsbescheid, jährliche Einkommensmeldung. Auch die Abgabe, die ein Betrieb als Verwerter zahlt."@de ;
     ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;

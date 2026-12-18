@@ -17,7 +17,8 @@ Checks (build fails on any error):
   - ontology terms have de/en labels and comments, domain and range; no unknown ont: term is used
   - every ont: property is used only on subjects typed with a class of its rdfs:domain; a concept
     carries at most one kind class
-  - item and relationship kinds carry the folder properties (E23), formative deadline kinds, key
+  - item and relationship kinds carry the folder properties (E23); a kind without own folder names no
+    folder and states at most one place for its records; formative deadline kinds, key
     date kinds and retention categories (except rc:permanent) carry duration with start event,
     performance kinds cycle and/or duration with start event (E25), values come from the right
     vocabulary
@@ -111,7 +112,7 @@ VALUE_SCHEME = {
     ONT.documentType: "doctype",
 }
 # Schemes whose top concepts are the areas of the filing tree (E1, E14); all others are facets.
-AREA_SCHEMES = {"private"}
+AREA_SCHEMES = {"private", "business"}
 INSTANCE_CLASSES = (ONT.Actor, ONT.LegalEntity, ONT.Household, ONT.Item, ONT.Relationship, ONT.DatedEvent,
                     ONT.Performance, ONT.FormativeDeadline, ONT.KeyDate, ONT.Proceeding, ONT.Record, ONT.UsageAssignment)
 # Instance class -> class of its kind.
@@ -252,8 +253,13 @@ def validate_ontology(g):
             if count(c, ONT.folderArea) != 1:
                 errors.append(f"{name}: item kind with own folder needs exactly one ont:folderArea")
             feature_ok(c, name)
-        elif count(c, ONT.folderArea) or count(c, ONT.folderNameFeature):
-            errors.append(f"{name}: item kind without own folder must not state folder area or naming feature")
+        else:
+            # Without own folder: the records lie directly in the area (ont:folderArea) or, without
+            # an area, in the receipt stack (E17, E23); nothing names a folder.
+            if count(c, ONT.folderArea) > 1:
+                errors.append(f"{name}: item kind has at most one ont:folderArea")
+            if count(c, ONT.folderNameFeature):
+                errors.append(f"{name}: item kind without own folder must not state a naming feature")
         check_area(c, name)
     # Relationship kinds (E21, E23): legal ground, own folder, naming feature, and where the folder lies:
     # at an item kind (ont:appliesTo) or in an area (ont:folderArea), exactly one of them (E11, E15).
@@ -270,8 +276,14 @@ def validate_ontology(g):
             if count(c, ONT.appliesTo) + count(c, ONT.folderArea) != 1:
                 errors.append(f"{name}: relationship kind with own folder needs exactly one of "
                               "ont:appliesTo and ont:folderArea")
-        elif count(c, ONT.folderNameFeature) or count(c, ONT.folderArea):
-            errors.append(f"{name}: relationship kind without own folder must not state folder area or naming feature")
+        else:
+            # Without own folder: the records lie in the folder of the item (ont:appliesTo), directly in
+            # the area (ont:folderArea) or in the receipt stack (E17, E23); nothing names a folder.
+            if count(c, ONT.folderNameFeature):
+                errors.append(f"{name}: relationship kind without own folder must not state a naming feature")
+            if count(c, ONT.appliesTo) + count(c, ONT.folderArea) > 1:
+                errors.append(f"{name}: relationship kind without own folder states at most one of "
+                              "ont:appliesTo and ont:folderArea")
         check_area(c, name)
     # Durations, cycles and start events (E25, E26, E29): a deadline (duration) always has a start event; a
     # performance kind may state a cycle, a deadline or both; only a one-off performance kind and rc:permanent

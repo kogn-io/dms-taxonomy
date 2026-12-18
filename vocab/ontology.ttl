@@ -448,8 +448,8 @@ ont:folderArea
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "folder area"@en , "Bereich des Ordners"@de ;
     rdfs:comment
-        "Area in which the folder of this kind lies; follows from the kind of thing, never from ownership or usage (E23, E24). A relationship kind states this only if it has no item kind (ont:appliesTo)."@en ,
-        "Bereich, in dem der Ordner dieser Art liegt; folgt aus der Art des Dings, nie aus Eigentum oder Verwendung (E23, E24). Eine Verhältnisart nennt ihn nur, wenn sie keine Gegenstandsart hat (ont:appliesTo)."@de ;
+        "Area in which the folder of this kind lies, or for a kind without own folder the records themselves; follows from the kind of thing, never from ownership or usage (E23, E24). A relationship kind states this only if it has no item kind (ont:appliesTo)."@en ,
+        "Bereich, in dem der Ordner dieser Art liegt, bei einer Art ohne eigenen Ordner die Belege selbst; folgt aus der Art des Dings, nie aus Eigentum oder Verwendung (E23, E24). Eine Verhältnisart nennt ihn nur, wenn sie keine Gegenstandsart hat (ont:appliesTo)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
     rdfs:range skos:Concept .
 
@@ -484,8 +484,8 @@ ont:hasOwnFolder
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "has own folder"@en , "hat eigenen Ordner"@de ;
     rdfs:comment
-        "Whether a thing of this kind forms its own folder. Otherwise its receipts go into the receipt stack (E17, E23)."@en ,
-        "Ob ein Ding dieser Art einen eigenen Ordner bildet. Sonst gehen seine Belege in den Belegstapel (E17, E23)."@de ;
+        "Whether a thing of this kind forms its own folder. Otherwise its records lie in the folder of the item (ont:appliesTo), directly in the area (ont:folderArea) or, without either, in the receipt stack (E17, E23)."@en ,
+        "Ob ein Ding dieser Art einen eigenen Ordner bildet. Sonst liegen seine Belege im Ordner des Gegenstands (ont:appliesTo), direkt im Bereich (ont:folderArea) oder, ohne beides, im Belegstapel (E17, E23)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
     rdfs:range xsd:boolean .
 

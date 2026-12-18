@@ -268,7 +268,9 @@ Kalenderjahres, Abnahme oder Ende des Verhältnisses. Beispiel: Eine Handwerkerr
 die Gewährleistung aus der Abnahme am 10.07.2026 läuft fünf Jahre (bis 10.07.2031). E6 nimmt
 das spätere Ende. Die Arten tragen Dauer und Startereignis; das Datum bleibt eine Sicht. Ein Startdatum, das alle
 Belege eines Verhältnisses teilen (die Abnahme eines Werkvertrags), steht einmal am Verhältnis
-(`ont:startDate`), nicht an jedem Beleg.
+(`ont:startDate`), nicht an jedem Beleg; mehrere Teilabnahmen an einem Vertrag bildet das Modell
+noch nicht ab. Eine Frist, die je Fälligkeit einer wiederkehrenden Leistung neu läuft, beginnt mit dem
+Ende ihrer Periode (Umsatzsteuer-Voranmeldung), eine Frist aus einem Bescheid mit seiner Bekanntgabe.
 Vorbild ist der Auslöser der Aufbewahrung in MoReq2010 (`docs/entwurf/vorbilder.md`).
 
 ## E26 Stichtage sind eine dritte Art von Termin
@@ -321,7 +323,10 @@ Verhältnis- oder Leistungsart schlägt sie vor wie der Dokumenttyp die gesetzli
 einzelnen Beleg ist sie änderbar. Ein Beleg kann mehrere Kategorien tragen (`ont:retentionCategory`), unabhängig vom Ablageort; das
 späteste Fristende gilt. Nur eine Kategorie „dauerhaft aufbewahren“ hat weder Dauer noch
 Startereignis. Das Fristende heißt nur „darf gelöscht werden“, nie automatisches Löschen. Eine Verlängerung durch eine noch offene
-Steuerfestsetzung (Ablaufhemmung, § 147 Abs. 3 AO) ist eine weitere Bindung nach E6.
+Steuerfestsetzung (§ 147 Abs. 3 Satz 5 AO) ist eine weitere Bindung nach E6, keine Kategorie: Ihr Ende ist das der
+Festsetzungsfrist, die eine Steuererklärung bis zu drei Jahre später beginnen lässt (Anlaufhemmung, § 170 AO) und ein
+Einspruch oder eine Außenprüfung hinausschiebt (Ablaufhemmung, § 171 AO). Ein Anspruch aus Gewährleistung ist dagegen
+eine Kategorie, weil Dauer und Startereignis feststehen (zwei Jahre ab Abnahme oder Ablieferung, am Bauwerk fünf).
 Verworfen: Frist direkt am Dokumenttyp, weil sie bei Mahnungen und Sammeltypen falsch wäre.
 Recherche: `docs/entwurf/fristen.md`.
 

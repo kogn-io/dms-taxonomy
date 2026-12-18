@@ -1,6 +1,8 @@
 # Entwurf: gesetzliche Aufbewahrungsfristen je Dokumenttyp (Issue #5)
 
-Stand der Recherche: 2026-12-17. Recherche als Grundlage für #5; noch nicht ins Vokabular übernommen.
+Stand der Recherche: 2026-12-17, am Gesetzestext nachgeprüft am 2026-12-18. Übernommen in
+`vocab/retention-category.ttl` und `vocab/start-event.ttl` (Umfang: Privathaushalt und Tätigkeit einer
+natürlichen Person; Gesellschaften und Arbeitgeberpflichten folgen mit #15). Abschnitt 8 nennt, was wohin ging.
 Dokumenttypen aus `vocab/doctype.ttl` (15 Konzepte). Schreibweise nach E25: **Dauer + Startereignis**.
 
 ## 0. Prüfstatus der Quellen (ehrlich)
@@ -9,14 +11,14 @@ Dokumenttypen aus `vocab/doctype.ttl` (15 Konzepte). Schreibweise nach E25: **Da
 |---|---|
 | § 147 AO https://www.gesetze-im-internet.de/ao_1977/__147.html | ja (Abs. 1, 3, 4, Fußnote zu Art. 97 §§ 19a, 19b, 37 EGAO) |
 | § 257 HGB https://www.gesetze-im-internet.de/hgb/__257.html | ja (Abs. 1–5) |
-| § 14b UStG https://www.gesetze-im-internet.de/ustg_1980/__14b.html | ja für Abs. 1 Sätze 1–4 und Satz „Nichtunternehmer, § 14 Abs. 2 Satz 2 Nr. 3 → zwei Jahre“; **Fristbeginn der Zweijahresfrist nur aus Sekundärquellen** (Ende des Kalenderjahres der Rechnungsausstellung) |
+| § 14b UStG https://www.gesetze-im-internet.de/ustg_1980/__14b.html | ja (Abs. 1 Sätze 1–5; Satz 5 verweist für die zwei Jahre auf die Sätze 2 und 3, also Beginn mit Schluss des Kalenderjahres der Rechnungsausstellung); Übergang § 27 Abs. 40 UStG |
 | Art. 97 § 19a EGAO https://www.gesetze-im-internet.de/aoeg_1977/art_97__19a.html | ja (Abs. 1–3); Änderung von Abs. 3 durch Art. 17 G. v. 22.12.2025 über https://www.buzer.de/gesetz/1652/al233399-0.htm (Sekundärquelle) |
-| § 41 EStG https://www.gesetze-im-internet.de/estg/__41.html | ja (Abs. 1 Satz 9, Lohnkonto) |
+| § 41 EStG https://www.gesetze-im-internet.de/estg/__41.html | ja (Abs. 1 Satz 9, Lohnkonto); § 35a Abs. 5 EStG, § 23 EStG |
 | § 28f SGB IV https://www.gesetze-im-internet.de/sgb_4/__28f.html | ja |
 | § 50 Abs. 8 EStDV https://www.gesetze-im-internet.de/estdv_1955/__50.html | ja |
-| § 169 AO https://www.gesetze-im-internet.de/ao_1977/__169.html | ja (Dauer 1/4/5/10 Jahre); **§ 170 AO (Fristbeginn, Anlaufhemmung) nicht abgerufen** |
+| § 169 AO https://www.gesetze-im-internet.de/ao_1977/__169.html | ja (Dauer 1/4/5/10 Jahre); § 170 AO (Beginn, Anlaufhemmung) und § 171 AO (Ablaufhemmung) ebenfalls |
 | § 22 UStG https://www.gesetze-im-internet.de/ustg_1980/__22.html | ja (nur 10 Jahre für Sonderfälle § 18 Abs. 4c–4e, 18i–18k, 21a; kein Bezug zu Privathaushalt) |
-| **GoBD (BMF)** | **nein**: bundesfinanzministerium.de lieferte HTTP 503. Randziffern nicht selbst geprüft. Bekannt aus Sekundärquellen: GoBD vom 28.11.2019, geändert 2024 und am 14.07.2025 (E-Rechnung). **Vor Übernahme ins Vokabular die Rz. zu Aufbewahrung gegen das PDF prüfen.** |
+| **GoBD (BMF)** | ja: Grundfassung 28.11.2019 (Kopie LfSt Bayern), Rz. 61–66 und 113–135; 2. Änderung vom 14.07.2025 (BMF-PDF). Die Änderung vom 11.03.2024 nur aus Sekundärquelle. **Die GoBD nennen keine Aufbewahrungsdauern**; die stehen in § 147 Abs. 3 AO und § 257 Abs. 4 HGB. Die GoBD regeln Form, Umfang und Ordnung. |
 | Übrige Aussagen zur Auslegung (EÜR, Verträge, Dauerverhältnisse, Empfehlungen) | Sekundärquellen/Praxis, jeweils als solche markiert |
 
 ## 1. Kernregeln (Primärquelle)
@@ -29,12 +31,12 @@ Dokumenttypen aus `vocab/doctype.ttl` (15 Konzepte). Schreibweise nach E25: **Da
 | Buchungsbelege (Nr. 4) | **8 Jahre** (zuvor 10) | Schluss des Kalenderjahres, in dem der Beleg entstanden ist | § 147 Abs. 1 Nr. 4, Abs. 3, 4 AO; § 257 Abs. 1 Nr. 4, Abs. 4, 5 HGB |
 | Empfangene Handels-/Geschäftsbriefe (Nr. 2), Wiedergaben abgesandter (Nr. 3), sonstige steuerlich bedeutsame Unterlagen (Nr. 5) | 6 Jahre | Schluss des Kalenderjahres des Empfangs bzw. Absendens bzw. der Entstehung | § 147 Abs. 1 Nr. 2, 3, 5, Abs. 3, 4 AO; § 257 Abs. 1 Nr. 2, 3, Abs. 4, 5 HGB |
 | Rechnungen (Doppel ausgestellter, alle erhaltenen) beim Unternehmer | 8 Jahre | Schluss des Kalenderjahres der Rechnungsausstellung; § 147 Abs. 3 AO bleibt unberührt | § 14b Abs. 1 Satz 1, 3 UStG |
-| Rechnung/Beleg bei Nichtunternehmer-Leistungsempfänger, Leistung nach § 14 Abs. 2 Satz 1 Nr. 3 UStG (Werklieferung/sonstige Leistung im Zusammenhang mit einem Grundstück) | **2 Jahre** | Schluss des Kalenderjahres der Rechnungsausstellung (nur Sekundärquelle) | § 14b Abs. 1 Satz 5 UStG (der Seitentext nennt „§ 14 Abs. 2 Satz 2 Nr. 3“ in der Zusammenfassung des Abrufwerkzeugs; inhaltlich ist die Grundstücks-Leistung gemeint, **Absatz-/Satzzählung am Gesetzestext nachprüfen**) |
+| Rechnung, Zahlungsbeleg oder andere beweiskräftige Unterlage beim Leistungsempfänger, der nicht Unternehmer ist oder die Leistung nichtunternehmerisch verwendet; Leistung: **steuerpflichtige** Werklieferung oder sonstige Leistung im Zusammenhang mit einem Grundstück | **2 Jahre** | Schluss des Kalenderjahres der Rechnungsausstellung | § 14b Abs. 1 Satz 5 i. V. m. § 14 Abs. 2 Satz 2 Nr. 3 UStG |
 | Lohnkonto | bis Ablauf des 6. Kalenderjahres nach der letzten eingetragenen Lohnzahlung | Jahr der letzten Lohnzahlung | § 41 Abs. 1 Satz 9 EStG |
 | Entgeltunterlagen, Beitragsabrechnungen/-nachweise (Arbeitgeber) | bis Ablauf des Kalenderjahres, das auf die letzte Betriebsprüfung folgt | letzte Prüfung nach § 28p SGB IV; Privathaushalte als Arbeitgeber nach Satz 2 ausgenommen | § 28f Abs. 1 SGB IV |
 | Zuwendungsbestätigung (Spendenquittung) beim Spender | 1 Jahr | Bekanntgabe der Steuerfestsetzung | § 50 Abs. 8 Satz 2 EStDV |
 
-**Ablaufhemmung** (§ 147 Abs. 3 Satz 5 AO): Die Frist läuft nicht ab, „soweit und solange die Unterlagen für Steuern von Bedeutung sind, für welche die Festsetzungsfrist noch nicht abgelaufen ist“; § 169 Abs. 2 Satz 2 AO gilt nicht. Festsetzungsfrist nach § 169 Abs. 2 AO: 4 Jahre (Regel), 5 Jahre (leichtfertige Verkürzung), 10 Jahre (Hinterziehung). Beginn nach § 170 AO (nicht geprüft, i. d. R. Ende des Kalenderjahres der Steuerentstehung bzw. spätere Anlaufhemmung bei Abgabe). Folge für das Modell: Das **Ende** ist nie nur „Dauer ab Startereignis“, sondern das spätere von Fristende und Festsetzungsende. Das passt zu E6, das Ereignis „Ende der Festsetzungsfrist“ ist aber ein dritter Maßstab neben „Dokumenttyp-Frist“ und „Bindung“.
+**Ablaufhemmung** (§ 147 Abs. 3 Satz 5 AO): Die Frist läuft nicht ab, „soweit und solange die Unterlagen für Steuern von Bedeutung sind, für welche die Festsetzungsfrist noch nicht abgelaufen ist“; § 169 Abs. 2 Satz 2 AO gilt nicht. Festsetzungsfrist nach § 169 Abs. 2 AO: 4 Jahre (Regel), 5 Jahre (leichtfertige Verkürzung), 10 Jahre (Hinterziehung). Beginn nach § 170 Abs. 1 AO mit Ablauf des Jahres, in dem die Steuer entstanden ist; ist eine Erklärung oder Anmeldung einzureichen, erst mit Ablauf des Jahres der Einreichung, **spätestens mit Ablauf des dritten Kalenderjahres** nach der Entstehung (Anlaufhemmung, § 170 Abs. 2 Nr. 1 AO). Beispiel: Einkommensteuer 2026 entsteht am 31.12.2026, die Frist beginnt spätestens am 31.12.2029 und endet in der Regel spätestens am 31.12.2033. Bei Erbschaft und Schenkung beginnt sie erst, wenn der Erwerber vom Erwerb erfährt bzw. das Finanzamt von der Schenkung (§ 170 Abs. 5 AO). § 171 AO hemmt den Ablauf, u. a. bei Antrag, Einspruch oder Klage, Außenprüfung, vorläufiger Festsetzung, Grundlagenbescheid. Folge für das Modell (E29): Das Ende ist das spätere von Fristende und Ende der Festsetzungsfrist; die Festsetzungsfrist ist eine Bindung nach E6, keine eigene Kategorie und kein Startereignis.
 
 **Weitere Primärbefunde:**
 - Kürzere Fristen nach außersteuerlichen Gesetzen ändern § 147 AO nicht (Abs. 3 Satz 2). Außersteuerliche Fristen sind für uns nicht gefragt.
@@ -44,10 +46,10 @@ Dokumenttypen aus `vocab/doctype.ttl` (15 Konzepte). Schreibweise nach E25: **Da
 ## 2. BEG IV: 8 Jahre und Übergangsregel
 
 - § 147 Abs. 3 Satz 1 AO und § 257 Abs. 4 HGB nennen für Buchungsbelege jetzt 8 Jahre; § 14b Abs. 1 UStG ebenfalls 8 Jahre (alle geprüft).
-- Gesetz: Viertes Bürokratieentlastungsgesetz, G. v. 23.10.2024, BGBl. 2024 I Nr. 323 (Datum/Fundstelle aus Suchergebnis zu Art. 3 Nr. 2 und 5, Angabe daher nur als Hinweis; gesetzliche Zählung bitte im BGBl. prüfen).
-- **Übergangsregel Art. 97 § 19a Abs. 2 EGAO (geprüft):** Die Fassung ab 01.01.2025 gilt erstmals für **alle** Unterlagen, deren Frist nach der bis 31.12.2024 geltenden Fassung am Stichtag noch nicht abgelaufen war. Die Annahme „gilt nur für Belege ab 2025“ ist **falsch**. Beispiel: Ein Beleg von 2016 hätte nach alter Frist bis 31.12.2026 gelaufen; nach neuer Frist endet er mit Ablauf von 2024 (8 Jahre ab Ende 2016) und war am Stichtag 31.12.2024 nach altem Recht noch nicht abgelaufen, also gilt die neue Frist: er darf ab 01.01.2025 vernichtet werden (vorbehaltlich Ablaufhemmung). Für das Vokabular heißt das: 8 Jahre ohne Stichtagsstaffel; das Datum ist eine abgeleitete Sicht.
+- Gesetz: Viertes Bürokratieentlastungsgesetz, BGBl. 2024 I Nr. 323, verkündet am 29.10.2024 (geprüft); das Gesetzesdatum 23.10.2024 nur aus Sekundärquelle.
+- **Übergangsregel Art. 97 § 19a Abs. 2 EGAO (geprüft):** Die Fassung ab 01.01.2025 gilt erstmals für **alle** Unterlagen, deren Frist nach der bis 31.12.2024 geltenden Fassung am Stichtag noch nicht abgelaufen war. Die Annahme „gilt nur für Belege ab 2025“ ist **falsch**. Beispiel: Ein Beleg von 2016 hätte nach alter Frist bis 31.12.2026 gelaufen; nach neuer Frist endet er mit Ablauf von 2024 (8 Jahre ab Ende 2016) und war am Stichtag 31.12.2024 nach altem Recht noch nicht abgelaufen, also gilt die neue Frist: er darf ab 01.01.2025 vernichtet werden (vorbehaltlich Ablaufhemmung). Für das Vokabular heißt das: 8 Jahre ohne Stichtagsstaffel; das Datum ist eine abgeleitete Sicht. Für Rechnungen nach § 14b UStG gilt dieselbe Übergangsregel in § 27 Abs. 40 UStG (geprüft).
 - **Ausnahme Kreditinstitute, Versicherungsunternehmen unter Versicherungsaufsicht, Wertpapierinstitute:** 10 Jahre für Buchungsbelege (§ 147 Abs. 3 Satz 1 AO a. F. gilt nach Art. 97 § 19a Abs. 3 EGAO weiter; § 257 Abs. 4 Satz 2 HGB). Abs. 3 wurde durch Art. 17 G. v. 22.12.2025 (BGBl. 2025 I Nr. 369) neu gefasst; zuvor Übergang nur bis 01.01.2026 (Sekundärquelle buzer.de). **Für die Taxonomie irrelevant**, solange keine Banken/Versicherer als Rechtsträger vorgesehen sind (E3: Akteure sind keine Konzepte).
-- Wo Sekundärquellen „ab 2027“ o. ä. nennen, ist das nicht belegt; ignoriert.
+- Ab 01.01.2027 ändert sich keine Dauer, aber die Grenze in § 147a Abs. 1 AO (Überschusseinkünfte) steigt von 500.000 € auf 750.000 € (Abschnitt 8).
 
 ## 3. Tabelle je Dokumenttyp
 
@@ -59,7 +61,7 @@ Fristende immer: **späteres von** Fristablauf und Ablaufhemmung (§ 147 Abs. 3 
 |---|---|---|---|---|
 | U | 6 Jahre (Handelsbrief) | Schluss des Kalenderjahres des Empfangs/Absendens der Vertragsurkunde bzw. Vertragskorrespondenz | § 257 Abs. 1 Nr. 2/3, Abs. 4, 5 HGB; § 147 Abs. 1 Nr. 2/3, Abs. 3, 4 AO | Vertrag ist Handelsbrief, wenn er ein Handelsgeschäft betrifft (§ 257 Abs. 2 HGB). |
 | U | 8 Jahre | Schluss des Kalenderjahres der Entstehung | § 147 Abs. 1 Nr. 4 AO | nur, wenn der Vertrag **selbst Buchungsbeleg** ist (etwa Kaufvertrag/Leasingvertrag als Grundlage einer Buchung). Praxisregel, nicht gesetzlich eindeutig. |
-| S | 6 Jahre | Schluss des Kalenderjahres | § 147 Abs. 1 Nr. 2/3 bzw. Nr. 5 AO | Ob „Geschäftsbrief“ nach AO bei EÜR-Pflichtigen greift: h. M. ja; Primärquelle (GoBD) nicht geprüft. |
+| S | 6 Jahre | Schluss des Kalenderjahres | § 147 Abs. 1 Nr. 2/3 bzw. Nr. 5 AO | Auch EÜR-Pflichtige bewahren nach § 147 Abs. 1 AO auf (GoBD Rz. 115). |
 | P | keine Pflicht | – | – | Ausnahme Verwendung: wird der Vertrag steuerlich bedeutsam (Vermietung, Kapitalanlage, Haltefrist § 23 EStG) → Nr. 5/Bindung (E6, E13). |
 | E | solange Vertrag läuft + 3 Jahre (Verjährungsorientierung) | Ende des Vertragsverhältnisses | – | Verjährung § 195, 199 BGB wäre Anspruchsfrist, gehört zu den Arten. Als Empfehlung hier nur Hinweis. Verträge mit Dauerwirkung (Lebens-/Rentenversicherung, Kauf Immobilie, Darlehen, Erbschaft): unbefristet/bis Ende der Bindung. |
 
@@ -88,9 +90,9 @@ Betriebliche Steuerrelevanz: Prämien sind Betriebsausgaben (Nr. 4 am Zahlungsbe
 | Fall | Dauer | Startereignis | Grundlage |
 |---|---|---|---|
 | U (Ein- und Ausgang) | **8 Jahre** | Schluss des Kalenderjahres der Rechnungsausstellung (UStG) bzw. der Belegentstehung (AO/HGB) | § 14b Abs. 1 UStG; § 147 Abs. 1 Nr. 4, Abs. 3, 4 AO; § 257 Abs. 1 Nr. 4, Abs. 4, 5 HGB |
-| S (EÜR, Freiberufler, Kleinunternehmer?) | **8 Jahre für Rechnungen** | wie oben | § 14b Abs. 1 UStG gilt für **Unternehmer** unabhängig von der Gewinnermittlung (Wortlaut geprüft). Ob **Kleinunternehmer** (§ 19 UStG) § 14b erfüllen müssen: nicht geprüft; offen. |
-| S (sonstige Betriebsausgabenbelege ohne Rechnung) | 6 Jahre | Schluss des Kalenderjahres der Entstehung | § 147 Abs. 1 Nr. 5 AO | Praxis; Auslegung Nr. 4 vs. 5 bei EÜR ist in Sekundärquellen uneinheitlich, GoBD-Rz. ungeprüft. |
-| P (Bau/Grundstück) | **2 Jahre** | Schluss des Kalenderjahres der Rechnungsausstellung (nur Sekundärquelle) | § 14b Abs. 1 Satz 5 UStG i. V. m. § 14 Abs. 2 Nr. 3 UStG | Pflicht des **Leistungsempfängers**, der nicht Unternehmer ist oder die Leistung nicht unternehmerisch nutzt. Gegenstand: Rechnung oder Beleg, nicht „Baumarkteinkauf“. Verstoß = Ordnungswidrigkeit (Sekundärquelle, bis 500 €). Hinweispflicht des Leistenden § 14 Abs. 4 Nr. 9 UStG (geprüft als Verweis). |
+| S (EÜR, Freiberufler, Kleinunternehmer) | **8 Jahre für Rechnungen** | wie oben | § 14b Abs. 1 UStG gilt für **Unternehmer** unabhängig von der Gewinnermittlung. § 19 Abs. 1 Satz 2 UStG nimmt § 14b nicht aus, also auch für **Kleinunternehmer** (Wortlaut geprüft; Folgerung ohne Verwaltungsquelle). |
+| S (sonstige Betriebsausgabenbelege ohne Rechnung) | 6 oder 8 Jahre | Schluss des Kalenderjahres der Entstehung | § 147 Abs. 1 Nr. 4 bzw. 5 AO | Nr. 4 oder 5 bei EÜR entscheiden weder Gesetz noch GoBD (Rz. 115 sagt nur, dass EÜR-Pflichtige nach § 147 Abs. 1 AO aufbewahren). Vorsichtig: 8 Jahre (Buchungsbeleg). |
+| P (Bau/Grundstück) | **2 Jahre** | Schluss des Kalenderjahres der Rechnungsausstellung | § 14b Abs. 1 Satz 5 i. V. m. § 14 Abs. 2 Satz 2 Nr. 3 UStG | Pflicht des **Leistungsempfängers**, der nicht Unternehmer ist oder die Leistung nicht unternehmerisch nutzt; nur **steuerpflichtige** Leistungen (nicht Vermietung). Gegenstand: Rechnung, Zahlungsbeleg oder andere beweiskräftige Unterlage, nicht „Baumarkteinkauf“. Verstoß = Ordnungswidrigkeit, Geldbuße bis 1.000 € (§ 26a Abs. 2 Nr. 3, Abs. 3 UStG). Hinweispflicht des Leistenden § 14 Abs. 4 Nr. 9 UStG. |
 | P (sonst) | keine Pflicht | – | – | Ausnahme: Rechnung als Beleg für Steuerermäßigung, Abschreibung, Werbungskosten; dann Verwendung/Bindung nach E6, E13. |
 | E | siehe 5 | | | |
 
@@ -111,7 +113,7 @@ Betriebliche Steuerrelevanz: Prämien sind Betriebsausgaben (Nr. 4 am Zahlungsbe
 | U | 8 Jahre | Schluss des Kalenderjahres der Belegentstehung | § 147 Abs. 1 Nr. 4 AO; § 257 Abs. 1 Nr. 4 HGB |
 | S | 8 Jahre (wenn Kleinbetragsrechnung/Rechnung: § 14b UStG), sonst 6 Jahre | wie oben | § 14b UStG; § 147 Abs. 1 Nr. 4 bzw. 5 AO |
 | P | keine Pflicht; bei Bau/Grundstücksleistung 2 Jahre | Schluss des Kalenderjahres der Rechnungsausstellung | § 14b Abs. 1 Satz 5 UStG (Beleg) |
-| E | Garantiefall, Steuerabzug § 35a EStG (Nachweis auf Verlangen) bis Bescheid bestandskräftig | Bekanntgabe des Bescheids | – |
+| E | Garantiefall, Steuerabzug § 35a EStG bis Bescheid bestandskräftig | Bekanntgabe des Bescheids | – (§ 35a Abs. 5 Satz 3 EStG verlangt Rechnung und unbare Zahlung, nennt aber keine Aufbewahrungsfrist) |
 
 **Unscharf:** „Zahlungsbeleg“ umfasst Quittung (Nachweis Zahlung) und Kassenbon (oft zugleich Kleinbetragsrechnung nach § 33 UStDV bis 250 €). Dann ist er rechtlich Rechnung → § 14b UStG, auch beim Privatmann bei Bau/Grundstück. Die Taxonomie müsste entweder zwei Typen trennen oder die Frist an Verwendung/Bindung hängen.
 
@@ -120,7 +122,7 @@ Sammeltyp mit **verschiedenen** Rechtsfolgen; Konzept müsste in Unterarten oder
 
 | Unterart / Fall | Dauer | Startereignis | Grundlage |
 |---|---|---|---|
-| Kontoauszug, U | 8 Jahre (Buchungsbeleg) | Schluss des Kalenderjahres der Belegentstehung | § 147 Abs. 1 Nr. 4 AO; § 257 Abs. 1 Nr. 4 HGB (Einordnung Kontoauszug = Buchungsbeleg: Praxis/GoBD, Rz. ungeprüft) |
+| Kontoauszug, U | 8 Jahre (Buchungsbeleg) | Schluss des Kalenderjahres der Belegentstehung | § 147 Abs. 1 Nr. 4 AO; § 257 Abs. 1 Nr. 4 HGB (Kontoauszüge als Belegart: GoBD Rz. 62) |
 | Kontoauszug, S (EÜR) | 8 oder 6 Jahre | s. o. | Nr. 4 bzw. Nr. 5; uneinheitlich |
 | Kontoauszug, P | keine Pflicht | – | – |
 | Gehaltsabrechnung beim Arbeitgeber (U/S) | Lohnkonto: bis Ablauf des **6.** Kalenderjahres nach der letzten Lohnzahlung; Entgeltunterlagen: bis Ablauf des Jahres nach der nächsten Betriebsprüfung | Jahr der letzten Lohnzahlung bzw. letzte Prüfung nach § 28p SGB IV | § 41 Abs. 1 Satz 9 EStG; § 28f Abs. 1 SGB IV | Privathaushalt als Arbeitgeber von § 28f Abs. 1 Satz 1 SGB IV ausgenommen (Satz 2). Zusätzlich Lohnabrechnung als Buchungsbeleg (8 Jahre): in der Literatur uneinheitlich, nicht geprüft. |
@@ -150,7 +152,7 @@ Sammeltyp mit **verschiedenen** Rechtsfolgen; Konzept müsste in Unterarten oder
 ### 3.10 `dt:certificate` Bescheinigung/Nachweis/Zeugnis
 | Fall | Dauer | Startereignis | Grundlage |
 |---|---|---|---|
-| Zuwendungsbestätigung (Spende), Spender | 1 Jahr | Bekanntgabe der Steuerfestsetzung | § 50 Abs. 8 Satz 2 EStDV |
+| Zuwendungsbestätigung (Spende), Spender | 1 Jahr, soweit nicht schon dem Finanzamt vorgelegt | Bekanntgabe der Steuerfestsetzung | § 50 Abs. 8 Satz 2 EStDV |
 | Lohnsteuerbescheinigung | keine gesetzliche Frist in § 41b EStG (geprüft); Arbeitgeber: Lohnkonto/Beleg 6 bzw. 8 Jahre; Arbeitnehmer: keine Pflicht (E: bis Veranlagung bestandskräftig) | – | § 41b EStG (negativer Befund) |
 | Sonstige steuerlich bedeutsame Bescheinigung (U/S) | 6 Jahre | Schluss des Kalenderjahres | § 147 Abs. 1 Nr. 5 AO |
 | Zeugnis, Abschluss, Qualifikation (P) | keine Pflicht | – | – (E: unbefristet) |
@@ -168,7 +170,7 @@ Keine Aufbewahrungspflicht in den hier gefragten Gesetzen. E: bis Ablauf der Gü
 | Fall | Dauer | Startereignis | Grundlage |
 |---|---|---|---|
 | U | 6 Jahre (Handelsbriefe empfangen; Wiedergabe abgesandter) | Schluss des Kalenderjahres des Empfangs/Absendens | § 257 Abs. 1 Nr. 2, 3, Abs. 2, 4, 5 HGB; § 147 Abs. 1 Nr. 2, 3 AO |
-| S | 6 Jahre (Geschäftsbriefe), soweit Aufzeichnungspflicht nach Steuergesetz besteht | wie oben | § 147 Abs. 1 Nr. 2, 3 AO (Anwendung auf EÜR h. M., GoBD-Rz. ungeprüft) |
+| S | 6 Jahre (Geschäftsbriefe), soweit Aufzeichnungspflicht nach Steuergesetz besteht | wie oben | § 147 Abs. 1 Nr. 2, 3 AO (gilt auch bei EÜR, GoBD Rz. 115) |
 | P | keine Pflicht (Privatbrief ist kein Handelsbrief, § 257 Abs. 2 HGB) | – | – |
 | Beleg-Eigenschaft | wenn Brief Buchungsbeleg ist (z. B. Bestellbestätigung, die gebucht wird): 8 Jahre | Entstehung | § 147 Abs. 1 Nr. 4 AO |
 | E | 3 Jahre bei erledigter Angelegenheit; bei laufendem Streit bis Abschluss | Erledigung | – |
@@ -179,7 +181,7 @@ Keine Aufbewahrungspflicht in den hier gefragten Gesetzen. E: bis Ablauf der Gü
 Wie Korrespondenz: U/S 6 Jahre ab Ende des Kalenderjahres des Zugangs/Absendens; P keine Pflicht. E: Nachweis des Zugangs bis Vertragsende + mehrere Jahre (Verjährung). Das Datum des Zugangs ist das Startereignis (nicht Kündigungsdatum). Zusatz: Kündigung kann Beleg einer Änderung der Buchung sein (z. B. Mietvertrag) → Nr. 4/Nr. 5 selten.
 
 ### 3.15 `dt:manual` Anleitung / Garantieschein
-Keine Pflicht in AO/HGB/UStG. Gewährleistung/Garantie sind Verhältnisse und ausdrücklich nicht Teil dieses Auftrags (kommen später an die Arten). Für Anlagevermögen im Betrieb: Anschaffungsrechnung ist Beleg (3.4); Anleitung selbst keine Pflicht. E: Nutzungsdauer des Geräts.
+Keine Pflicht in AO/HGB/UStG. Für den Nachweis eines Mängelanspruchs gelten die Kategorien „Nachweis für Gewährleistung“ (zwei Jahre) bzw. „am Bauwerk“ (fünf Jahre), Abschnitt 8. Für Anlagevermögen im Betrieb: Anschaffungsrechnung ist Beleg (3.4); Anleitung selbst keine Pflicht. E: Nutzungsdauer des Geräts.
 
 ## 4. Empfehlungen ohne Pflicht (privat), gesondert
 
@@ -187,17 +189,20 @@ Quellen: Sekundärliteratur/Praxis, nicht gesetzlich. Daher ausdrücklich als Em
 
 | Unterlage | Empfehlung | Begründung (nicht Rechtsgrundlage) |
 |---|---|---|
-| Kontoauszüge (privat) | 3 Jahre ab Ende des Kalenderjahres | Verjährungsfrist § 195, 199 BGB (3 Jahre ab Jahresende); Nachweis Zahlung |
+| Kontoauszüge (privat) | 3 Jahre ab Ende des Kalenderjahres | Regelmäßige Verjährung § 195 BGB, 3 Jahre ab Schluss des Jahres, in dem der Anspruch entstand und der Gläubiger davon erfuhr (§ 199 Abs. 1 BGB); Höchstfristen 10 bzw. 30 Jahre (§ 199 Abs. 3, 4), Titel 30 Jahre (§ 197); Nachweis Zahlung |
 | Lohn-/Gehaltsabrechnungen (Arbeitnehmer) | bis Rentenbeginn bzw. unbefristet | Nachweis Rentenansprüche, Rentenversicherungsverlauf |
 | Rentenunterlagen (Rentenbescheid, Versicherungsverlauf, Kontenklärung) | unbefristet | Nachweis von Ansprüchen |
 | Steuerbescheide + Steuererklärung | 4–7 Jahre ab Ende des Veranlagungsjahres; bei Verlustvorträgen/Feststellungen bis Verbrauch + Festsetzungsfrist | § 169 AO (4 Jahre Regelfrist; 5/10 bei Leichtfertigkeit/Hinterziehung) |
 | Spendenbescheinigungen | 1 Jahr nach Bekanntgabe (§ 50 Abs. 8 EStDV, ausnahmsweise Pflicht) | siehe 3.10 |
-| Nachweise Handwerker-/Haushaltsnahe Leistungen (§ 35a EStG) | bis Steuerbescheid bestandskräftig | Nachweis auf Verlangen (Primärquelle § 35a nicht geprüft) |
+| Nachweise Handwerker-/Haushaltsnahe Leistungen (§ 35a EStG) | bis Steuerbescheid bestandskräftig | Praxis; § 35a Abs. 5 Satz 3 EStG nennt keine Frist. Bei Leistungen am Grundstück gilt zusätzlich die Pflicht von 2 Jahren (§ 14b Abs. 1 Satz 5 UStG) |
 | Rechnungen Bau/Grundstück (Privat) | 2 Jahre = **Pflicht** (§ 14b Abs. 1 Satz 5 UStG), nicht Empfehlung | siehe 3.4 |
 | Versicherungspolicen | Vertragslaufzeit + 3 Jahre; Lebens-/Rentenversicherung unbefristet | |
+| Kfz-Unterlagen (Kaufbeleg, Zulassung, TÜV) | bis Verkauf; Kaufbeleg wie Gewährleistung | Keine gesetzliche Pflicht im Privatbereich; bei betrieblicher Nutzung Beleg bzw. Aufzeichnung (Abschnitt 8) |
 | Personenstandsurkunden, Zeugnisse | unbefristet | |
 | Kaufbelege Wertgegenstände | bis Verkauf/Haltefrist § 23 EStG + Festsetzung | Haltefrist ist keine Aufbewahrungsfrist (E22, Issue #5) |
 | Nebenkostenabrechnung (Mieter) | 3 Jahre | Verjährung, Belegeinsicht |
+
+Für Lohnabrechnungen, Versicherungsverlauf und Rentenbescheid gibt es keine gesetzliche Pflicht der Versicherten (§ 28f SGB IV betrifft nur Arbeitgeber); `rc:permanent` nennt sie als Empfehlung.
 
 ## 5. Wo die handelsrechtlichen Kategorien nicht passen
 
@@ -205,29 +210,56 @@ Handelsrechtliche Kategorien: **Buch** (10 J.), **Buchungsbeleg** (8 J.), **Hand
 
 - **Gleicher Typ, verschiedene Kategorie:** Eine Rechnung ist Buchungsbeleg (8 J.); die Mahnung dazu Handelsbrief (6 J.); der Vertrag Handelsbrief (6 J.), ggf. Buchungsbeleg. Die Kategorie hängt an der **Funktion** (wird es gebucht? Ist es Korrespondenz?), nicht am Typ.
 - **Sammeltypen** (`statement`, `certificate`, `notice`) mischen Kategorien.
-- **Buchungsbeleg-Begriff ist nicht abschließend gesetzlich definiert** (Auslegung durch GoBD, Rz. ungeprüft): Jeder Beleg, der einen Geschäftsvorfall belegt (Eingangs-/Ausgangsrechnung, Kontoauszug, Quittung, Lohnliste …).
+- **Buchungsbeleg-Begriff ist nicht abschließend gesetzlich definiert:** GoBD Rz. 62/63 nennen Belegarten (Kontoauszüge, Lohnabrechnungen, Bescheide, Verträge, Zahlungsbelege); ein Handels- oder Geschäftsbrief wird erst mit Kontierung und Buchung zum Buchungsbeleg (Rz. 63).
 - **Selbstständige ohne Bilanz:** HGB gilt nicht, AO schon, aber ob Nr. 4 (Buchungsbeleg, 8 J.) oder Nr. 5 (6 J.) für **Betriebsausgabenbelege der EÜR** gilt, ist uneinheitlich; für **Rechnungen** greift in jedem Fall § 14b UStG (8 J.).
 - **Privatperson:** keine Kategorie, außer § 14b-Sonderfall und Verwendung (E13).
 
 ## 6. Offene Fragen an die Modellierung
 
-1. **Frist am Typ oder an der Funktion?** Soll das Vokabular Fristen am Dokumenttyp führen (wie E6 vorsieht) oder eine zusätzliche Eigenschaft „Buchführungskategorie“ (Buch / Buchungsbeleg / Handelsbrief / sonstige) tragen, die je Verwendung gewählt wird? Ohne sie lässt sich Mahnung vs. Rechnung nicht trennen.
+1. Erledigt (E29): Die Frist hängt an der Aufbewahrungskategorie, der Dokumenttyp schlägt sie nur vor.
 2. **Sammeltypen `statement` / `certificate`** zerlegen (Kontoauszug, Lohnabrechnung, Nebenkostenabrechnung, Zuwendungsbestätigung, Lohnsteuerbescheinigung) oder die Frist über die Bindung bestimmen?
 3. **Zahlungsbeleg vs. Rechnung:** Kassenbon ≤ 250 € ist Rechnung (§ 33 UStDV), damit § 14b-Fall; trennt die Taxonomie Quittung und Kassenbon?
-4. **Mahnung unter `invoice`:** Vererbt `skos:broader` eine Frist? Rechtlich falsch (6 vs. 8 Jahre).
-5. **Fristregel „späteres Ende“:** E6 kennt Fristablauf und Bindung; die Ablaufhemmung (Festsetzungsfrist § 169 AO, Ende Betriebsprüfung/offene Veranlagung) ist ein dritter Mechanismus. Eigenes Startereignis „Ende der Festsetzungsfrist“?
+4. Erledigt (E29): Die Mahnung ist Geschäftsbrief, außer die Gebühr wird gebucht; `skos:broader` vererbt keine Frist.
+5. Erledigt (E29): Die Ablaufhemmung durch eine offene Festsetzungsfrist ist eine Bindung nach E6, kein eigenes Startereignis und keine Kategorie.
 6. **Startereignis-Vorrat (E25)** mindestens: Schluss des Kalenderjahres der letzten Eintragung · des Belegs/Rechnungsausstellung · des Empfangs/Absendens · der letzten Lohnzahlung · Bekanntgabe der Steuerfestsetzung · letzte Betriebsprüfung (§ 28p SGB IV, Folgejahr).
 7. **Dauerverträge:** Startereignis „Vertragsschluss“ (Gesetzeswortlaut) oder „Vertragsende“ (Praxis)?
-8. **EÜR und Nr. 4/5:** Welche Dauer für Betriebsausgabenbelege ohne Rechnung bei Selbstständigen ohne Bilanz? Erst nach Prüfung der GoBD-Rz. klärbar.
-9. **Kleinunternehmer und § 14b UStG** (nicht geprüft) und **Bauleistungen/Grundstück bei Privaten** (Rechnung + Beleg 2 Jahre) als eigener Fall in der Verwendung.
+8. **EÜR und Nr. 4/5:** Welche Dauer für Betriebsausgabenbelege ohne Rechnung bei Selbstständigen ohne Bilanz? Auch die GoBD entscheiden es nicht (Abschnitt 7).
+9. Erledigt: Kleinunternehmer fallen unter § 14b UStG (3.4); die Grundstücksleistung an Private ist eine eigene Kategorie (Abschnitt 8).
 10. **Empfehlung vs. Pflicht** als Unterscheidung am Frist-Objekt (nötig: Rechtsgrundlage vs. Begründung).
 11. **Ausweis/Urkunde/Anleitung:** keine Aufbewahrungsfrist, aber Gültigkeit/Termin; Zuordnung zu Terminen (E22) statt Fristen?
 12. **Institute (Banken, Versicherer):** 10 Jahre für Buchungsbelege (Art. 97 § 19a Abs. 3 EGAO, § 257 Abs. 4 Satz 2 HGB), aber außerhalb des Zielkreises; bewusst ausschließen?
 
-## 7. Nicht geprüft / zu verifizieren, bevor Werte ins Vokabular gehen
-- GoBD (BMF, aktuelle Fassung 2025) Randziffern zu Aufbewahrung, Fristbeginn, Dauerverträge, EÜR (503 beim Abruf).
-- § 14b Abs. 1 Satz 5 UStG: exakter Wortlaut Satzzählung, Fristbeginn der Zweijahresfrist.
-- § 170 AO (Beginn der Festsetzungsfrist, Anlaufhemmung).
-- § 35a EStG Nachweise, § 33 UStDV Kleinbetragsrechnung.
-- BGBl. 2024 I Nr. 323 (BEG IV) Datum und Zählung der Änderungsartikel.
-- Sozialversicherung/Sonstiges außer § 28f SGB IV.
+## 7. Nicht geprüft
+- Nr. 4 oder Nr. 5 für Betriebsausgabenbelege der EÜR ohne Rechnung (3.4): weder Gesetz noch GoBD entscheiden es.
+- Gesetzesdatum des BEG IV (23.10.2024) und die GoBD-Änderung vom 11.03.2024 nur aus Sekundärquellen.
+- Einordnung des Fahrtenbuchs als Aufzeichnung (§ 147 Abs. 1 Nr. 1 AO) nur aus Sekundärquellen.
+
+## 8. Ergänzungen und Übernahme ins Vokabular
+
+Umfang: Privathaushalt und Tätigkeit einer natürlichen Person (Freiberuf, Einzelunternehmen, EÜR). Alle
+Angaben am Gesetzestext geprüft (gesetze-im-internet.de, Stand 2026-12-18).
+
+| Frist | Dauer | Startereignis | Grundlage | Im Vokabular |
+|---|---|---|---|---|
+| Aufzeichnungen Selbstständiger (EÜR-Aufzeichnungen, Anlageverzeichnis, Kassenaufzeichnungen) und Umsatzsteuer-Aufzeichnungen | 10 Jahre | Ende des Kalenderjahres der letzten Eintragung | § 147 Abs. 1 Nr. 1, Abs. 3, 4 AO; § 4 Abs. 3 Satz 5 EStG; § 22 UStG; GoBD Rz. 115 | `rc:books-and-statements` (gleiche Norm und Dauer, keine eigene Kategorie) |
+| Rechnungen des Unternehmers, auch Kleinunternehmer | 8 Jahre | Ende des Kalenderjahres der Ausstellung | § 14b Abs. 1 Satz 1, 3 UStG | `rc:booking-receipt` |
+| Steuererklärungen, Umsatzsteuer-Voranmeldungen, Steuerbescheide eines Selbstständigen | 6 Jahre | Ende des Kalenderjahres der Entstehung | § 147 Abs. 1 Nr. 5 AO (Zuordnung nur Auslegung) | `rc:other-tax-document` |
+| Rechnung über Grundstücksleistung an Private | 2 Jahre | Ende des Kalenderjahres der Ausstellung | § 14b Abs. 1 Satz 5 i. V. m. § 14 Abs. 2 Satz 2 Nr. 3 UStG | `rc:property-service-invoice` |
+| Überschusseinkünfte über 500.000 € (ab 01.01.2027: 750.000 €): Aufzeichnungen und Unterlagen zu Einnahmen und Werbungskosten (nichtselbständige Arbeit, Kapital, Vermietung, Sonstige) | 6 Jahre | Ende des Kalenderjahres | § 147a Abs. 1 AO; gilt ab dem Folgejahr, endet nach fünf Jahren unter der Grenze | `rc:surplus-income-records` |
+| Zuwendungsbestätigung beim Spender | 1 Jahr | Bekanntgabe der Steuerfestsetzung | § 50 Abs. 8 Satz 2 EStDV | `rc:donation-receipt` |
+| Gewährleistung Kauf und Werk | 2 Jahre | Ablieferung bzw. Abnahme | § 438 Abs. 1 Nr. 3, Abs. 2; § 634a Abs. 1 Nr. 1, Abs. 2 BGB | `rc:warranty` |
+| Gewährleistung Bauwerk | 5 Jahre | Abnahme | § 634a Abs. 1 Nr. 2 BGB (Kauf: § 438 Abs. 1 Nr. 2) | `rc:warranty-construction` |
+| Ablaufhemmung durch offene Festsetzungsfrist (§ 147 Abs. 3 Satz 5, §§ 169–171 AO) | – | – | – | Bindung nach E6, E29, keine Kategorie |
+
+Neue Startereignisse: „Ende der Periode“ (`se:period-end`, z. B. Umsatzsteuer-Voranmeldung, fällig zehn
+Tage nach Ende des Voranmeldungszeitraums, § 18 Abs. 1 UStG) und „Bekanntgabe oder Zugang“
+(`se:notification`, z. B. Einspruch ein Monat, § 355 AO; Widerruf eines Fernabsatzkaufs 14 Tage,
+§ 355 Abs. 2, § 356 Abs. 2 BGB). „Abnahme“ umfasst jetzt die Ablieferung beim Kauf. Für das Ausstellungsdatum
+eines Ausweises reicht das Belegdatum.
+
+Nicht aufgenommen:
+- § 147a Abs. 2 AO (Beherrschung einer Drittstaat-Gesellschaft): für den Zielkreis selten.
+- Haltefrist nach § 23 EStG: keine Aufbewahrungsfrist, sondern ein Stichtag (E26).
+- Regelmäßige Verjährung (§§ 195, 199 BGB): Ende eines Anspruchs, keine Aufbewahrungspflicht; nur als Begründung von Empfehlungen (Abschnitt 4).
+- Rentenversicherung, Lohnabrechnungen der Arbeitnehmer, Kfz: keine gesetzliche Pflicht, nur Empfehlung (Abschnitt 4).
+- Arbeitgeberpflichten (Lohnkonto § 41 EStG, Entgeltunterlagen § 28f SGB IV), Gesellschaften und Bilanzierende nach HGB, Institute: #15.

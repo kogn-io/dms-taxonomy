@@ -6,7 +6,7 @@
 @prefix se: <https://w3id.org/kognio/records/start-event/> .
 
 # Vokabular "Startereignis": gemeinsam für Aufbewahrungskategorien und Terminarten (ont:startEvent).
-# Stand: Entwurf; #5 ergänzt, was die Fristen brauchen.
+# Enthält, was die Aufbewahrungskategorien und Terminarten im Umfang des Feldversuchs brauchen.
 
 rec:start-event
     a skos:ConceptScheme ;
@@ -19,7 +19,8 @@ rec:start-event
     dcterms:created "2026-12-17"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
-        se:document-date , se:calendar-year-end , se:acceptance , se:acquisition , se:relationship-end , se:last-performance .
+        se:document-date , se:calendar-year-end , se:period-end , se:notification , se:acceptance , se:acquisition ,
+        se:relationship-end , se:last-performance .
 
 se:document-date
     a skos:Concept ;
@@ -43,16 +44,38 @@ se:calendar-year-end
         "E.g. a receipt of 15 June 2026 starts its eight-year retention period on 31 December 2026 (E25). Not an event of its own but the triggering event rounded up to the year end: the start date is 31 December, not the day of the event. Used for most statutory retention periods."@en ,
         "Z. B. beginnt für einen Beleg vom 15.06.2026 die achtjährige Aufbewahrungsfrist mit Ablauf des 31.12.2026 (E25). Kein eigenes Ereignis, sondern das auslösende Ereignis aufgerundet aufs Jahresende: Das Startdatum ist der 31.12., nicht der Tag des Ereignisses. Gilt für die meisten gesetzlichen Aufbewahrungsfristen."@de .
 
+se:period-end
+    a skos:Concept ;
+    skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
+    skos:prefLabel "End of the period"@en , "Ende der Periode"@de ;
+    skos:definition
+        "The end of the period (month, quarter, year) to which a recurring performance refers."@en ,
+        "Das Ende des Zeitraums (Monat, Quartal, Jahr), auf den sich eine wiederkehrende Leistung bezieht."@de ;
+    skos:scopeNote
+        "E.g. VAT pre-return: monthly, due ten days after the end of the month (§ 18 para. 1 UStG); the deadline of each due date counts from the end of its own period (E31). Not the end of the calendar year of a document (end of the calendar year)."@en ,
+        "Z. B. Umsatzsteuer-Voranmeldung: monatlich, fällig zehn Tage nach Ende des Monats (§ 18 Abs. 1 UStG); die Frist jeder Fälligkeit zählt ab dem Ende ihrer eigenen Periode (E31). Nicht das Jahresende eines Belegs (Ende des Kalenderjahres)."@de .
+
+se:notification
+    a skos:Concept ;
+    skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
+    skos:prefLabel "Notification or receipt"@en , "Bekanntgabe oder Zugang"@de ;
+    skos:definition
+        "The notification of an administrative act or the receipt of a declaration or consignment to which the period refers."@en ,
+        "Die Bekanntgabe eines Verwaltungsakts oder der Zugang einer Erklärung oder Sendung, an die die Frist anknüpft."@de ;
+    skos:scopeNote
+        "E.g. objection against a tax assessment, one month from notification (§ 355 AO); withdrawal from a distance purchase, 14 days from receipt of the goods (§ 355 para. 2, § 356 para. 2 BGB); a donation receipt is kept one year from notification of the tax assessment. Not the document date: a notice posted counts as notified on the fourth day after posting (§ 122 para. 2 AO)."@en ,
+        "Z. B. Einspruch gegen einen Steuerbescheid, ein Monat ab Bekanntgabe (§ 355 AO); Widerruf eines Fernabsatzkaufs, 14 Tage ab Erhalt der Ware (§ 355 Abs. 2, § 356 Abs. 2 BGB); eine Zuwendungsbestätigung wird ein Jahr ab Bekanntgabe der Steuerfestsetzung aufbewahrt. Nicht das Belegdatum: Ein per Post versandter Bescheid gilt am vierten Tag nach Aufgabe zur Post als bekanntgegeben (§ 122 Abs. 2 AO)."@de .
+
 se:acceptance
     a skos:Concept ;
     skos:inScheme rec:start-event ; skos:topConceptOf rec:start-event ;
-    skos:prefLabel "Acceptance"@en , "Abnahme"@de ;
+    skos:prefLabel "Acceptance or delivery"@en , "Abnahme oder Ablieferung"@de ;
     skos:definition
-        "The acceptance of work or goods as contractually complete."@en ,
-        "Die Abnahme einer Leistung oder Sache als vertragsgemäß."@de ;
+        "The acceptance of work as contractually complete, or for a purchase the delivery of the item."@en ,
+        "Die Abnahme eines Werks als vertragsgemäß, bei einem Kauf die Ablieferung der Sache."@de ;
     skos:scopeNote
-        "E.g. acceptance of a craftsman's work; starts the warranty period (E25)."@en ,
-        "Z. B. die Abnahme einer Handwerkerleistung; beginnt die Gewährleistungsfrist (E25)."@de .
+        "E.g. acceptance of a craftsman's work (§ 634a para. 2 BGB), delivery of a washing machine (§ 438 para. 2 BGB; for a plot of land the handover); starts the warranty period (E25). Several partial acceptances under one contract are not modelled yet; the relationship holds one start date."@en ,
+        "Z. B. die Abnahme einer Handwerkerleistung (§ 634a Abs. 2 BGB), die Ablieferung einer Waschmaschine (§ 438 Abs. 2 BGB; bei einem Grundstück die Übergabe); beginnt die Gewährleistungsfrist (E25). Mehrere Teilabnahmen an einem Vertrag bildet das Modell noch nicht ab; das Verhältnis trägt ein Startdatum."@de .
 
 se:acquisition
     a skos:Concept ;

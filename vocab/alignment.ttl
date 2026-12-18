@@ -41,7 +41,7 @@ ont:Proceeding      rdfs:subClassOf rico:Activity , prov:Activity .
 
 # --- Eigenschaften ---
 # Nicht rico:isOrWasMemberOf, weil dessen Wertebereich rico:Group ist (siehe Haushalt).
-ont:memberOf        rdfs:subPropertyOf rico:isAgentAssociatedWithAgent .
+ont:memberOfHousehold        rdfs:subPropertyOf rico:isAgentAssociatedWithAgent .
 ont:replaces        rdfs:subPropertyOf dcterms:replaces , prov:wasRevisionOf .
 ont:attachmentOf    rdfs:subPropertyOf dcterms:relation .
 ont:repliesTo       rdfs:subPropertyOf dcterms:references .

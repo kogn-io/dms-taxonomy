@@ -70,8 +70,8 @@ ex:vehicle-inspection
 # Ein gemeinsamer Vertrag (etwa die Hausratversicherung) nennt beide als Partei und liegt einmal
 # in diesem Stamm.
 ex:haushalt a ont:Household ; rdfs:label "Haushalt Mustermann/Muster" .
-ex:erika a ont:LegalEntity ; rdfs:label "Erika Mustermann" ; ont:memberOf ex:haushalt .
-ex:max a ont:LegalEntity ; rdfs:label "Max Muster" ; ont:memberOf ex:haushalt .
+ex:erika a ont:LegalEntity ; rdfs:label "Erika Mustermann" ; ont:memberOfHousehold ex:haushalt .
+ex:max a ont:LegalEntity ; rdfs:label "Max Muster" ; ont:memberOfHousehold ex:haushalt .
 ex:versicherer a ont:Actor ; rdfs:label "Beispiel-Versicherung AG" .
 ex:hauptzollamt a ont:Actor ; rdfs:label "Hauptzollamt (Kfz-Steuer)" .
 

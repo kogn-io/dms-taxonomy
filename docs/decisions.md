@@ -171,7 +171,7 @@ Lohnabrechnung behalten ihr Belegdatum. Unter dem Bereich gibt es höchstens dre
 
 Ein Einzelgeschäft ohne Laufzeit (Tanken, Kassenbon, Reise, Verkauf an einen Einmalkunden)
 bekommt keinen eigenen Ordner. Hängt es an einem Ding, liegt es dort in einem Stapel mit Jahr
-oder Monat („Auto / Belege / 2026-02“, „Projekt / Belege“); sonst im Stapel des Rechtsträgers
+oder Monat („Auto / Belege / 2026-02“, „Projekt / Belege“); sonst im Stapel des Stamms
 („Belege / 2026 / 09“). Laufende Lieferverhältnisse (ein Holzhandel, der monatlich liefert)
 sind Verhältnisse mit eigenem Ordner, keine Einzelgeschäfte.
 
@@ -231,7 +231,7 @@ dem Dokument ihn benennt (beim Fahrzeug Marke und Modell). Arten ohne eigenen Or
 den Belegstapel (E17). Fehlt das benennende Merkmal im Dokument, gibt es keinen abgeleiteten
 Ersatznamen; wie dann nachgefragt wird, ist Ablauf.
 
-Die Pfadregel aus E14 (Rechtsträger / Bereich / Ding / Verhältnis / Vorgang / Zeit) ist eine
+Die Pfadregel aus E14 (Stamm / Bereich / Ding / Verhältnis / Vorgang / Zeit) ist eine
 feste Zitierreihenfolge: Aus den Facetten eines Dokuments entsteht in dieser Reihenfolge genau
 ein Ablageort, so wie eine Bibliothek aus Notation und Autorzeichen eine Signatur bildet.
 Vorbild ist die Trennung von Inhaltserschließung (beliebig viele Facetten) und Aufstellung (ein
@@ -290,9 +290,9 @@ Ausnahme im Einzelfall keinen Ort hätte.
 
 Gegenpartei ist die Beziehung eines Verhältnisses (bzw. einer Leistung oder Frist) zu einem
 Akteur, weder Klasse noch Konzept noch eigene Facette. Die Facette „Gegenpartei“ am Dokument
-(E1) ist eine Sicht über das Verhältnis. Akteur ist jede Partei, eigene wie fremde;
-Rechtsträger (E14) ist eine Unterklasse, weil die eigene GmbH Gegenpartei der Geschäftsführerin
-sein kann (E18). Konkrete Akteure bleiben Instanzdaten (E3). Der Absender eines Dokuments ist
+(E1) ist eine Sicht über das Verhältnis. Akteur ist jede Partei, eigene wie fremde, und der
+Haushalt (E32), der selbst nie Partei ist; Rechtsträger (E14) ist eine Unterklasse, weil die
+eigene GmbH Gegenpartei der Geschäftsführerin sein kann (E18). Konkrete Akteure bleiben Instanzdaten (E3). Der Absender eines Dokuments ist
 eine eigene Angabe: Schreibt ein Makler zur Kfz-Versicherung, bleibt der Versicherer die
 Gegenpartei. Verworfen: eine Facette „Gegenpartei-Art“ am Dokument, weil sie die
 Verhältnisarten (E21) doppelt und nie sagt, wer die Gegenpartei ist.
@@ -357,7 +357,7 @@ Kfz-Versicherung) stehen in `docs/entwurf/beispiele/` und gehören mit #2 in `vo
 Der Stamm der natürlichen Personen (E14) ist in der Ontologie die Klasse Haushalt
 (`ont:Household`). Er ist ein Akteur (E3), aber kein Rechtsträger: Partei eines Verhältnisses
 bleiben die Personen, der Haushalt gibt ihnen den gemeinsamen Ort. Eine Person gehört über
-`ont:memberOf` zu genau einem Haushalt, auch allein. Beispiel: Erika und Max, nicht verheiratet,
+`ont:memberOfHousehold` zu genau einem Haushalt, auch allein. Beispiel: Erika und Max, nicht verheiratet,
 schließen eine Hausratversicherung; Parteien sind beide, abgelegt wird sie einmal im Stamm ihres
 Haushalts. Jede juristische Person und jede rechtsfähige Personengesellschaft bleibt ein eigener
 Stamm. Die Mitgliedschaft hat noch keinen Zeitraum; Auszug und Trennung (E20) folgen später.

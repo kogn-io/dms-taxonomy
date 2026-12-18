@@ -3,9 +3,12 @@
 Abnahme für Issue #11. Die Daten in [`mobilitaet.ttl`](mobilitaet.ttl) sind erfunden;
 `python3 tools/build.py` prüft die Datei zusammen mit den Vokabularen.
 
-## Was die Datei enthält
+## Welche Arten sie nutzt
 
-| Art (Teil 1) | Klasse | Eigenschaften der Art |
+Die Arten stehen in `vocab/item-kind.ttl`, `vocab/relationship-kind.ttl` und
+`vocab/term-kind.ttl`; die Datei enthält nur Instanzen.
+
+| Art | Klasse | Eigenschaften der Art |
 |---|---|---|
 | Fahrzeug | Gegenstandsart | eigener Ordner: ja · Bereich: Mobilität · benennt: Marke und Modell |
 | Kfz-Versicherung | Verhältnisart | Rechtsgrund: Vertrag · gilt für Fahrzeug · eigener Ordner: ja · benennt: Versicherer |

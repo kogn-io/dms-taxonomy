@@ -36,8 +36,9 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   Bereich er liegt und welches Merkmal ihn benennt (E23).
 - **Zweite Schicht:** `vocab/ontology.ttl` hält nur Klassen und Eigenschaften, nie Instanzen.
   Arten (Gegenstands-, Verhältnis-, Termin-, Vorgangsarten, Aufbewahrungskategorien) sind
-  SKOS-Konzepte mit einer Klasse der Ontologie als zweitem Typ; ihre Eigenschaften (Ordnerregel,
-  Dauer, Startereignis) stehen als Eigenschaften, nicht im Text der `skos:scopeNote`.
+  SKOS-Konzepte mit einer Klasse der Ontologie als zweitem Typ, in einem Schema je Artklasse
+  (`item-kind`, `relationship-kind`, `proceeding-kind`, `term-kind`; E31); ihre Eigenschaften
+  (Ordnerregel, Dauer, Startereignis) stehen als Eigenschaften, nicht im Text der `skos:scopeNote`.
 - **Aufbewahrung** reicht bis zum Ende der Frist der Aufbewahrungskategorie des Belegs oder der
   Pflichten und Ansprüche, an denen er hängt, je nachdem, was später kommt; nie am Bereich (E6).
   Dokumenttyp, Verhältnis- und Leistungsart schlagen die Kategorie nur vor; sie hängt am Beleg und

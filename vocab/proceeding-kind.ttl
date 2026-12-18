@@ -1,0 +1,73 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix pk:      <https://w3id.org/kognio/records/proceeding-kind/> .
+
+# Vokabular "Vorgangsart" (E9, E16, E31): Verfahren mit Frist oder mehreren Belegen, die unter einem
+# Verhältnis oder Gegenstand liegen und ihren Zeitraum oder Anlass selbst tragen. Wo ein Vorgang
+# liegt und was ihn benennt, steht nur in der scopeNote; die Ontologie hat dafür noch keine
+# Eigenschaft.
+# Stand: Entwurf für den Feldversuch.
+
+rec:proceeding-kind
+    a skos:ConceptScheme ;
+    skos:prefLabel "Proceeding Kind"@en , "Vorgangsart"@de ;
+    skos:definition
+        "Kinds of proceedings with a deadline or several records, below a relationship or item: claim, tax assessment …"@en ,
+        "Arten von Vorgängen mit Frist oder mehreren Belegen, unter einem Verhältnis oder Gegenstand: Schadensfall, Veranlagung …"@de ;
+    dcterms:title "Proceeding Kind"@en , "Vorgangsart"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-18"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    skos:hasTopConcept
+        pk:claim , pk:utility-statement , pk:treatment-case , pk:tax-assessment , pk:vehicle-incident , pk:client-order .
+
+pk:claim
+    a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
+    skos:prefLabel "Insurance claim"@en , "Schadensfall"@de ;
+    skos:definition "The settlement of a loss under an insurance policy."@en ,
+        "Die Regulierung eines Schadens aus einer Versicherung."@de ;
+    skos:scopeNote "E.g. claim report, expert opinion, settlement. Lies below the insurance relationship (any insurance kind); named after date and cause."@en ,
+        "Z. B. Schadensmeldung, Gutachten, Regulierung. Liegt unter dem Versicherungsverhältnis (jede Versicherungsart); benannt nach Datum und Anlass."@de .
+
+pk:utility-statement
+    a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
+    skos:prefLabel "Service charge statement"@en , "Nebenkostenabrechnung"@de ;
+    skos:definition "The annual statement of service charges of a tenancy."@en ,
+        "Die jährliche Abrechnung der Nebenkosten eines Mietverhältnisses."@de ;
+    skos:scopeNote "E.g. statement, inspection of receipts, objection. Lies below the tenancy; named after the accounting year (E16)."@en ,
+        "Z. B. Abrechnung, Belegeinsicht, Widerspruch. Liegt unter dem Mietverhältnis; benannt nach dem Abrechnungsjahr (E16)."@de .
+
+pk:treatment-case
+    a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
+    skos:prefLabel "Treatment case"@en , "Behandlungsfall"@de ;
+    skos:definition "A course of treatment with several records."@en ,
+        "Ein Behandlungsverlauf mit mehreren Belegen."@de ;
+    skos:scopeNote "E.g. referral, findings, reimbursement claim for an operation. Lies below the treatment relationship; named after the occasion."@en ,
+        "Z. B. Überweisung, Befunde, Erstattungsantrag zu einer Operation. Liegt unter dem Behandlungsverhältnis; benannt nach dem Anlass."@de .
+
+pk:tax-assessment
+    a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
+    skos:prefLabel "Tax assessment"@en , "Steuerveranlagung"@de ;
+    skos:definition "The assessment of a tax for one period."@en ,
+        "Die Festsetzung einer Steuer für einen Zeitraum."@de ;
+    skos:scopeNote "E.g. return, notice, objection for income tax 2025 (E16). Lies below the tax relationship (income tax, VAT, trade tax); named after the assessment year."@en ,
+        "Z. B. Erklärung, Bescheid, Einspruch zur Einkommensteuer 2025 (E16). Liegt unter dem Steuerverhältnis (Einkommensteuer, Umsatzsteuer, Gewerbesteuer); benannt nach dem Veranlagungsjahr."@de .
+
+pk:vehicle-incident
+    a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
+    skos:prefLabel "Vehicle incident"@en , "Fahrzeugvorfall"@de ;
+    skos:definition "An accident or administrative fine proceeding concerning a vehicle."@en ,
+        "Ein Unfall oder Bußgeldverfahren, das ein Fahrzeug betrifft."@de ;
+    skos:scopeNote "E.g. accident report, expert opinion, fine notice, objection. Lies at the vehicle; named after file number or date. The settlement by the insurer is a claim below the car insurance."@en ,
+        "Z. B. Unfallbericht, Gutachten, Bußgeldbescheid, Einspruch. Liegt am Fahrzeug; benannt nach Aktenzeichen oder Datum. Die Regulierung durch den Versicherer ist ein Schadensfall unter der Kfz-Versicherung."@de .
+
+pk:client-order
+    a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
+    skos:prefLabel "Client order"@en , "Auftrag"@de ;
+    skos:definition "A single order or project within a client relationship."@en ,
+        "Ein einzelner Auftrag oder ein Projekt in einer Kundenbeziehung."@de ;
+    skos:scopeNote "E.g. briefing, acceptance, final invoice. Lies below the client relationship; named after project or order."@en ,
+        "Z. B. Briefing, Abnahme, Schlussrechnung. Liegt unter der Kundenbeziehung; benannt nach Projekt oder Auftrag."@de .

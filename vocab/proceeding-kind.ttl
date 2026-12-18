@@ -22,7 +22,7 @@ rec:proceeding-kind
     dcterms:created "2026-12-18"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
-        pk:claim , pk:utility-statement , pk:treatment-case , pk:tax-assessment , pk:vehicle-incident , pk:client-order .
+        pk:claim , pk:service-charge-statement , pk:treatment-case , pk:tax-assessment , pk:vehicle-incident , pk:client-order .
 
 pk:claim
     a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
@@ -32,7 +32,7 @@ pk:claim
     skos:scopeNote "E.g. claim report, expert opinion, settlement. Lies below the insurance relationship (any insurance kind); named after date and cause."@en ,
         "Z. B. Schadensmeldung, Gutachten, Regulierung. Liegt unter dem Versicherungsverhältnis (jede Versicherungsart); benannt nach Datum und Anlass."@de .
 
-pk:utility-statement
+pk:service-charge-statement
     a skos:Concept , ont:ProceedingKind ; skos:inScheme rec:proceeding-kind ; skos:topConceptOf rec:proceeding-kind ;
     skos:prefLabel "Service charge statement"@en , "Nebenkostenabrechnung"@de ;
     skos:definition "The annual statement of service charges of a tenancy."@en ,

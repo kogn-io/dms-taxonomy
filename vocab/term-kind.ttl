@@ -9,7 +9,7 @@
 
 # Vokabular "Terminart" (E22, E25, E26, E31): Leistungs-, Gestaltungsfrist- und Stichtagsarten in einem
 # Schema, damit ein Kalender alle Termine aus einer Quelle zeigt. Nur Termine, deren Regel klar ist;
-# Termine, die ein Startereignis brauchen, das es noch nicht gibt, fehlen.
+# Umsatzsteuer-Voranmeldung und Gestaltungsfristen fehlen noch (docs/entwurf/offene-faelle.md).
 # Stand: Entwurf für den Feldversuch.
 
 rec:term-kind
@@ -70,8 +70,9 @@ tk:income-tax-return-due
     skos:prefLabel "Income tax return due"@en , "Abgabe Einkommensteuererklärung"@de ;
     skos:definition "The obligation to file the income tax return for a year."@en ,
         "Die Pflicht, die Einkommensteuererklärung eines Jahres abzugeben."@de ;
-    skos:scopeNote "Due seven months after the end of the calendar year (31 July) if filing is compulsory. Extensions with a tax adviser and voluntary filing are noted on the single case. Belongs to the income tax relationship."@en ,
-        "Fällig sieben Monate nach Ende des Kalenderjahres (31. Juli), wenn eine Pflicht zur Abgabe besteht. Verlängerung mit Steuerberatung und freiwillige Abgabe werden am Einzelfall vermerkt. Gehört zum Verhältnis Einkommensteuer."@de ;
+    skos:scopeNote "Yearly; each return is due seven months after the end of the calendar year (31 July) if filing is compulsory. Extensions with a tax adviser and voluntary filing are noted on the single case. Belongs to the income tax relationship."@en ,
+        "Jährlich; jede Erklärung ist sieben Monate nach Ende des Kalenderjahres fällig (31. Juli), wenn eine Pflicht zur Abgabe besteht. Verlängerung mit Steuerberatung und freiwillige Abgabe werden am Einzelfall vermerkt. Gehört zum Verhältnis Einkommensteuer."@de ;
+    ont:cycle "P1Y"^^xsd:duration ;
     ont:duration "P7M"^^xsd:duration ;
     ont:startEvent se:calendar-year-end ;
     ont:legalBasis "§ 149 Abs. 2 AO" .

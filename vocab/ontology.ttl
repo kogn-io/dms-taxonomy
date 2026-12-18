@@ -7,10 +7,10 @@
 @prefix rec:     <https://w3id.org/kognio/records/> .
 @prefix ont:     <https://w3id.org/kognio/records/ontology#> .
 
-# Ontologie der zweiten Schicht (E9): Dinge im Leben, an denen Dokumente als Belege hängen.
+# Ontologie der zweiten Schicht (E9): Dinge im Leben, an denen Belege (Nachweise) hängen.
 # Nur Klassen und Eigenschaften, keine Instanzen (E10); Organisationen, Verträge und Fahrzeuge
 # legt ein Ablagesystem an. Verknüpfung mit RiC-O, PROV-O und DCTERMS: alignment.ttl (E30).
-# Nicht enthalten: SHACL für Instanzdaten, Akteurskategorien und -merkmale (#6).
+# Nicht enthalten: SHACL für Instanzdaten, Akteurskategorien und -merkmale.
 # Stand: Entwurf.
 
 rec:ontology
@@ -18,7 +18,7 @@ rec:ontology
     rdfs:label "Records Ontology"@en , "Ontologie der Ablage"@de ;
     rdfs:comment
         "Classes and properties for the things in life (items, relationships, obligations, deadlines, proceedings) and for documents as evidence of them."@en ,
-        "Klassen und Eigenschaften für die Dinge im Leben (Gegenstände, Verhältnisse, Pflichten, Fristen, Vorgänge) und für Dokumente als Belege dafür."@de ;
+        "Klassen und Eigenschaften für die Dinge im Leben (Gegenstände, Verhältnisse, Pflichten, Fristen, Vorgänge) und für Belege (Nachweise) dafür."@de ;
     dcterms:title "Records Ontology"@en , "Ontologie der Ablage"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
@@ -39,15 +39,15 @@ ont:LegalEntity
     rdfs:subClassOf ont:Actor ;
     rdfs:label "Legal entity"@en , "Rechtsträger"@de ;
     rdfs:comment
-        "Natural person or legally capable company; forms the top filing level (E14). Subclass of actor because one's own company can be a counterparty (E18, E27)."@en ,
-        "Natürliche Person oder rechtsfähige Gesellschaft; bildet die oberste Ablageebene (E14). Unterklasse von Akteur, weil auch die eigene GmbH Gegenpartei sein kann (E18, E27)."@de .
+        "Natural person, legal person or legally capable partnership. Top filing level (E14): natural persons share one folder (the household, modelled as its own class later); each legal person and each legally capable partnership gets its own. Subclass of actor because one's own company can be a counterparty (E18, E27)."@en ,
+        "Natürliche Person, juristische Person oder rechtsfähige Personengesellschaft. Oberste Ablageebene (E14): Die natürlichen Personen teilen sich einen Stamm (den Haushalt, der als eigene Klasse folgt); jede juristische Person und jede rechtsfähige Personengesellschaft bekommt einen eigenen. Unterklasse von Akteur, weil auch die eigene GmbH Gegenpartei sein kann (E18, E27)."@de .
 
 ont:Item
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Item"@en , "Gegenstand"@de ;
     rdfs:comment
         "A thing a legal entity owns or uses and to which documents attach: real estate, vehicle, device."@en ,
-        "Ein Ding, das ein Rechtsträger besitzt oder nutzt und an dem Dokumente hängen: Immobilie, Fahrzeug, Gerät."@de .
+        "Ein Ding, das ein Rechtsträger besitzt oder nutzt und an dem Belege hängen: Immobilie, Fahrzeug, Gerät."@de .
 
 ont:Relationship
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -84,29 +84,29 @@ ont:KeyDate
     rdfs:subClassOf ont:DatedEvent ;
     rdfs:label "Key date"@en , "Stichtag"@de ;
     rdfs:comment
-        "A date from which a legal consequence changes, without a duty or a lapsing right, such as the holding period under § 23 EStG. Never overdue or lapsed; irrelevant for retention (E26)."@en ,
-        "Ein Datum, ab dem sich eine Rechtsfolge ändert, ohne Pflicht und ohne verfallendes Recht, etwa die Haltefrist nach § 23 EStG. Nie überfällig oder verfallen; zählt nicht für die Aufbewahrung (E26)."@de .
+        "A date from which a legal consequence changes, without a duty or a lapsing right, such as the holding period under § 23 EStG. Never overdue or lapsed; irrelevant for retention. The kind carries the regular period; whether it lapses or differs in a single case is noted by a person on that case (E26)."@en ,
+        "Ein Datum, ab dem sich eine Rechtsfolge ändert, ohne Pflicht und ohne verfallendes Recht, etwa die Haltefrist nach § 23 EStG. Nie überfällig oder verfallen; zählt nicht für die Aufbewahrung. Die Art trägt die Regelfrist; ob sie im Einzelfall entfällt oder abweicht, vermerkt ein Mensch am Einzelfall (E26)."@de .
 
 ont:Proceeding
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Proceeding"@en , "Vorgang"@de ;
     rdfs:comment
         "A procedure with a reference period, a deadline or several documents (assessment 2025, insurance claim); carries its own period (E16)."@en ,
-        "Ein Verfahren mit Bezugszeitraum, Frist oder mehreren Dokumenten (Veranlagung 2025, Schadensfall); trägt seinen Zeitraum selbst (E16)."@de .
+        "Ein Verfahren mit Bezugszeitraum, Frist oder mehreren Belegen (Veranlagung 2025, Schadensfall); trägt seinen Zeitraum selbst (E16)."@de .
 
 ont:Record
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
-    rdfs:label "Record"@en , "Dokument"@de ;
+    rdfs:label "Record"@en , "Beleg"@de ;
     rdfs:comment
-        "Evidence, independent of the medium (E7). Has exactly one filing location, derived from the item, relationship or proceeding it hangs on (E11, E15)."@en ,
-        "Ein Nachweis, unabhängig vom Medium (E7). Hat genau einen Ablageort, abgeleitet von dem Ding, Verhältnis oder Vorgang, an dem es hängt (E11, E15)."@de .
+        "Evidence of something, independent of the medium (PDF, mail, scan; E7). Has exactly one filing location, derived from the item, relationship or proceeding it hangs on (E11, E15)."@en ,
+        "Der Nachweis, was etwas belegt, unabhängig vom Medium (PDF, Mail, Scan; E7). Hat genau einen Ablageort, abgeleitet von dem Ding, Verhältnis oder Vorgang, an dem er hängt (E11, E15)."@de .
 
 ont:UsageAssignment
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Usage assignment"@en , "Verwendungszuordnung"@de ;
     rdfs:comment
         "Assigns a usage with share and period to an item, relationship or record (E13, E19). When the usage changes, a new assignment is added; the folder stays (E24)."@en ,
-        "Ordnet einem Gegenstand, Verhältnis oder Dokument eine Verwendung mit Anteil und Zeitraum zu (E13, E19). Ändert sich die Verwendung, kommt eine neue Zuordnung hinzu; der Ordner bleibt (E24)."@de .
+        "Ordnet einem Gegenstand, Verhältnis oder Beleg eine Verwendung mit Anteil und Zeitraum zu (E13, E19). Ändert sich die Verwendung, kommt eine neue Zuordnung hinzu; der Ordner bleibt (E24)."@de .
 
 ont:ItemKind
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -145,8 +145,8 @@ ont:PerformanceKind
     rdfs:subClassOf ont:TermKind ;
     rdfs:label "Performance kind"@en , "Leistungsart"@de ;
     rdfs:comment
-        "Kind of performance (payment, vehicle inspection). For recurring performances it states duration and start event of the cycle; each due date is its own performance whose start date is the fulfilment of the previous one (E31)."@en ,
-        "Art einer Leistung (Zahlung, Hauptuntersuchung). Bei wiederkehrenden Leistungen nennt sie Dauer und Startereignis des Zyklus; je Fälligkeit gibt es eine eigene Leistung, deren Startdatum die Erfüllung der vorigen ist (E31)."@de .
+        "Kind of performance (payment, vehicle inspection). A recurring performance states its cycle and the start event of the cycle; each due date is its own performance. Only with start event rec:start-event/last-performance is the start date the fulfilment of the previous one (E31)."@en ,
+        "Art einer Leistung (Zahlung, Hauptuntersuchung). Eine wiederkehrende Leistung nennt ihren Zyklus und das Startereignis des Zyklus; je Fälligkeit gibt es eine eigene Leistung. Nur beim Startereignis rec:start-event/last-performance ist das Startdatum die Erfüllung der vorigen (E31)."@de .
 
 ont:FormativeDeadlineKind
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -161,16 +161,16 @@ ont:KeyDateKind
     rdfs:subClassOf ont:TermKind ;
     rdfs:label "Key date kind"@en , "Stichtagsart"@de ;
     rdfs:comment
-        "Kind of key date (holding period of a plot of land). States duration and start event, attaches to an item and can lapse for a given usage (E26)."@en ,
-        "Art eines Stichtags (Haltefrist eines Grundstücks). Nennt Dauer und Startereignis, hängt am Gegenstand und kann bei bestimmter Verwendung entfallen (E26)."@de .
+        "Kind of key date (holding period of a plot of land). States duration and start event and attaches to an item kind (E26)."@en ,
+        "Art eines Stichtags (Haltefrist eines Grundstücks). Nennt Dauer und Startereignis und hängt an einer Gegenstandsart (E26)."@de .
 
 ont:RetentionCategory
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:subClassOf skos:Concept ;
     rdfs:label "Retention category"@en , "Aufbewahrungskategorie"@de ;
     rdfs:comment
-        "Function of a document in bookkeeping (booking receipt, business letter) by which the law measures the period; carries duration, start event and legal basis (E29). A SKOS concept."@en ,
-        "Funktion eines Dokuments in der Buchführung (Buchungsbeleg, Geschäftsbrief), nach der das Gesetz die Frist bemisst; trägt Dauer, Startereignis und Rechtsgrundlage (E29). Ein SKOS-Konzept."@de .
+        "Category by which the retention period of a record is measured: statutory (booking receipt, business letter) or by a claim (warranty), or permanent. Carries duration and start event, a legal basis only if there is one; without duration the record is kept permanently. The end of a period only means “may be deleted”, never automatic deletion (E6, E29). A SKOS concept."@en ,
+        "Kategorie, nach der die Aufbewahrungsfrist eines Belegs bemessen wird: gesetzlich (Buchungsbeleg, Geschäftsbrief), nach einem Anspruch (Gewährleistung) oder dauerhaft. Trägt Dauer und Startereignis, eine Rechtsgrundlage nur, wenn es eine gibt; ohne Dauer wird der Beleg dauerhaft aufbewahrt. Das Fristende heißt nur „darf gelöscht werden“, nie automatisches Löschen (E6, E29). Ein SKOS-Konzept."@de .
 
 
 # --- Eigenschaften / properties ---
@@ -206,8 +206,8 @@ ont:entitled
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "entitled party"@en , "Berechtigter"@de ;
     rdfs:comment
-        "Actor entitled to the performance or to exercise the deadline (direction, A6)."@en ,
-        "Akteur, dem die Leistung zusteht oder der die Frist ausüben darf (Richtung, A6)."@de ;
+        "Actor entitled to the performance or to exercise the deadline (direction)."@en ,
+        "Akteur, dem die Leistung zusteht oder der die Frist ausüben darf (Richtung)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Performance ont:FormativeDeadline ) ] ;
     rdfs:range ont:Actor .
 
@@ -215,8 +215,8 @@ ont:obligated
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "obligated party"@en , "Verpflichteter"@de ;
     rdfs:comment
-        "Actor who owes the performance or against whom the deadline runs (direction, A6)."@en ,
-        "Akteur, der die Leistung schuldet bzw. gegen den die Frist läuft (Richtung, A6)."@de ;
+        "Actor who owes the performance or against whom the deadline runs (direction)."@en ,
+        "Akteur, der die Leistung schuldet bzw. gegen den die Frist läuft (Richtung)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Performance ont:FormativeDeadline ) ] ;
     rdfs:range ont:Actor .
 
@@ -242,8 +242,8 @@ ont:subordinateTo
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "subordinate to"@en , "liegt unter"@de ;
     rdfs:comment
-        "Superior relationship (project under a framework contract, A1)."@en ,
-        "Übergeordnetes Verhältnis (Projekt unter Rahmenvertrag, A1)."@de ;
+        "Superior relationship (project under a framework contract)."@en ,
+        "Übergeordnetes Verhältnis (Projekt unter Rahmenvertrag)."@de ;
     rdfs:domain ont:Relationship ;
     rdfs:range ont:Relationship .
 
@@ -261,7 +261,7 @@ ont:attachedTo
     rdfs:label "attached to"@en , "liegt bei"@de ;
     rdfs:comment
         "The thing the record is filed at; the filing location follows from it. At most one per record (E11, E15)."@en ,
-        "Das Ding, bei dem das Dokument liegt; daraus folgt der Ablageort. Höchstens eines je Dokument (E11, E15)."@de ;
+        "Das Ding, bei dem der Beleg liegt; daraus folgt der Ablageort. Höchstens eines je Beleg (E11, E15)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Proceeding ) ] .
 
@@ -270,7 +270,7 @@ ont:refersTo
     rdfs:label "refers to"@en , "verweist auf"@de ;
     rdfs:comment
         "The record concerns a thing but is not filed there. A reference only, not a filing location (E15)."@en ,
-        "Dokument betrifft ein Ding, liegt aber nicht dort. Nur ein Verweis, kein Ablageort (E15)."@de ;
+        "Der Beleg betrifft ein Ding, liegt aber nicht dort. Nur ein Verweis, kein Ablageort (E15)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Proceeding ont:DatedEvent ) ] .
 
@@ -278,8 +278,8 @@ ont:establishes
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "establishes"@en , "begründet"@de ;
     rdfs:comment
-        "The record establishes a relationship, a performance (invoice → payment duty, E15) or a legal entity (A5; features belong to #6)."@en ,
-        "Das Dokument begründet ein Verhältnis, eine Leistung (Rechnung → Zahlungspflicht, E15) oder einen Rechtsträger (A5; Merkmale gehören zu #6)."@de ;
+        "The record establishes a relationship, a performance (invoice → payment duty, E15) or a legal entity."@en ,
+        "Der Beleg begründet ein Verhältnis, eine Leistung (Rechnung → Zahlungspflicht, E15) oder einen Rechtsträger."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:LegalEntity ) ] .
 
@@ -288,7 +288,7 @@ ont:amends
     rdfs:label "amends"@en , "ändert"@de ;
     rdfs:comment
         "The record amends a relationship, a performance or a legal entity."@en ,
-        "Das Dokument ändert ein Verhältnis, eine Leistung oder einen Rechtsträger."@de ;
+        "Der Beleg ändert ein Verhältnis, eine Leistung oder einen Rechtsträger."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:LegalEntity ) ] .
 
@@ -297,7 +297,7 @@ ont:terminates
     rdfs:label "terminates"@en , "beendet"@de ;
     rdfs:comment
         "The record terminates a relationship, a performance or a legal entity."@en ,
-        "Das Dokument beendet ein Verhältnis, eine Leistung oder einen Rechtsträger."@de ;
+        "Der Beleg beendet ein Verhältnis, eine Leistung oder einen Rechtsträger."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:LegalEntity ) ] .
 
@@ -306,7 +306,7 @@ ont:fulfils
     rdfs:label "fulfils"@en , "erfüllt"@de ;
     rdfs:comment
         "The record evidences fulfilment of the performance. A collective receipt fulfils several (E15)."@en ,
-        "Das Dokument belegt die Erfüllung der Leistung. Ein Sammelbeleg erfüllt mehrere (E15)."@de ;
+        "Der Beleg belegt die Erfüllung der Leistung. Ein Sammelbeleg erfüllt mehrere (E15)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Performance .
 
@@ -315,7 +315,7 @@ ont:triggers
     rdfs:label "triggers"@en , "löst aus"@de ;
     rdfs:comment
         "The record triggers the formative deadline (notice → appeal period)."@en ,
-        "Das Dokument löst die Gestaltungsfrist aus (Bescheid → Einspruchsfrist)."@de ;
+        "Der Beleg löst die Gestaltungsfrist aus (Bescheid → Einspruchsfrist)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:FormativeDeadline .
 
@@ -324,7 +324,7 @@ ont:sender
     rdfs:label "sender"@en , "Absender"@de ;
     rdfs:comment
         "Who sent the record. Not the counterparty: if a broker writes about the car insurance, the insurer remains counterparty (E27)."@en ,
-        "Wer das Dokument geschickt hat. Nicht die Gegenpartei: Schreibt ein Makler zur Kfz-Versicherung, bleibt der Versicherer Gegenpartei (E27)."@de ;
+        "Wer den Beleg geschickt hat. Nicht die Gegenpartei: Schreibt ein Makler zur Kfz-Versicherung, bleibt der Versicherer Gegenpartei (E27)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Actor .
 
@@ -333,7 +333,7 @@ ont:replaces
     rdfs:label "replaces"@en , "ersetzt"@de ;
     rdfs:comment
         "The record replaces another."@en ,
-        "Das Dokument ersetzt ein anderes."@de ;
+        "Der Beleg ersetzt einen anderen."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Record .
 
@@ -342,7 +342,7 @@ ont:supplements
     rdfs:label "supplements"@en , "Nachtrag zu"@de ;
     rdfs:comment
         "The record supplements another (addendum)."@en ,
-        "Das Dokument ergänzt ein anderes (Nachtrag)."@de ;
+        "Der Beleg ergänzt einen anderen (Nachtrag)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Record .
 
@@ -351,7 +351,7 @@ ont:repliesTo
     rdfs:label "replies to"@en , "Antwort auf"@de ;
     rdfs:comment
         "The record replies to another."@en ,
-        "Das Dokument antwortet auf ein anderes."@de ;
+        "Der Beleg antwortet auf einen anderen."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Record .
 
@@ -360,7 +360,7 @@ ont:attachmentOf
     rdfs:label "attachment of"@en , "Anlage zu"@de ;
     rdfs:comment
         "The record is an attachment of another; it stays at its own location (E15)."@en ,
-        "Das Dokument ist Anlage eines anderen; es bleibt an seinem eigenen Ort (E15)."@de ;
+        "Der Beleg ist Anlage eines anderen; er bleibt an seinem eigenen Ort (E15)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Record .
 
@@ -369,7 +369,7 @@ ont:copyOf
     rdfs:label "copy of"@en , "Exemplar von"@de ;
     rdfs:comment
         "The record is the copy held by a second top-level folder for the same content (E18)."@en ,
-        "Das Dokument ist das Exemplar eines zweiten Stamms zu demselben Inhalt (E18)."@de ;
+        "Der Beleg ist das Exemplar eines zweiten Stamms zu demselben Inhalt (E18)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:Record .
 
@@ -377,8 +377,8 @@ ont:hasUsage
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "has usage"@en , "hat Verwendung"@de ;
     rdfs:comment
-        "Usage assignment of an item, relationship or record. Without its own assignment a record inherits from item and relationship (A3, E14)."@en ,
-        "Verwendungszuordnung eines Gegenstands, Verhältnisses oder Dokuments. Ohne eigene Zuordnung erbt das Dokument von Gegenstand und Verhältnis (A3, E14)."@de ;
+        "Usage assignment of an item, relationship or record. Without its own assignment a record inherits that of the relationship it is attached to (ont:attachedTo); a relationship without one inherits that of its item (ont:concernsItem). Prose only, not evaluated by the build (E13, E14)."@en ,
+        "Verwendungszuordnung eines Gegenstands, Verhältnisses oder Belegs. Ohne eigene Zuordnung erbt der Beleg die des Verhältnisses, an dem er liegt (ont:attachedTo); ein Verhältnis ohne eigene erbt die seines Gegenstands (ont:concernsItem). Nur Beschreibung, der Build wertet es nicht aus (E13, E14)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Item ont:Relationship ont:Record ) ] ;
     rdfs:range ont:UsageAssignment .
 
@@ -404,8 +404,8 @@ ont:retentionCategory
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "retention category"@en , "Aufbewahrungskategorie"@de ;
     rdfs:comment
-        "The category by which the law measures the record's period; whether the duty applies depends on the usage (E13, E29)."@en ,
-        "Die Kategorie, nach der das Gesetz die Frist des Dokuments bemisst; je nach Verwendung greift die Pflicht oder nicht (E13, E29)."@de ;
+        "The retention category of this record, taken over from the suggestion of its document type, relationship kind or performance kind and changeable on the record. For a statutory category the duty depends on the usage (E13, E29)."@en ,
+        "Die Aufbewahrungskategorie dieses Belegs, übernommen aus dem Vorschlag seines Dokumenttyps, seiner Verhältnis- oder Leistungsart und am Beleg änderbar. Bei einer gesetzlichen Kategorie hängt die Pflicht von der Verwendung ab (E13, E29)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range ont:RetentionCategory .
 
@@ -413,8 +413,8 @@ ont:suggestedRetentionCategory
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "suggested retention category"@en , "Standard-Aufbewahrungskategorie"@de ;
     rdfs:comment
-        "The document type only suggests a retention category; the duty attaches to the category (E29)."@en ,
-        "Der Dokumenttyp schlägt eine Aufbewahrungskategorie nur vor; die Pflicht hängt an der Kategorie (E29)."@de ;
+        "A document type, relationship kind or performance kind only suggests a retention category; it is stored on the record (E6, E29)."@en ,
+        "Ein Dokumenttyp, eine Verhältnis- oder eine Leistungsart schlägt eine Aufbewahrungskategorie nur vor; sie wird am Beleg gespeichert (E6, E29)."@de ;
     rdfs:domain skos:Concept ;
     rdfs:range ont:RetentionCategory .
 
@@ -431,8 +431,8 @@ ont:folderArea
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "folder area"@en , "Bereich des Ordners"@de ;
     rdfs:comment
-        "Area in which the folder of this kind lies; follows from the kind of thing, never from ownership or usage (E23, E24)."@en ,
-        "Bereich, in dem der Ordner dieser Art liegt; folgt aus der Art des Dings, nie aus Eigentum oder Verwendung (E23, E24)."@de ;
+        "Area in which the folder of this kind lies; follows from the kind of thing, never from ownership or usage (E23, E24). A relationship kind states this only if it has no item kind (ont:appliesTo)."@en ,
+        "Bereich, in dem der Ordner dieser Art liegt; folgt aus der Art des Dings, nie aus Eigentum oder Verwendung (E23, E24). Eine Verhältnisart nennt ihn nur, wenn sie keine Gegenstandsart hat (ont:appliesTo)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
     rdfs:range skos:Concept .
 
@@ -449,9 +449,9 @@ ont:appliesTo
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "applies to"@en , "gilt für"@de ;
     rdfs:comment
-        "Item kind to which the term kind attaches (vehicle inspection on a vehicle, holding period on a plot of land)."@en ,
-        "Gegenstandsart, an der die Terminart hängt (Hauptuntersuchung am Fahrzeug, Haltefrist am Grundstück)."@de ;
-    rdfs:domain ont:TermKind ;
+        "Item kind to which the term kind or relationship kind attaches (vehicle inspection, car insurance on a vehicle). Applies along skos:broader downwards: to the item kind and its narrower kinds. A relationship kind with its own folder states either this or ont:folderArea (E15). A policy over several items lies at the item it is about; if there is no such item, state the area instead (like liability insurance)."@en ,
+        "Gegenstandsart, an der die Terminart oder Verhältnisart hängt (Hauptuntersuchung, Kfz-Versicherung am Fahrzeug). Gilt entlang skos:broader abwärts: für die Gegenstandsart und ihre engeren Arten. Eine Verhältnisart mit eigenem Ordner nennt entweder diese Eigenschaft oder ont:folderArea (E15). Eine Police über mehrere Gegenstände liegt bei dem Gegenstand, um den es ihr geht; gibt es keinen, steht stattdessen der Bereich (wie bei der Haftpflicht)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RelationshipKind ) ] ;
     rdfs:range ont:ItemKind .
 
 ont:startEvent
@@ -461,15 +461,6 @@ ont:startEvent
         "Event with which the duration begins (E25); concept of the start event vocabulary."@en ,
         "Ereignis, mit dem die Dauer beginnt (E25); Konzept aus dem Vokabular Startereignis."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RetentionCategory ) ] ;
-    rdfs:range skos:Concept .
-
-ont:waivedByUsage
-    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
-    rdfs:label "waived by usage"@en , "entfällt bei Verwendung"@de ;
-    rdfs:comment
-        "Usage for which the key date lapses (own residential use for the holding period, E26). A marker only: the filing system evaluates time condition and mixed use (share, period) (E31)."@en ,
-        "Verwendung, bei der der Stichtag entfällt (Eigennutzung bei der Haltefrist, E26). Nur ein Merker: Zeitbedingung und Mischnutzung (Anteil, Zeitraum) wertet das Ablagesystem aus (E31)."@de ;
-    rdfs:domain ont:KeyDateKind ;
     rdfs:range skos:Concept .
 
 ont:hasOwnFolder
@@ -486,7 +477,7 @@ ont:folderNameFeature
     rdfs:label "naming feature"@en , "benennendes Merkmal"@de ;
     rdfs:comment
         "Which feature of the document names the folder (make and model for a vehicle). If it is missing there is no substitute name (E23)."@en ,
-        "Welches Merkmal aus dem Dokument den Ordner benennt (beim Fahrzeug Marke und Modell). Fehlt es, gibt es keinen Ersatznamen (E23)."@de ;
+        "Welches Merkmal aus dem Beleg den Ordner benennt (beim Fahrzeug Marke und Modell). Fehlt es, gibt es keinen Ersatznamen (E23)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
     rdfs:range rdf:langString .
 
@@ -494,26 +485,35 @@ ont:duration
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "duration"@en , "Dauer"@de ;
     rdfs:comment
-        "Duration as ISO 8601 duration (P8Y = 8 years); runs from the start event (E25)."@en ,
-        "Dauer als ISO-8601-Dauer (P8Y = 8 Jahre); gilt ab dem Startereignis (E25)."@de ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RetentionCategory ) ] ;
+        "Length of the period of a formative deadline, key date or retention category, as ISO 8601 duration (P8Y = 8 years); runs from the start event (E25). A retention category without duration is kept permanently. The cycle of a recurring performance is ont:cycle."@en ,
+        "Länge der Frist einer Gestaltungsfrist, eines Stichtags oder einer Aufbewahrungskategorie als ISO-8601-Dauer (P8Y = 8 Jahre); gilt ab dem Startereignis (E25). Eine Aufbewahrungskategorie ohne Dauer wird dauerhaft aufbewahrt. Der Zyklus einer wiederkehrenden Leistung ist ont:cycle."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:FormativeDeadlineKind ont:KeyDateKind ont:RetentionCategory ) ] ;
+    rdfs:range xsd:duration .
+
+ont:cycle
+    a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "cycle"@en , "Zyklus"@de ;
+    rdfs:comment
+        "Interval at which a recurring performance falls due again (P2Y = every 2 years), counted from the start event (E25). No period of its own: each due date is a performance of its own."@en ,
+        "Abstand, in dem eine wiederkehrende Leistung erneut fällig wird (P2Y = alle 2 Jahre), gezählt ab dem Startereignis (E25). Keine Frist für sich: Jede Fälligkeit ist eine eigene Leistung."@de ;
+    rdfs:domain ont:PerformanceKind ;
     rdfs:range xsd:duration .
 
 ont:legalBasis
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "legal basis"@en , "Rechtsgrundlage"@de ;
     rdfs:comment
-        "Provision from which the duration follows, e.g. “§ 147 para. 3 AO”."@en ,
-        "Norm, aus der die Dauer folgt, etwa „§ 147 Abs. 3 AO“."@de ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RetentionCategory ) ] ;
+        "Provision from which the duration follows, e.g. “§ 147 para. 3 AO”. Optional: a claim-based or permanent category has none."@en ,
+        "Norm, aus der die Dauer folgt, etwa „§ 147 Abs. 3 AO“. Optional: Eine Kategorie nach Anspruch oder eine dauerhafte hat keine."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:FormativeDeadlineKind ont:KeyDateKind ont:RetentionCategory ) ] ;
     rdfs:range xsd:string .
 
 ont:share
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "share"@en , "Anteil"@de ;
     rdfs:comment
-        "Share of the usage, greater than 0 up to 1 (E13, A3)."@en ,
-        "Anteil der Verwendung, größer 0 bis höchstens 1 (E13, A3)."@de ;
+        "Share of the usage, greater than 0 up to 1 (E13)."@en ,
+        "Anteil der Verwendung, größer 0 bis höchstens 1 (E13)."@de ;
     rdfs:domain ont:UsageAssignment ;
     rdfs:range xsd:decimal .
 
@@ -548,8 +548,8 @@ ont:startDate
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "start date"@en , "Startdatum"@de ;
     rdfs:comment
-        "Day on which the start event of the kind occurred. The end follows from start date and duration and is not stored (E6)."@en ,
-        "Tag, an dem das Startereignis der Art eingetreten ist. Das Ende folgt aus Startdatum und Dauer und wird nicht gespeichert (E6)."@de ;
+        "Day on which the start event of the kind occurred. The end follows from start date and duration or cycle and is not stored (E6). For a recurring performance with start event last-performance this is the day the previous one was fulfilled."@en ,
+        "Tag, an dem das Startereignis der Art eingetreten ist. Das Ende folgt aus Startdatum und Dauer bzw. Zyklus und wird nicht gespeichert (E6). Bei einer wiederkehrenden Leistung mit Startereignis „Letzte Erfüllung“ ist es der Tag, an dem die vorige erfüllt wurde."@de ;
     rdfs:domain ont:DatedEvent ;
     rdfs:range xsd:date .
 
@@ -567,7 +567,7 @@ ont:documentDate
     rdfs:label "document date"@en , "Belegdatum"@de ;
     rdfs:comment
         "Issue date on the record; if missing there is no substitute (E12)."@en ,
-        "Ausstellungsdatum auf dem Dokument; fehlt es, gibt es keinen Ersatzwert (E12)."@de ;
+        "Ausstellungsdatum auf dem Beleg; fehlt es, gibt es keinen Ersatzwert (E12)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range xsd:date .
 

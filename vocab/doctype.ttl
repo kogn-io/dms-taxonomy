@@ -29,40 +29,52 @@ dt:contract
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Contract"@en , "Vertrag"@de ;
     skos:definition "A binding agreement between parties, including its amendments."@en ,
-        "Eine verbindliche Vereinbarung zwischen Parteien, einschließlich ihrer Änderungen."@de .
+        "Eine verbindliche Vereinbarung zwischen Parteien, einschließlich ihrer Änderungen."@de ;
+    skos:scopeNote "E.g. rental, employment, purchase or insurance contract with its amendments. The legal ground of a relationship is a feature of the relationship kind (E21)."@en ,
+        "Z. B. Miet-, Arbeits-, Kauf- oder Versicherungsvertrag mit Nachträgen. Der Rechtsgrund eines Verhältnisses ist ein Merkmal der Verhältnisart (E21)."@de .
 
 dt:policy
     a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:contract ;
     skos:prefLabel "Insurance Policy"@en , "Versicherungsschein"@de ;
     skos:altLabel "Police"@de ;
     skos:definition "The document confirming an insurance contract and its terms."@en ,
-        "Das Dokument, das einen Versicherungsvertrag und seine Bedingungen bestätigt."@de .
+        "Das Dokument, das einen Versicherungsvertrag und seine Bedingungen bestätigt."@de ;
+    skos:scopeNote "E.g. policy of a car, liability or household contents insurance. Not: premium invoices (invoice)."@en ,
+        "Z. B. Police einer Kfz-, Haftpflicht- oder Hausratversicherung. Nicht: Beitragsrechnungen (Rechnung)."@de .
 
 dt:general-terms
     a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:contract ;
     skos:prefLabel "General Terms and Conditions"@en , "Allgemeine Geschäftsbedingungen"@de ;
     skos:altLabel "AGB"@de , "T&C"@en ;
     skos:definition "Standard terms that form part of a contract."@en ,
-        "Vorformulierte Bedingungen, die Teil eines Vertrags werden."@de .
+        "Vorformulierte Bedingungen, die Teil eines Vertrags werden."@de ;
+    skos:scopeNote "E.g. general terms of a bank, mobile-phone provider or online shop. Not: the contract itself."@en ,
+        "Z. B. AGB einer Bank, eines Mobilfunkanbieters oder eines Onlineshops. Nicht: der Vertrag selbst."@de .
 
 dt:invoice
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Invoice"@en , "Rechnung"@de ;
     skos:definition "A demand for payment for goods or services."@en ,
-        "Eine Zahlungsaufforderung für Waren oder Leistungen."@de .
+        "Eine Zahlungsaufforderung für Waren oder Leistungen."@de ;
+    skos:scopeNote "E.g. craftsman's invoice, premium invoice, online order invoice. Not: the proof of payment (receipt) or a reminder."@en ,
+        "Z. B. Handwerkerrechnung, Beitragsrechnung, Rechnung einer Onlinebestellung. Nicht: der Zahlungsnachweis (Zahlungsbeleg) oder eine Mahnung."@de .
 
 dt:reminder
     a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:invoice ;
     skos:prefLabel "Payment Reminder"@en , "Mahnung"@de ;
     skos:definition "A request to pay an overdue invoice."@en ,
-        "Eine Aufforderung, eine fällige Rechnung zu bezahlen."@de .
+        "Eine Aufforderung, eine fällige Rechnung zu bezahlen."@de ;
+    skos:scopeNote "E.g. first reminder, final reminder, enforcement notice. For retention it counts as a business letter, unless its fee is booked (E29)."@en ,
+        "Z. B. Zahlungserinnerung, letzte Mahnung, Inkassoschreiben. Für die Aufbewahrung ein Geschäftsbrief, außer die Gebühr wird gebucht (E29)."@de .
 
 dt:receipt
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Receipt"@en , "Zahlungsbeleg"@de ;
     skos:altLabel "Quittung"@de , "Kassenbon"@de ;
     skos:definition "Proof that a payment was made."@en ,
-        "Ein Nachweis, dass eine Zahlung geleistet wurde."@de .
+        "Ein Nachweis, dass eine Zahlung geleistet wurde."@de ;
+    skos:scopeNote "E.g. bank transfer confirmation, till receipt, card payment slip. Not: the invoice that is paid."@en ,
+        "Z. B. Überweisungsbestätigung, Kassenbon, Kartenzahlungsbeleg. Nicht: die bezahlte Rechnung."@de .
 
 dt:statement
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
@@ -84,20 +96,26 @@ dt:application
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Application"@en , "Antrag"@de ;
     skos:definition "A request submitted to obtain a decision or service."@en ,
-        "Ein eingereichtes Ersuchen um eine Entscheidung oder Leistung."@de .
+        "Ein eingereichtes Ersuchen um eine Entscheidung oder Leistung."@de ;
+    skos:scopeNote "E.g. application for housing benefit, building permit, parental allowance. Not: the decision on it (official notice)."@en ,
+        "Z. B. Wohngeldantrag, Bauantrag, Elterngeldantrag. Nicht: die Entscheidung darüber (Bescheid)."@de .
 
 dt:certificate
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Certificate"@en , "Bescheinigung"@de ;
     skos:altLabel "Nachweis"@de , "Zeugnis"@de ;
     skos:definition "A document confirming a fact, qualification or status."@en ,
-        "Ein Dokument, das eine Tatsache, Qualifikation oder einen Status bestätigt."@de .
+        "Ein Dokument, das eine Tatsache, Qualifikation oder einen Status bestätigt."@de ;
+    skos:scopeNote "E.g. inspection report, employer's certificate, certificate of enrolment. Not: certificates of civil status (civil status record)."@en ,
+        "Z. B. Prüfbericht, Arbeitgeberbescheinigung, Immatrikulationsbescheinigung. Nicht: Personenstandsurkunden (Urkunde)."@de .
 
 dt:civil-record
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Civil Status Record"@en , "Urkunde"@de ;
     skos:definition "An official record of a civil status event such as birth, marriage or death."@en ,
-        "Eine amtliche Beurkundung eines Personenstandsfalls wie Geburt, Eheschließung oder Tod."@de .
+        "Eine amtliche Beurkundung eines Personenstandsfalls wie Geburt, Eheschließung oder Tod."@de ;
+    skos:scopeNote "E.g. birth, marriage or death certificate, certificate of inheritance. Not: a mere certificate (certificate)."@en ,
+        "Z. B. Geburts-, Heirats- oder Sterbeurkunde, Erbschein. Nicht: eine bloße Bescheinigung (Bescheinigung)."@de .
 
 dt:identity-document
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
@@ -111,13 +129,17 @@ dt:correspondence
     a skos:Concept ; skos:inScheme rec:doctype ; skos:topConceptOf rec:doctype ;
     skos:prefLabel "Correspondence"@en , "Korrespondenz"@de ;
     skos:definition "Letters and messages exchanged with a counterparty."@en ,
-        "Briefe und Nachrichten, die mit einer Gegenpartei ausgetauscht werden."@de .
+        "Briefe und Nachrichten, die mit einer Gegenpartei ausgetauscht werden."@de ;
+    skos:scopeNote "E.g. letter or mail to or from a counterparty, a broker's letter on a policy. Not: a document with its own type (invoice, notice)."@en ,
+        "Z. B. Brief oder Mail an oder von einer Gegenpartei, ein Maklerbrief zur Police. Nicht: ein Dokument mit eigenem Typ (Rechnung, Bescheid)."@de .
 
 dt:termination
     a skos:Concept ; skos:inScheme rec:doctype ; skos:broader dt:correspondence ;
     skos:prefLabel "Termination Notice"@en , "Kündigung"@de ;
     skos:definition "A declaration ending a contract, and its confirmation."@en ,
         "Eine Erklärung, die einen Vertrag beendet, und ihre Bestätigung."@de ;
+    skos:scopeNote "E.g. termination of a rental or mobile-phone contract, with the confirmation. The deadline to terminate is a formative deadline (E22)."@en ,
+        "Z. B. Kündigung eines Miet- oder Mobilfunkvertrags samt Bestätigung. Die Kündigungsfrist ist eine Gestaltungsfrist (E22)."@de ;
     skos:related dt:contract .
 
 dt:manual
@@ -125,4 +147,6 @@ dt:manual
     skos:prefLabel "Manual"@en , "Anleitung"@de ;
     skos:altLabel "Bedienungsanleitung"@de , "Garantieschein"@de ;
     skos:definition "Product information supplied with a purchase, including warranty terms."@en ,
-        "Produktinformation zu einer Anschaffung, einschließlich Garantiebedingungen."@de .
+        "Produktinformation zu einer Anschaffung, einschließlich Garantiebedingungen."@de ;
+    skos:scopeNote "E.g. operating instructions, warranty card, installation guide. Kept as long as the item is used."@en ,
+        "Z. B. Bedienungsanleitung, Garantiekarte, Montageanleitung. Wird aufbewahrt, solange der Gegenstand genutzt wird."@de .

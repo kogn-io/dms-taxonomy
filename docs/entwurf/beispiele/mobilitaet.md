@@ -8,9 +8,9 @@ Abnahme für Issue #11. Die Daten in [`mobilitaet.ttl`](mobilitaet.ttl) sind erf
 | Art (Teil 1) | Klasse | Eigenschaften der Art |
 |---|---|---|
 | Fahrzeug | Gegenstandsart | eigener Ordner: ja · Bereich: Mobilität · benennt: Marke und Modell |
-| Kfz-Versicherung | Verhältnisart | Rechtsgrund: Vertrag · eigener Ordner: ja · benennt: Versicherer |
-| Kfz-Steuer | Verhältnisart | Rechtsgrund: Gesetz · eigener Ordner: ja · benennt: Kennzeichen |
-| Hauptuntersuchung | Leistungsart | gilt für Fahrzeug · alle 2 Jahre ab der letzten Erfüllung |
+| Kfz-Versicherung | Verhältnisart | Rechtsgrund: Vertrag · gilt für Fahrzeug · eigener Ordner: ja · benennt: Versicherer |
+| Kfz-Steuer | Verhältnisart | Rechtsgrund: Gesetz · gilt für Fahrzeug · eigener Ordner: ja · benennt: Kennzeichen |
+| Hauptuntersuchung | Leistungsart | gilt für Fahrzeug · Zyklus: alle 2 Jahre ab der letzten Erfüllung |
 
 Kfz-Versicherung und Kfz-Steuer stehen beide beim Fahrzeug und unterscheiden sich nur im
 Rechtsgrund (E21).
@@ -37,8 +37,9 @@ Haushalt (Erika Mustermann)
 
 - **Nächste Hauptuntersuchung:** je Fälligkeit eine Leistung; `hu-2025` ist erfüllt, `hu-2027` offen mit Startdatum 2025-03-14 (letzte Erfüllung) + 2 Jahre = fällig 2027-03-14. Die tatsächliche Fälligkeit nach StVZO gilt bis Monatsende; das Beispiel rechnet tagesgenau [Annahme].
 - **Aufbewahrung der Beitragsrechnung** (Beleg vom 2026-01-05): Kategorie Buchungsbeleg, 8 Jahre ab
-  Ende des Kalenderjahres, also bis 2034-12-31. Weil das Fahrzeug auch betrieblich
-  verwendet wird (15 %, „Keramikshop“), gilt die Frist für das ganze Dokument (E13, E29); bei rein
-  privater Verwendung griffe sie meist nicht.
+  Ende des Kalenderjahres, also bis 2034-12-31. Weil das Fahrzeug zu 60 % betrieblich
+  verwendet wird („Keramikshop“, notwendiges Betriebsvermögen), ist die Rechnung eindeutig
+  Buchungsbeleg und die Frist gilt für das ganze Dokument (E13, E29); bei rein privater Verwendung
+  griffe sie meist nicht. Das Fristende heißt nur „darf gelöscht werden“, nie automatisches Löschen.
 - **Prüferzugriff:** Alle Dokumente, deren Gegenstand oder Verhältnis eine Verwendung „betrieblich“
   trägt (hier das Fahrzeug), bilden die Sicht für die Prüferin; der Ordner bleibt unverändert (E14, A3, E24).

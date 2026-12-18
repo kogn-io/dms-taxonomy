@@ -17,7 +17,7 @@ ordnet nur nach Lebensbereich bzw. Funktion; alles andere ist eine eigene Achse.
 
 | Facette | Frage | Datei |
 |---|---|---|
-| Bereich / Funktion | Worum geht es? | `vocab/private.ttl` (später weitere Module) |
+| Bereich / Funktion | Worum geht es? | `vocab/private.ttl`, `vocab/business.ttl` (später weitere Module) |
 | Dokumenttyp | Was für ein Dokument ist es? | `vocab/doctype.ttl` |
 | Gegenpartei | Mit wem besteht das Verhältnis? | Rolle am Verhältnis, Akteure sind Instanzdaten (E27) |
 | Steuerbezug | Für welche Anlage bzw. welches Konto relevant? | geplant |
@@ -35,13 +35,16 @@ geschäftlich ist kein Ordner, sondern die Facette Verwendung.
 
 | Modul | Inhalt | Stand |
 |---|---|---|
-| Privathaushalt | Lebensbereiche, nutzbar für jeden Haushalt | Top-Ebene im Entwurf |
-| Geschäft-Kern | Funktionen jeder Geschäftstätigkeit | geplant |
-| Erweiterung Einzeltätigkeit | Freiberufler und Einzelunternehmer (EÜR, §19 UStG, KSK) | geplant |
+| Privathaushalt | Lebensbereiche, nutzbar für jeden Haushalt | Bereiche und Arten im Entwurf |
+| Geschäft-Kern | Funktionen jeder Geschäftstätigkeit: Kunden, Lieferanten, Betriebsausstattung (E34) | Bereiche und Arten der Einzeltätigkeit im Entwurf |
+| Erweiterung Einzeltätigkeit | Freiberufler und Einzelunternehmer (EÜR, §19 UStG) | Arten im Entwurf (Gewerbeanmeldung, KSK, Umsatzsteuer …); Akteursmerkmale geplant |
 | Erweiterung Gesellschaft | GmbH, Personengesellschaften | mitgedacht, später |
 | Gemeinsame Facetten | Dokumenttyp, Verwendung, Aufbewahrungskategorie, Steuerbezug | Dokumenttyp, Verwendung, Aufbewahrungskategorie im Entwurf |
 
-Die Module sagen, welche Arten für wen relevant sind, nicht, wo ein Ordner liegt.
+Die Module sagen, welche Arten für wen relevant sind, nicht, wo ein Ordner liegt. Die Arten
+selbst stehen in je einem Vokabular je Artklasse (E31): `vocab/item-kind.ttl` (Gegenstände),
+`vocab/relationship-kind.ttl` (Verhältnisse), `vocab/proceeding-kind.ttl` (Vorgänge) und
+`vocab/term-kind.ttl` (Leistungen und Stichtage).
 
 ## Zielmodell (Entwurf)
 
@@ -66,6 +69,8 @@ Als Turtle umgesetzt (Entwurf):
   HTML-Darstellung mit Ankern unter `ontology/` im Viewer.
 - [`vocab/alignment.ttl`](vocab/alignment.ttl): Verknüpfung zu RiC-O, PROV-O und DCTERMS.
 - Vokabulare `usage`, `start-event`, `legal-ground`, `retention-category`.
+- Artvokabulare `item-kind`, `relationship-kind`, `proceeding-kind`, `term-kind` für den
+  Feldversuch.
 - Durchgespielt an erfundenen Daten: [`docs/entwurf/beispiele/`](docs/entwurf/beispiele/)
   (Mobilität mit Ableitung der Ordner, Haltefrist nach § 23 EStG). Verhältnis, Leistung,
   Gestaltungsfrist und Gegenstand sind Eigenbau.

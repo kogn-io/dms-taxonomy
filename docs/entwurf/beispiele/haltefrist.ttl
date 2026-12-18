@@ -10,77 +10,43 @@
 @prefix dt:      <https://w3id.org/kognio/records/doctype/> .
 @prefix lg:      <https://w3id.org/kognio/records/legal-ground/> .
 @prefix rc:      <https://w3id.org/kognio/records/retention-category/> .
+@prefix ik:      <https://w3id.org/kognio/records/item-kind/> .
+@prefix rk:      <https://w3id.org/kognio/records/relationship-kind/> .
+@prefix tk:      <https://w3id.org/kognio/records/term-kind/> .
 @prefix ex:      <https://example.org/records/haltefrist/> .
 
 # Beispiel zum Stichtag (E26): Haltefrist für Grundstücke nach § 23 Abs. 1 Satz 1 Nr. 1 EStG
 # (zehn Jahre ab Anschaffung; Gesetzestext https://www.gesetze-im-internet.de/estg/__23.html,
-# Abruf 2026-12-17). Erfundene Daten.
+# Abruf 2026-12-17). Erfundene Daten. Die Arten (Immobilie, Haltefrist, Bauleistung) stehen in vocab/.
 # Die Art trägt nur die Regelfrist. Ob sie im Einzelfall entfällt (Eigennutzung, § 23 Abs. 1 Satz 1
 # Nr. 1) oder abweicht (zehn Jahre bei Einkünften aus der Nutzung, Nr. 2; Gegenstände des
 # täglichen Gebrauchs), vermerkt ein Mensch am Einzelfall; das Vokabular modelliert es nicht.
-
-ex:kinds
-    a skos:ConceptScheme ;
-    skos:prefLabel "Holding period example kinds"@en , "Beispielarten Haltefrist"@de ;
-    skos:definition "Kinds used by the holding period example."@en , "Arten des Beispiels Haltefrist."@de ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    skos:hasTopConcept ex:plot , ex:holding-plot , ex:construction-work .
-
-ex:plot
-    a skos:Concept , ont:ItemKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
-    skos:prefLabel "Plot of land"@en , "Grundstück"@de ;
-    skos:definition "A plot of land, with or without buildings."@en , "Ein Grundstück, mit oder ohne Gebäude."@de ;
-    ont:hasOwnFolder true ;
-    ont:folderArea prv:housing ;
-    ont:folderNameFeature "Straße und Ort"@de , "street and town"@en .
-
-ex:holding-plot
-    a skos:Concept , ont:KeyDateKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
-    skos:prefLabel "Holding period (plot of land)"@en , "Haltefrist (Grundstück)"@de ;
-    skos:definition "Ten years from acquisition, after which a sale is free of tax."@en ,
-        "Zehn Jahre ab der Anschaffung, danach ist ein Verkauf steuerfrei."@de ;
-    ont:appliesTo ex:plot ;
-    ont:duration "P10Y"^^xsd:duration ;
-    ont:startEvent se:acquisition ;
-    ont:legalBasis "§ 23 Abs. 1 Satz 1 Nr. 1 EStG" .
-
-# Werkvertrag über Bauwerksleistungen: Die Art schlägt die Kategorie vor (E29); die Abnahme steht einmal am
-# Verhältnis (E25), alle Belege rechnen ab ihr.
-ex:construction-work
-    a skos:Concept , ont:RelationshipKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
-    skos:prefLabel "Construction work contract"@en , "Bauleistung"@de ;
-    skos:definition "A contract for construction work on a building."@en , "Ein Werkvertrag über Bauwerksleistungen an einem Gebäude."@de ;
-    ont:ground lg:contract ;
-    ont:appliesTo ex:plot ;
-    ont:hasOwnFolder true ;
-    ont:folderNameFeature "Gewerk"@de , "trade"@en ;
-    ont:suggestedRetentionCategory rc:warranty-construction .
 
 # Gekauft am 15.03.2020, Regelfrist bis 15.03.2030 (steuerfrei ab dem 16.03.2030, E26).
 ex:erika a ont:LegalEntity ; rdfs:label "Erika Mustermann" .
 
 ex:haus-lindenweg
-    a ont:Item ; ont:kind ex:plot ; rdfs:label "Lindenweg 3, Musterstadt" ;
+    a ont:Item ; ont:kind ik:property ; rdfs:label "Lindenweg 3, Musterstadt" ;
     ont:ownedBy ex:erika ;
     ont:hasUsage [ a ont:UsageAssignment ; ont:usage use:private ; ont:share 1 ; ont:validFrom "2020-06-01"^^xsd:date ] ;
     ont:term ex:haltefrist-lindenweg .
 ex:haltefrist-lindenweg
-    a ont:KeyDate ; ont:kind ex:holding-plot ; ont:startDate "2020-03-15"^^xsd:date ;
+    a ont:KeyDate ; ont:kind tk:holding-property ; ont:startDate "2020-03-15"^^xsd:date ;
     rdfs:comment "Selbst bewohnt: entfällt voraussichtlich; vermerkt von einem Menschen, nicht vom Vokabular." .
 
 # Vermietet: die Regelfrist gilt.
 ex:haus-ringstr
-    a ont:Item ; ont:kind ex:plot ; rdfs:label "Ringstraße 7, Musterstadt" ;
+    a ont:Item ; ont:kind ik:property ; rdfs:label "Ringstraße 7, Musterstadt" ;
     ont:ownedBy ex:erika ;
     ont:hasUsage [ a ont:UsageAssignment ; ont:usage use:letting ; ont:share 1 ; ont:validFrom "2020-06-01"^^xsd:date ] ;
     ont:term ex:haltefrist-ringstr .
 ex:haltefrist-ringstr
-    a ont:KeyDate ; ont:kind ex:holding-plot ; ont:startDate "2020-03-15"^^xsd:date .
+    a ont:KeyDate ; ont:kind tk:holding-property ; ont:startDate "2020-03-15"^^xsd:date .
 
 # Neues Dach am Haus Ringstraße: abgenommen am 10.07.2026; die Gewährleistung läuft bis 10.07.2031. Die
 # Rechnung trägt zwei Kategorien (vorgeschlagene und Buchungsbeleg); das späteste Fristende gilt (E6).
 ex:dach-ringstr
-    a ont:Relationship ; ont:kind ex:construction-work ; rdfs:label "Dachdecker" ;
+    a ont:Relationship ; ont:kind rk:construction-work ; rdfs:label "Dachdecker" ;
     ont:party ex:erika ; ont:concernsItem ex:haus-ringstr ;
     ont:startDate "2026-07-10"^^xsd:date .
 ex:dok-dach-rechnung

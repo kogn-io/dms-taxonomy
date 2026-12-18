@@ -187,7 +187,9 @@ ist Ablauf.
 Ein Einzelunternehmen oder eine freiberufliche Tätigkeit bekommt keinen eigenen Ordner; die
 Tätigkeit ist ein Wert der Facette Verwendung („betrieblich: Keramikshop“). Kunden und
 Lieferanten liegen direkt unter dem Stamm; bei zwei Tätigkeiten trennt die Facette die
-Gewinnermittlungen. Die Gewerbeanmeldung liegt unter „Arbeit & Einkommen / Selbstständigkeit“.
+Gewinnermittlungen. Die Gewerbeanmeldung liegt im Ordner der Verhältnisart „Selbstständige
+Tätigkeit“ unter „Arbeit & Einkommen“, benannt nach der Tätigkeit („Arbeit & Einkommen /
+Keramikshop“); Kammer, Künstlersozialkasse und Berufsgenossenschaft liegen daneben (E34).
 
 ## E20 Der Haushalt bleibt Stamm, Dinge kennen ihre Beteiligten
 
@@ -206,8 +208,9 @@ die andere mit Rechtsgrund Gesetz. Grund: Der Bereich im Ablagebaum folgt aus de
 zweiten Baum neben den Bereichen aufmachen. Nach dem Rechtsgrund bleibt filterbar.
 
 Eine Versicherung liegt bei dem Ding, das sie absichert. Die Berufsgenossenschaft (gesetzliche
-Unfallversicherung der Beschäftigten) steht deshalb unter „Personal“, nicht unter
-„Versicherungen“. Der Bereich „Versicherungen“ nimmt Policen ohne eigenes Ding auf (Haftpflicht,
+Unfallversicherung) steht deshalb nicht unter „Versicherungen“, sondern bei der Tätigkeit: ohne
+Beschäftigte unter „Arbeit & Einkommen“ (E34); wo sie mit Personal liegt, klärt die Erweiterung
+für Personal. Der Bereich „Versicherungen“ nimmt Policen ohne eigenes Ding auf (Haftpflicht,
 Rechtsschutz).
 
 ## E22 Gestaltungsfristen sind eine eigene Klasse, keine Pflicht
@@ -306,9 +309,9 @@ Verhältnisarten (E21) doppelt und nie sagt, wer die Gegenpartei ist.
 Damit ein Agent „Allianz“ und „Allianz SE“ als denselben Versicherer erkennt, definiert die
 Ontologie am Akteur eine Eigenschaft für externe Kennungen, vor allem Wikidata (CC0), wahlweise
 LEI. Die Werte sind Instanzdaten, Organisationen stehen nie im Repo (E3). Die Arten von
-Gegenparteien (Versicherer, Krankenkasse, Kammer) bekommen mit #6 einen Verweis auf die passende
-Wikidata-Klasse; welche Art eine Organisation ist, bestimmt das eigene Vokabular, weil Wikidata
-darin uneinheitlich ist. Amtliche Listen (GKV-Spitzenverband, BaFin) sind nicht offen
+Gegenparteien (Versicherer, Krankenkasse, Kammer) bekommen einen Verweis auf die passende
+Wikidata-Klasse, sobald es ein Vokabular der Akteurskategorien gibt; welche Art eine
+Organisation ist, bestimmt das eigene Vokabular, weil Wikidata darin uneinheitlich ist. Amtliche Listen (GKV-Spitzenverband, BaFin) sind nicht offen
 nachnutzbar, GLEIF kennt keine Kammern und Behörden. Recherche in #10.
 
 ## E29 Gesetzliche Fristen hängen an der Aufbewahrungskategorie
@@ -356,8 +359,12 @@ Instanz. Eine Leistungsart darf Zyklus und Frist (`ont:duration` mit Startereign
 (Umsatzsteuer-Voranmeldung: monatlich, fällig zehn Tage nach Monatsende; die Frist zählt ab dem Ende
 der jeweiligen Periode) oder nur eines von beiden (einmalige Leistung: Frist; Hauptuntersuchung: nur
 Zyklus); ihr Startdatum ist nur beim Startereignis `last-performance` die
-Erfüllung der vorigen, das Fälligkeitsdatum bleibt abgeleitet. Beispielarten (Fahrzeug,
-Kfz-Versicherung) stehen in `docs/entwurf/beispiele/` und gehören mit #2 in `vocab/`.
+Erfüllung der vorigen, das Fälligkeitsdatum bleibt abgeleitet.
+
+Die Arten stehen in einem Schema je Artklasse, nicht je Modul: `item-kind`, `relationship-kind`,
+`proceeding-kind` und `term-kind` (Leistungen, Gestaltungsfristen und Stichtage, damit ein Kalender
+eine Quelle hat). Eine Art wie das Konto dient privat wie geschäftlich, und ihren Bereich nennt sie
+selbst (E23). Die Beispiele in `docs/entwurf/beispiele/` enthalten nur Instanzen dieser Arten.
 
 ## E32 Der Haushalt ist eine eigene Klasse
 
@@ -368,6 +375,28 @@ bleiben die Personen, der Haushalt gibt ihnen den gemeinsamen Ort. Eine Person g
 schließen eine Hausratversicherung; Parteien sind beide, abgelegt wird sie einmal im Stamm ihres
 Haushalts. Jede juristische Person und jede rechtsfähige Personengesellschaft bleibt ein eigener
 Stamm. Die Mitgliedschaft hat noch keinen Zeitraum; Auszug und Trennung (E20) folgen später.
+
+## E34 Einzeltätigkeit: drei Bereiche, keiner für Räume und Belege
+
+Das Modul Geschäft-Kern (`vocab/business.ttl`) fügt dem Ablagebaum drei Bereiche nach Funktion
+hinzu: Kunden (ein Ordner je Kundenbeziehung, nicht je Akteur), Lieferanten (laufende
+Lieferverhältnisse, E17) und Betriebsausstattung (Maschinen, die nicht ohnehin nach ihrer Art
+liegen). Bei einer natürlichen Person liegen sie direkt unter dem Haushalt (E14, E19). Alles
+Übrige der Tätigkeit liegt in den Bereichen des Privathaushalts nach der Art des Dings:
+Gewerbeanmeldung, Kammer, Künstlersozialkasse und Berufsgenossenschaft unter „Arbeit &
+Einkommen“, Umsatz- und Gewerbesteuer unter „Steuern“, die Berufshaftpflicht unter
+„Versicherungen“, Geschäftskonto und Firmenwagen wie die privaten.
+
+Es gibt keinen Bereich „Betriebsstätte“: Ein gemietetes Atelier ist eine Immobilie wie die
+Wohnung und liegt unter „Wohnen & Immobilien“, samt Gewerbemietvertrag und Inhaltsversicherung
+(E24). Es gibt auch keinen Bereich „Belege“: Einzelgeschäfte ohne Ding gehen privat wie
+geschäftlich in denselben Stapel des Rechtsträgers (E17); welche davon betrieblich sind, sagt die
+Verwendung (E13).
+
+Grund: Ein Bereich nach der Verwendung („betrieblich“) trennt Gleiches und zwingt beim Wechsel der
+Nutzung zum Umzug, wie E24 für Eigentum zeigt. Gesellschaften und Personal regelt eine spätere
+Erweiterung; Akteurskategorien und -merkmale (Gewerbe, Kleinunternehmer) brauchen eine neue
+Eigenschaft der Ontologie und folgen später.
 
 ## Offene Fragen
 

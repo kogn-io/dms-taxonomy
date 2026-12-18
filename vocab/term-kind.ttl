@@ -1,0 +1,114 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix ik:      <https://w3id.org/kognio/records/item-kind/> .
+@prefix se:      <https://w3id.org/kognio/records/start-event/> .
+@prefix tk:      <https://w3id.org/kognio/records/term-kind/> .
+
+# Vokabular "Terminart" (E22, E25, E26, E31): Leistungs-, Gestaltungsfrist- und Stichtagsarten in einem
+# Schema, damit ein Kalender alle Termine aus einer Quelle zeigt. Nur Termine, deren Regel klar ist;
+# Termine, die ein Startereignis brauchen, das es noch nicht gibt, fehlen.
+# Stand: Entwurf für den Feldversuch.
+
+rec:term-kind
+    a skos:ConceptScheme ;
+    skos:prefLabel "Term Kind"@en , "Terminart"@de ;
+    skos:definition
+        "Kinds of terms: performances, formative deadlines and key dates, each with cycle or duration and start event."@en ,
+        "Arten von Terminen: Leistungen, Gestaltungsfristen und Stichtage, jeweils mit Zyklus oder Dauer und Startereignis."@de ;
+    dcterms:title "Term Kind"@en , "Terminart"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-18"^^xsd:date ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    skos:hasTopConcept
+        tk:vehicle-inspection , tk:heating-service , tk:machine-service , tk:income-tax-return-due , tk:dental-checkup ,
+        tk:holding-property , tk:holding-valuable .
+
+
+# --- Leistungsarten ---
+
+# Die erste Hauptuntersuchung eines Neuwagens folgt einem anderen Takt (drei Jahre) und ist nicht
+# abgebildet [Annahme].
+tk:vehicle-inspection
+    a skos:Concept , ont:PerformanceKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    skos:prefLabel "Vehicle inspection"@en , "Hauptuntersuchung"@de ;
+    skos:definition "The periodic technical inspection of a vehicle."@en ,
+        "Die regelmäßige technische Prüfung eines Fahrzeugs."@de ;
+    skos:scopeNote "Every two years from the last inspection; the inspection report lies at the vehicle. The first inspection of a new car after three years is not covered."@en ,
+        "Alle zwei Jahre ab der letzten Prüfung; der Prüfbericht liegt am Fahrzeug. Die erste Prüfung eines Neuwagens nach drei Jahren ist nicht abgebildet."@de ;
+    ont:appliesTo ik:vehicle ;
+    ont:cycle "P2Y"^^xsd:duration ;
+    ont:startEvent se:last-performance ;
+    ont:legalBasis "§ 29 StVZO" .
+
+tk:heating-service
+    a skos:Concept , ont:PerformanceKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    skos:prefLabel "Heating service"@en , "Heizungswartung"@de ;
+    skos:definition "The regular maintenance of the heating system of real estate."@en ,
+        "Die regelmäßige Wartung der Heizungsanlage einer Immobilie."@de ;
+    skos:scopeNote "Yearly from the last service, as usually required by manufacturer's warranty or tenancy agreement. Not: chimney sweep inspections, whose interval depends on the installation."@en ,
+        "Jährlich ab der letzten Wartung, wie es Herstellergarantie oder Mietvertrag meist verlangen. Nicht: Prüfungen des Schornsteinfegers, deren Takt von der Anlage abhängt."@de ;
+    ont:appliesTo ik:property ;
+    ont:cycle "P1Y"^^xsd:duration ;
+    ont:startEvent se:last-performance .
+
+tk:machine-service
+    a skos:Concept , ont:PerformanceKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    skos:prefLabel "Machine service"@en , "Wartung Betriebsmaschine"@de ;
+    skos:definition "The regular maintenance or inspection of a business machine."@en ,
+        "Die regelmäßige Wartung oder Prüfung einer Betriebsmaschine."@de ;
+    skos:scopeNote "Yearly from the last service as a rule; the actual interval follows the manufacturer or the inspection rule and is noted on the single case."@en ,
+        "In der Regel jährlich ab der letzten Wartung; der tatsächliche Takt folgt dem Hersteller oder der Prüfvorschrift und wird am Einzelfall vermerkt."@de ;
+    ont:appliesTo ik:business-machine ;
+    ont:cycle "P1Y"^^xsd:duration ;
+    ont:startEvent se:last-performance .
+
+tk:income-tax-return-due
+    a skos:Concept , ont:PerformanceKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    skos:prefLabel "Income tax return due"@en , "Abgabe Einkommensteuererklärung"@de ;
+    skos:definition "The obligation to file the income tax return for a year."@en ,
+        "Die Pflicht, die Einkommensteuererklärung eines Jahres abzugeben."@de ;
+    skos:scopeNote "Due seven months after the end of the calendar year (31 July) if filing is compulsory. Extensions with a tax adviser and voluntary filing are noted on the single case. Belongs to the income tax relationship."@en ,
+        "Fällig sieben Monate nach Ende des Kalenderjahres (31. Juli), wenn eine Pflicht zur Abgabe besteht. Verlängerung mit Steuerberatung und freiwillige Abgabe werden am Einzelfall vermerkt. Gehört zum Verhältnis Einkommensteuer."@de ;
+    ont:duration "P7M"^^xsd:duration ;
+    ont:startEvent se:calendar-year-end ;
+    ont:legalBasis "§ 149 Abs. 2 AO" .
+
+tk:dental-checkup
+    a skos:Concept , ont:PerformanceKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    skos:prefLabel "Dental check-up"@en , "Zahnvorsorge"@de ;
+    skos:definition "The yearly dental check-up recorded in the bonus booklet."@en ,
+        "Die jährliche Zahnvorsorge, eingetragen im Bonusheft."@de ;
+    skos:scopeNote "Yearly from the last check-up; keeps the bonus for dentures. Belongs to the statutory health insurance."@en ,
+        "Jährlich ab der letzten Untersuchung; sichert den Bonus beim Zahnersatz. Gehört zur gesetzlichen Krankenversicherung."@de ;
+    ont:cycle "P1Y"^^xsd:duration ;
+    ont:startEvent se:last-performance .
+
+
+# --- Stichtagsarten (E26) ---
+
+tk:holding-property
+    a skos:Concept , ont:KeyDateKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    skos:prefLabel "Holding period (real estate)"@en , "Haltefrist (Immobilie)"@de ;
+    skos:definition "Ten years from acquisition, after which a sale of real estate is free of tax."@en ,
+        "Zehn Jahre ab der Anschaffung, danach ist ein Verkauf der Immobilie steuerfrei."@de ;
+    skos:scopeNote "Standard period; whether it lapses in a single case (owner occupation) is noted by a person (E26). Applies to owned real estate only."@en ,
+        "Regelfrist; ob sie im Einzelfall entfällt (Eigennutzung), vermerkt ein Mensch (E26). Gilt nur für eigene Immobilien."@de ;
+    ont:appliesTo ik:property ;
+    ont:duration "P10Y"^^xsd:duration ;
+    ont:startEvent se:acquisition ;
+    ont:legalBasis "§ 23 Abs. 1 Satz 1 Nr. 1 EStG" .
+
+tk:holding-valuable
+    a skos:Concept , ont:KeyDateKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    skos:prefLabel "Holding period (valuable)"@en , "Haltefrist (Wertgegenstand)"@de ;
+    skos:definition "One year from acquisition, after which a sale of a valuable is free of tax."@en ,
+        "Ein Jahr ab der Anschaffung, danach ist ein Verkauf des Wertgegenstands steuerfrei."@de ;
+    skos:scopeNote "Standard period; ten years for assets used to earn income and no period for objects of daily use are noted by a person on the single case (E26)."@en ,
+        "Regelfrist; zehn Jahre bei Gegenständen, mit denen Einkünfte erzielt werden, und keine Frist bei Gegenständen des täglichen Gebrauchs vermerkt ein Mensch am Einzelfall (E26)."@de ;
+    ont:appliesTo ik:valuable ;
+    ont:duration "P1Y"^^xsd:duration ;
+    ont:startEvent se:acquisition ;
+    ont:legalBasis "§ 23 Abs. 1 Satz 1 Nr. 2 EStG" .

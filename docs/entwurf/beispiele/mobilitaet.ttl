@@ -11,60 +11,17 @@
 @prefix se:      <https://w3id.org/kognio/records/start-event/> .
 @prefix lg:      <https://w3id.org/kognio/records/legal-ground/> .
 @prefix rc:      <https://w3id.org/kognio/records/retention-category/> .
+@prefix ik:      <https://w3id.org/kognio/records/item-kind/> .
+@prefix rk:      <https://w3id.org/kognio/records/relationship-kind/> .
+@prefix tk:      <https://w3id.org/kognio/records/term-kind/> .
 @prefix ex:      <https://example.org/records/mobilitaet/> .
 
-# Abnahme-Beispiel zu #11: Bereich Mobilität mit Fahrzeug, Kfz-Versicherung, Kfz-Steuer und
-# Hauptuntersuchung. Erfundene Daten; die Ableitung der Ordner steht in mobilitaet.md.
-# Die Arten (Teil 1) gehören später in die Vokabulare von #2; hier stehen sie in einem eigenen
-# Beispiel-Schema, damit "python3 tools/build.py" die Datei samt Regeln prüfen kann.
-# Die Instanzen (Teil 2) legt später ein Ablagesystem an, nie das öffentliche Repo (E10).
+# Beispiel Mobilität: Fahrzeug, Kfz-Versicherung, Kfz-Steuer und Hauptuntersuchung. Erfundene Daten;
+# die Ableitung der Ordner steht in mobilitaet.md. Die Arten stehen in vocab/ (item-kind,
+# relationship-kind, term-kind); "python3 tools/build.py" prüft die Instanzen gegen sie. Instanzen
+# legt ein Ablagesystem an, nie das öffentliche Repo (E10).
 
-# --- Teil 1: Arten ---
-
-ex:kinds
-    a skos:ConceptScheme ;
-    skos:prefLabel "Mobility example kinds"@en , "Beispielarten Mobilität"@de ;
-    skos:definition "Kinds used by the mobility example."@en , "Arten des Beispiels Mobilität."@de ;
-    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
-    skos:hasTopConcept ex:vehicle , ex:car-insurance , ex:vehicle-tax , ex:vehicle-inspection .
-
-ex:vehicle
-    a skos:Concept , ont:ItemKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
-    skos:prefLabel "Vehicle"@en , "Fahrzeug"@de ;
-    skos:definition "A motor vehicle."@en , "Ein Kraftfahrzeug."@de ;
-    ont:hasOwnFolder true ;
-    ont:folderArea prv:mobility ;
-    ont:folderNameFeature "Marke und Modell"@de , "make and model"@en .
-
-ex:car-insurance
-    a skos:Concept , ont:RelationshipKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
-    skos:prefLabel "Car insurance"@en , "Kfz-Versicherung"@de ;
-    skos:definition "Insurance of a motor vehicle."@en , "Versicherung eines Kraftfahrzeugs."@de ;
-    ont:ground lg:contract ;
-    ont:appliesTo ex:vehicle ;
-    ont:hasOwnFolder true ;
-    ont:folderNameFeature "Versicherer"@de , "insurer"@en .
-
-ex:vehicle-tax
-    a skos:Concept , ont:RelationshipKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
-    skos:prefLabel "Vehicle tax"@en , "Kfz-Steuer"@de ;
-    skos:definition "The tax on holding a registered vehicle."@en , "Die Steuer auf das Halten eines zugelassenen Fahrzeugs."@de ;
-    ont:ground lg:statute ;
-    ont:appliesTo ex:vehicle ;
-    ont:hasOwnFolder true ;
-    ont:folderNameFeature "Kennzeichen"@de , "registration plate"@en .
-
-# Wiederkehrend: Zyklus 2 Jahre ab der letzten Erfüllung (ont:cycle, nicht ont:duration). Die erste Hauptuntersuchung eines
-# Neuwagens folgt einem anderen Takt und ist hier nicht abgebildet [Annahme].
-ex:vehicle-inspection
-    a skos:Concept , ont:PerformanceKind ; skos:inScheme ex:kinds ; skos:topConceptOf ex:kinds ;
-    skos:prefLabel "Vehicle inspection"@en , "Hauptuntersuchung"@de ;
-    skos:definition "The periodic technical inspection of a vehicle."@en , "Die regelmäßige technische Prüfung eines Fahrzeugs."@de ;
-    ont:appliesTo ex:vehicle ;
-    ont:cycle "P2Y"^^xsd:duration ;
-    ont:startEvent se:last-performance .
-
-# --- Teil 2: Instanzen (erfunden) ---
+# --- Instanzen (erfunden) ---
 
 # Erika und Max sind nicht verheiratet und bilden einen Haushalt; er ist der Stamm beider (E14, E32).
 # Ein gemeinsamer Vertrag (etwa die Hausratversicherung) nennt beide als Partei und liegt einmal
@@ -79,7 +36,7 @@ ex:hauptzollamt a ont:Actor ; rdfs:label "Hauptzollamt (Kfz-Steuer)" .
 # betrieblich ist es notwendiges Betriebsvermögen. Es liegt trotzdem
 # einmal im Baum, unter Mobilität (E24). Die Verwendung erbt jedes Dokument von Gegenstand und Verhältnis.
 ex:fiesta
-    a ont:Item ; ont:kind ex:vehicle ;
+    a ont:Item ; ont:kind ik:vehicle ;
     rdfs:label "Ford Fiesta" ;
     ont:ownedBy ex:erika ;
     ont:hasUsage
@@ -89,14 +46,14 @@ ex:fiesta
     ont:term ex:hu-2025 , ex:hu-2027 .
 
 ex:police-vertrag
-    a ont:Relationship ; ont:kind ex:car-insurance ;
+    a ont:Relationship ; ont:kind rk:car-insurance ;
     rdfs:label "Beispiel-Versicherung AG" ;
     ont:party ex:erika ; ont:counterparty ex:versicherer ;
     ont:concernsItem ex:fiesta ;
     ont:validFrom "2025-11-20"^^xsd:date .
 
 ex:kfz-steuer
-    a ont:Relationship ; ont:kind ex:vehicle-tax ;
+    a ont:Relationship ; ont:kind rk:vehicle-tax ;
     rdfs:label "AB-CD 123" ;
     ont:party ex:erika ; ont:counterparty ex:hauptzollamt ;
     ont:concernsItem ex:fiesta ;
@@ -106,10 +63,10 @@ ex:kfz-steuer
 # Startdatum ist die letzte Erfüllung (14.03.2025); das Fälligkeitsdatum (14.03.2027) ergibt sich
 # aus Zyklus und Startdatum und wird nicht gespeichert (E6, E25).
 ex:hu-2025
-    a ont:Performance ; ont:kind ex:vehicle-inspection ;
+    a ont:Performance ; ont:kind tk:vehicle-inspection ;
     ont:obligated ex:erika .
 ex:hu-2027
-    a ont:Performance ; ont:kind ex:vehicle-inspection ;
+    a ont:Performance ; ont:kind tk:vehicle-inspection ;
     ont:obligated ex:erika ;
     ont:startDate "2025-03-14"^^xsd:date .
 

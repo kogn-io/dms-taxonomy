@@ -70,7 +70,8 @@ Als Turtle umgesetzt (Entwurf):
 - [`vocab/alignment.ttl`](vocab/alignment.ttl): Verknüpfung zu RiC-O, PROV-O und DCTERMS.
 - Vokabulare `usage`, `start-event`, `legal-ground`, `retention-category`.
 - Artvokabulare `item-kind`, `relationship-kind`, `proceeding-kind`, `term-kind` für den
-  Feldversuch.
+  Feldversuch; Fälle, die das Modell noch nicht abbildet:
+  [`docs/entwurf/offene-faelle.md`](docs/entwurf/offene-faelle.md).
 - Durchgespielt an erfundenen Daten: [`docs/entwurf/beispiele/`](docs/entwurf/beispiele/)
   (Mobilität mit Ableitung der Ordner, Haltefrist nach § 23 EStG). Verhältnis, Leistung,
   Gestaltungsfrist und Gegenstand sind Eigenbau.

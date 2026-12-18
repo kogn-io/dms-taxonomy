@@ -70,7 +70,7 @@ cat <<'EOF'
 <li>Gestaltungsfristen sind eine eigene Klasse, keine Pflicht; gemeinsame Oberklasse mit der Leistung ist „Termin“ (E22).</li>
 <li>Neue Dinge bekommen ihren Ordner ohne Rückfrage: Jede Art sagt, ob sie einen eigenen Ordner bildet, in welchem Bereich er liegt und welches Merkmal ihn benennt; die Pfadregel ist eine feste Zitierreihenfolge (E23).</li>
 <li>Entschieden nach der <a href="simulation.html">Simulation</a>: Belegstapel (E17), Aufbewahrung (E6), Zeitgliederung am Dokumenttyp (E12), dazu E15–E20.</li>
-<li>Eine Versicherung liegt bei dem Ding, das sie absichert; die Berufsgenossenschaft steht unter „Personal“ (E21).</li>
+<li>Eine Versicherung liegt bei dem Ding, das sie absichert; die Berufsgenossenschaft steht ohne Beschäftigte unter „Arbeit &amp; Einkommen“ (E21, E34).</li>
 <li>Eigentum ist kein Bereich: Ein Ding liegt im Bereich seiner Art; ändert sich die Verwendung, bekommt die Facette einen neuen Zeitraum, der Ordner bleibt (E24).</li>
 <li>Vorbilder geprüft (<a href="vorbilder.md">vorbilder.md</a>): Verhältnis, Leistung, Gestaltungsfrist und Gegenstand bleiben Eigenbau; RiC-O, PROV-O und DCTERMS werden verknüpft, schema.org und die E-Rechnung nur verwiesen. Fristen nennen ihr Startereignis (E25).</li>
 </ul>

@@ -316,10 +316,10 @@ def validate_ontology(g):
     for c, o in g.subject_objects(ONT.appliesTo):
         if (o, RDF.type, ONT.ItemKind) not in g:
             errors.append(f"{local(str(c))}: ont:appliesTo must point to an item kind, not {local(str(o))}")
-        elif (c, RDF.type, ONT.RelationshipKind) in g and (c, ONT.hasOwnFolder, Literal(True)) in g \
-                and (o, ONT.hasOwnFolder, Literal(True)) not in g:
-            errors.append(f"{local(str(c))}: ont:appliesTo of a relationship kind with own folder must point to "
-                          f"an item kind with own folder, {local(str(o))} has none")
+        elif (c, RDF.type, ONT.RelationshipKind) in g and (o, ONT.hasOwnFolder, Literal(True)) not in g:
+            # Its folder or, without own folder, its records lie in the folder of the item (E23).
+            errors.append(f"{local(str(c))}: ont:appliesTo of a relationship kind must point to an item kind "
+                          f"with own folder, {local(str(o))} has none")
     for c in sorted(g.subjects(RDF.type, ONT.RetentionCategory)):
         name = local(str(c))
         if not in_scheme(c, "retention-category"):

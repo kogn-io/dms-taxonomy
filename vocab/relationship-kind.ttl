@@ -553,8 +553,8 @@ rk:self-employment
     skos:prefLabel "Self-employment"@en , "Selbstständige Tätigkeit"@de ;
     skos:definition "The registration of a trade or freelance activity of a natural person with the authorities."@en ,
         "Die Anmeldung eines Gewerbes oder einer freiberuflichen Tätigkeit einer natürlichen Person bei den Behörden."@de ;
-    skos:scopeNote "E.g. trade registration, tax registration questionnaire, small business declaration, professional licence. The activity itself is a value of the usage facet, not a folder (E19)."@en ,
-        "Z. B. Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung, Kleinunternehmer-Erklärung, Zulassung. Die Tätigkeit selbst ist ein Wert der Facette Verwendung, kein Ordner (E19)."@de ;
+    skos:scopeNote "E.g. trade registration, tax registration questionnaire, professional licence, deregistration. Only the registration has this folder; the business transactions of the activity lie with their things, and the activity itself is a value of the usage facet (E19). Not: small business declaration (VAT)."@en ,
+        "Z. B. Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung, Zulassung, Abmeldung. Nur die Anmeldung hat diesen Ordner; die Geschäftsvorfälle der Tätigkeit liegen bei ihren Dingen, und die Tätigkeit selbst ist ein Wert der Facette Verwendung (E19). Nicht: Kleinunternehmer-Erklärung (Umsatzsteuer)."@de ;
     ont:ground lg:administrative-act ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
     ont:folderNameFeature "Bezeichnung der Tätigkeit"@de , "name of the activity"@en .
 

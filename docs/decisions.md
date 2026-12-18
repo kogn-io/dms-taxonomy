@@ -187,9 +187,10 @@ ist Ablauf.
 Ein Einzelunternehmen oder eine freiberufliche Tätigkeit bekommt keinen eigenen Ordner; die
 Tätigkeit ist ein Wert der Facette Verwendung („betrieblich: Keramikshop“). Kunden und
 Lieferanten liegen direkt unter dem Stamm; bei zwei Tätigkeiten trennt die Facette die
-Gewinnermittlungen. Die Gewerbeanmeldung liegt im Ordner der Verhältnisart „Selbstständige
-Tätigkeit“ unter „Arbeit & Einkommen“, benannt nach der Tätigkeit („Arbeit & Einkommen /
-Keramikshop“); Kammer, Künstlersozialkasse und Berufsgenossenschaft liegen daneben (E34).
+Gewinnermittlungen. Nur die Anmeldung hat einen Ordner: Die Gewerbeanmeldung liegt in der
+Verhältnisart „Selbstständige Tätigkeit“ unter „Arbeit & Einkommen“, benannt nach der Tätigkeit
+(„Arbeit & Einkommen / Keramikshop“); Kammer, Künstlersozialkasse und Berufsgenossenschaft liegen
+daneben (E34). Die Geschäftsvorfälle liegen bei ihren Dingen, nicht in diesem Ordner.
 
 ## E20 Der Haushalt bleibt Stamm, Dinge kennen ihre Beteiligten
 
@@ -310,7 +311,7 @@ Damit ein Agent „Allianz“ und „Allianz SE“ als denselben Versicherer erk
 Ontologie am Akteur eine Eigenschaft für externe Kennungen, vor allem Wikidata (CC0), wahlweise
 LEI. Die Werte sind Instanzdaten, Organisationen stehen nie im Repo (E3). Die Arten von
 Gegenparteien (Versicherer, Krankenkasse, Kammer) bekommen einen Verweis auf die passende
-Wikidata-Klasse, sobald es ein Vokabular der Akteurskategorien gibt; welche Art eine
+Wikidata-Klasse, sobald es ein Vokabular der Akteurskategorien gibt (#22); welche Art eine
 Organisation ist, bestimmt das eigene Vokabular, weil Wikidata darin uneinheitlich ist. Amtliche Listen (GKV-Spitzenverband, BaFin) sind nicht offen
 nachnutzbar, GLEIF kennt keine Kammern und Behörden. Recherche in #10.
 
@@ -396,7 +397,7 @@ Verwendung (E13).
 Grund: Ein Bereich nach der Verwendung („betrieblich“) trennt Gleiches und zwingt beim Wechsel der
 Nutzung zum Umzug, wie E24 für Eigentum zeigt. Gesellschaften und Personal regelt eine spätere
 Erweiterung; Akteurskategorien und -merkmale (Gewerbe, Kleinunternehmer) brauchen eine neue
-Eigenschaft der Ontologie und folgen später.
+Eigenschaft der Ontologie und folgen mit #22.
 
 ## Offene Fragen
 

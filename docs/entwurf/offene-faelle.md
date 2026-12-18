@@ -38,10 +38,9 @@ unter einem Verhältnis oder Gegenstand.
 ## 5. Umsatzsteuer-Voranmeldung und Gestaltungsfristen
 
 Die Voranmeldung für März ist am 10. April fällig; ein Steuerbescheid vom 03.03.2026 kann einen
-Monat ab Bekanntgabe angefochten werden. Die Startereignisse „Ende der Periode“ und
-„Bekanntgabe/Zugang“ fehlen im Vokabular; deshalb gibt es weder die Leistungsart Voranmeldung noch
-Gestaltungsfristen (Einspruch, Widerruf, Kündigung). Die Startereignisse ergänzt die Arbeit an
-den Aufbewahrungsfristen.
+Monat ab Bekanntgabe angefochten werden. Die Startereignisse „Ende der Periode“ und „Bekanntgabe
+oder Zugang“ gibt es inzwischen; die Leistungsart Voranmeldung und Gestaltungsfristen (Einspruch,
+Widerruf, Kündigung) sind noch nicht angelegt; sie folgen im Feldversuch.
 
 - Bis dahin: Voranmeldungen im Ordner Umsatzsteuer, keine Termine.
 

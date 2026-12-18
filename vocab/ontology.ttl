@@ -241,8 +241,8 @@ ont:ownedBy
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "owned by"@en , "gehört"@de ;
     rdfs:comment
-        "Legal entity owning the item. Ownership determines neither area nor folder (E24)."@en ,
-        "Rechtsträger, dem der Gegenstand gehört. Eigentum bestimmt weder Bereich noch Ordner (E24)."@de ;
+        "Legal entity owning the item. Ownership determines neither area nor folder; it determines the top-level folder only if there is no purchase, lease or rental contract (E24)."@en ,
+        "Rechtsträger, dem der Gegenstand gehört. Eigentum bestimmt weder Bereich noch Ordner; den Stamm nur, wenn es keinen Kauf-, Leasing- oder Mietvertrag gibt (E24)."@de ;
     rdfs:domain ont:Item ;
     rdfs:range ont:LegalEntity .
 
@@ -457,8 +457,8 @@ ont:ground
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "legal ground"@en , "Rechtsgrund"@de ;
     rdfs:comment
-        "Legal ground of the relationship kind: contract, membership, statute, administrative act (E21)."@en ,
-        "Rechtsgrund der Verhältnisart: Vertrag, Mitgliedschaft, Gesetz, Verwaltungsakt (E21)."@de ;
+        "Legal ground of the relationship kind: contract, membership, statute, administrative act, unilateral declaration (E21)."@en ,
+        "Rechtsgrund der Verhältnisart: Vertrag, Mitgliedschaft, Gesetz, Verwaltungsakt, einseitige Erklärung (E21)."@de ;
     rdfs:domain ont:RelationshipKind ;
     rdfs:range skos:Concept .
 

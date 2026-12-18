@@ -35,6 +35,7 @@ ex:hauptzollamt a ont:Actor ; rdfs:label "Hauptzollamt (Kfz-Steuer)" .
 # Das Auto wird zu 40 % privat und zu 60 % für den Keramikshop genutzt (E13, E19); über 50 %
 # betrieblich ist es notwendiges Betriebsvermögen. Es liegt trotzdem
 # einmal im Baum, unter Mobilität (E24). Die Verwendung erbt jedes Dokument von Gegenstand und Verhältnis.
+# Ohne Kauf-, Leasing- oder Mietvertrag in den Daten bestimmt die Eigentümerin den Stamm (E24).
 ex:fiesta
     a ont:Item ; ont:kind ik:vehicle ;
     rdfs:label "Ford Fiesta" ;

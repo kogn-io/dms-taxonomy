@@ -38,12 +38,13 @@ Anlagen der Steuererklärung bzw. SKR03/04-Konten gemappt wird.
 ## E6 Aufbewahrung folgt Dokumenttyp und Bindungen
 
 Ein Dokument wird aufbewahrt bis zum späteren von zwei Zeitpunkten: dem Ende der Frist seines
-Dokumenttyps (z. B. 8 Jahre für Buchungsbelege seit 2025, 10 Jahre für Bücher und Abschlüsse,
-6 Jahre für Geschäftsbriefe) und dem Ende der Pflichten und Ansprüche, an denen es hängt (etwa
-eine Gewährleistung ab Abnahme, Eigentum am Haus). Bei mehreren Verwendungen gilt die längste
-Frist (E13). Nie hängt die Aufbewahrung an einem Ordner. Die Laufzeit eines Dings allein reicht
-nicht: Eine Umsatzsteuer-Voranmeldung hinge sonst an der unbefristeten Steuerpflicht. Das Datum
-ist abgeleitet (eine Sicht), kein gespeicherter Wert.
+Dokumenttyps (z. B. 8 Jahre für Buchungsbelege seit 2025, 10 Jahre für Bücher und Abschlüsse, 6
+Jahre für Geschäftsbriefe) und dem Ende der Pflichten und Ansprüche, an denen es hängt (etwa eine
+Gewährleistung ab Abnahme, Eigentum am Haus). Bei mehreren Verwendungen gilt die längste Frist
+(E13). Nie hängt die Aufbewahrung an einem Ordner. Auch ein Status „aktiv, abgeschlossen,
+archiviert“ wird nicht gepflegt, sondern ist eine Sicht aus Ende des Verhältnisses und Fristende.
+Die Laufzeit eines Dings allein reicht nicht: Eine Umsatzsteuer-Voranmeldung hinge sonst an der
+unbefristeten Steuerpflicht. Das Datum ist abgeleitet (eine Sicht), kein gespeicherter Wert.
 
 Geändert am 2026-12-17 nach der Simulation (`docs/entwurf/simulation.html`); vorher hing die
 Frist nur am Dokumenttyp. Präzisiert durch E29: Die Frist hängt an der Aufbewahrungskategorie,
@@ -179,8 +180,9 @@ sind Verhältnisse mit eigenem Ordner, keine Einzelgeschäfte.
 
 Betrifft ein Verhältnis zwei Stämme (Anstellungsvertrag der Geschäftsführerin, Darlehen der
 Gesellschafterin an ihre GmbH), hält jeder Stamm sein eigenes Exemplar als eigenes Dokument,
-verbunden durch „Exemplar von“. E11 bleibt gewahrt. Ob ein System gleiche Dateien zusammenführt,
-ist Ablauf.
+verbunden durch „Exemplar von“. Das gilt auch für zwei Haushalte: Schließt ein Paar, das nicht
+zusammen wohnt, einen gemeinsamen Vertrag, hält jeder Haushalt ein eigenes Exemplar. E11 bleibt
+gewahrt. Ob ein System gleiche Dateien zusammenführt, ist Ablauf.
 
 ## E19 Die Tätigkeit einer natürlichen Person ist eine Verwendung
 
@@ -200,19 +202,20 @@ oder Trennung bestimmen, was wohin gehört. Den Umzug selbst führt ein Agent au
 
 ## E21 Verhältnisarten nach Gegenstand gegliedert, Rechtsgrund als Merkmal
 
-Das Vokabular der Verhältnisarten gliedert nach dem Gegenstand, um den es geht (Wohnen,
-Mobilität, Versicherungen, Arbeit, Geld, Kunden …), nicht nach dem Rechtsgrund. Der Rechtsgrund
-(Vertrag, Mitgliedschaft, Gesetz, Verwaltungsakt) ist ein Merkmal jeder Verhältnisart. Beispiel:
-Kfz-Versicherung und Kfz-Steuer stehen beide beim Fahrzeug, die eine mit Rechtsgrund Vertrag,
-die andere mit Rechtsgrund Gesetz. Grund: Der Bereich im Ablagebaum folgt aus der Art des Dings
-(E14); eine Gliederung nach Rechtsgrund würde zusammengehörige Verhältnisse trennen und einen
+Das Vokabular der Verhältnisarten gliedert nach dem Gegenstand, um den es geht (Wohnen, Mobilität,
+Versicherungen, Arbeit, Geld, Kunden …), nicht nach dem Rechtsgrund. Der Rechtsgrund (Vertrag,
+Mitgliedschaft, Gesetz, Verwaltungsakt, einseitige Erklärung) ist ein Merkmal jeder Verhältnisart.
+Beispiel: Kfz-Versicherung und Kfz-Steuer stehen beide beim Fahrzeug, die eine mit Rechtsgrund
+Vertrag, die andere mit Rechtsgrund Gesetz. Grund: Der Bereich im Ablagebaum folgt aus der Art des
+Dings (E14); eine Gliederung nach Rechtsgrund würde zusammengehörige Verhältnisse trennen und einen
 zweiten Baum neben den Bereichen aufmachen. Nach dem Rechtsgrund bleibt filterbar.
 
 Eine Versicherung liegt bei dem Ding, das sie absichert. Die Berufsgenossenschaft (gesetzliche
-Unfallversicherung) steht deshalb nicht unter „Versicherungen“, sondern bei der Tätigkeit: ohne
-Beschäftigte unter „Arbeit & Einkommen“ (E34); wo sie mit Personal liegt, klärt die Erweiterung
-für Personal. Der Bereich „Versicherungen“ nimmt Policen ohne eigenes Ding auf (Haftpflicht,
-Rechtsschutz).
+Unfallversicherung) ist dagegen keine Police, sondern gesetzliche Sozialversicherung des
+Erwerbslebens; sie liegt nach dieser Funktion wie Künstlersozialkasse und Rentenversicherung nicht
+unter „Versicherungen“, ohne Beschäftigte unter „Arbeit & Einkommen“ (E34); wo sie mit Personal
+liegt, klärt die Erweiterung für Personal. Der Bereich „Versicherungen“ nimmt Policen ohne eigenes
+Ding auf (Haftpflicht, Rechtsschutz).
 
 ## E22 Gestaltungsfristen sind eine eigene Klasse, keine Pflicht
 
@@ -257,6 +260,11 @@ Sachwerte, die als Geldanlage gehalten werden (Anlagegold, Kunst, Sammlermünzen
 liegen unter „Besitz & Anschaffungen“, weil die Absicht der Wertanlage wie die Verwendung nicht
 den Bereich bestimmt; unter „Finanzen & Vermögen“ liegt nur, was eine Forderung oder ein
 Wertpapier ist (Gold-ETC, Zertifikat, Goldkonto).
+
+Auch den Stamm (E14) bestimmt Eigentum nicht allein: Ein Gegenstand liegt im Stamm der Person,
+die den Kauf-, Leasing- oder Mietvertrag über ihn geschlossen hat; gibt es keinen solchen
+Vertrag, entscheidet der Eigentümer. Das geleaste Auto liegt so im Haushalt der
+Leasingnehmerin, obwohl es der Leasinggesellschaft gehört.
 
 Grund: Ein Bereich aus dem Eigentum trennt Gleiches (gekauftes und geleastes Auto) und zwingt
 beim Restkauf zum Umzug; ein Bereich aus der Verwendung scheitert an gemischter Nutzung (Haus zu
@@ -381,12 +389,13 @@ Stamm. Die Mitgliedschaft hat noch keinen Zeitraum; Auszug und Trennung (E20) fo
 
 Das Modul Geschäft-Kern (`vocab/business.ttl`) fügt dem Ablagebaum drei Bereiche nach Funktion
 hinzu: Kunden (ein Ordner je Kundenbeziehung, nicht je Akteur), Lieferanten (laufende
-Lieferverhältnisse, E17) und Betriebsausstattung (Maschinen, die nicht ohnehin nach ihrer Art
-liegen). Bei einer natürlichen Person liegen sie direkt unter dem Haushalt (E14, E19). Alles
-Übrige der Tätigkeit liegt in den Bereichen des Privathaushalts nach der Art des Dings:
-Gewerbeanmeldung, Kammer, Künstlersozialkasse und Berufsgenossenschaft unter „Arbeit &
-Einkommen“, Umsatz- und Gewerbesteuer unter „Steuern“, die Berufshaftpflicht unter
-„Versicherungen“, Geschäftskonto und Firmenwagen wie die privaten.
+Lieferverhältnisse für Material und Fremdleistungen, E17) und Betriebsausstattung (Maschinen
+gewerblicher Bauart; ein Hobby-Brennofen bleibt auch nach der Gewerbeanmeldung ein Gerät). Bei einer
+natürlichen Person liegen sie direkt unter dem Haushalt (E14, E19). Alles Übrige der Tätigkeit liegt
+in den Bereichen des Privathaushalts nach der Art des Dings: Gewerbeanmeldung, Kammer,
+Künstlersozialkasse und Berufsgenossenschaft unter „Arbeit & Einkommen“, Umsatz- und Gewerbesteuer
+unter „Steuern“, die Berufshaftpflicht unter „Versicherungen“, Software- und Online-Abos unter
+„Kommunikation & Medien“, Geschäftskonto und Firmenwagen wie die privaten.
 
 Es gibt keinen Bereich „Betriebsstätte“: Ein gemietetes Atelier ist eine Immobilie wie die
 Wohnung und liegt unter „Wohnen & Immobilien“, samt Gewerbemietvertrag und Inhaltsversicherung

@@ -27,7 +27,7 @@ digraph modell {
     node [fillcolor="#dce8f7", color="#3b6ea8"];
     a_bereich [label="Bereich (bestehend)\nWohnen, Mobilität, Versicherungen …\nGeschäft-Kern (E34): Kunden, Lieferanten,\nBetriebsausstattung; Personal, Gesellschaft später"];
     a_doc     [label="Dokumenttyp (bestehend)\nRechnung, Bescheid, Police …"];
-    a_verh    [label="Verhältnisarten\ngegliedert nach Gegenstand: Wohnen, Mobilität,\nVersicherungen, Arbeit, Geld, Kunden …\nMerkmal Rechtsgrund: Vertrag, Mitgliedschaft,\nGesetz, Verwaltungsakt"];
+    a_verh    [label="Verhältnisarten\ngegliedert nach Gegenstand: Wohnen, Mobilität,\nVersicherungen, Arbeit, Geld, Kunden …\nMerkmal Rechtsgrund: Vertrag, Mitgliedschaft,\nGesetz, Verwaltungsakt, einseitige Erklärung"];
     a_leist   [label="Leistungsarten\nZahlung, Hauptuntersuchung, Meldung (USt-VA),\nGewährleistung, Erstattung …"];
     a_frist   [label="Fristarten\nKündigung, Widerruf, Einspruch, Widerspruch"];
     a_gegen   [label="Gegenstandsarten\nImmobilie, Fahrzeug, Gerät …"];

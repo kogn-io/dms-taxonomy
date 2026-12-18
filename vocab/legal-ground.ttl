@@ -11,14 +11,14 @@ rec:legal-ground
     a skos:ConceptScheme ;
     skos:prefLabel "Legal Ground"@en , "Rechtsgrund"@de ;
     skos:definition
-        "What a relationship arises from: contract, membership, statute, administrative act (E21). A feature of each relationship kind, not an arrangement principle."@en ,
-        "Woraus ein Verhältnis entsteht: Vertrag, Mitgliedschaft, Gesetz, Verwaltungsakt (E21). Ein Merkmal jeder Verhältnisart, kein Gliederungsprinzip."@de ;
+        "What a relationship arises from: contract, membership, statute, administrative act, unilateral declaration (E21). A feature of each relationship kind, not an arrangement principle."@en ,
+        "Woraus ein Verhältnis entsteht: Vertrag, Mitgliedschaft, Gesetz, Verwaltungsakt, einseitige Erklärung (E21). Ein Merkmal jeder Verhältnisart, kein Gliederungsprinzip."@de ;
     dcterms:title "Legal Ground"@en , "Rechtsgrund"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
-        lg:contract , lg:membership , lg:statute , lg:administrative-act .
+        lg:contract , lg:membership , lg:statute , lg:administrative-act , lg:unilateral-declaration .
 
 lg:contract
     a skos:Concept ;
@@ -63,3 +63,14 @@ lg:administrative-act
     skos:scopeNote
         "E.g. a residence permit, a building permit, a tax assessment as a continuing relationship."@en ,
         "Z. B. Aufenthaltstitel, Baugenehmigung, ein Steuerbescheid als Dauerverhältnis."@de .
+
+lg:unilateral-declaration
+    a skos:Concept ;
+    skos:inScheme rec:legal-ground ; skos:topConceptOf rec:legal-ground ;
+    skos:prefLabel "Unilateral declaration"@en , "Einseitige Erklärung"@de ;
+    skos:definition
+        "A relationship that arises from a declaration of one person, without acceptance by another."@en ,
+        "Ein Verhältnis, das durch die Erklärung einer Person entsteht, ohne Annahme durch eine andere."@de ;
+    skos:scopeNote
+        "E.g. will, lasting power of attorney, living will. Not: a notification to an authority required by law, such as the trade registration (Statute)."@en ,
+        "Z. B. Testament, Vorsorgevollmacht, Patientenverfügung. Nicht: eine gesetzlich vorgeschriebene Anzeige an eine Behörde wie die Gewerbeanmeldung (Gesetz)."@de .

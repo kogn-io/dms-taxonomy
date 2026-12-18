@@ -34,10 +34,14 @@ rec:alignment
 ont:Actor           rdfs:subClassOf rico:Agent , prov:Agent .
 # Rechtsträger deckt rico:Person und rico:CorporateBody; beide sind enger, daher die gemeinsame Oberklasse.
 ont:LegalEntity     rdfs:subClassOf rico:Agent .
+# Haushalt nicht rico:Group: die verlangt zwei oder mehr Akteure, ein Einpersonenhaushalt ist keiner.
+ont:Household       rdfs:subClassOf rico:Agent .
 ont:Record          rdfs:subClassOf rico:Record .
 ont:Proceeding      rdfs:subClassOf rico:Activity , prov:Activity .
 
 # --- Eigenschaften ---
+# Nicht rico:isOrWasMemberOf, weil dessen Wertebereich rico:Group ist (siehe Haushalt).
+ont:memberOf        rdfs:subPropertyOf rico:isAgentAssociatedWithAgent .
 ont:replaces        rdfs:subPropertyOf dcterms:replaces , prov:wasRevisionOf .
 ont:attachmentOf    rdfs:subPropertyOf dcterms:relation .
 ont:repliesTo       rdfs:subPropertyOf dcterms:references .

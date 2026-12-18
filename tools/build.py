@@ -111,8 +111,8 @@ VALUE_SCHEME = {
 }
 # Schemes whose top concepts are the areas of the filing tree (E1, E14); all others are facets.
 AREA_SCHEMES = {"private"}
-INSTANCE_CLASSES = (ONT.Actor, ONT.LegalEntity, ONT.Item, ONT.Relationship, ONT.DatedEvent, ONT.Performance,
-                    ONT.FormativeDeadline, ONT.KeyDate, ONT.Proceeding, ONT.Record, ONT.UsageAssignment)
+INSTANCE_CLASSES = (ONT.Actor, ONT.LegalEntity, ONT.Household, ONT.Item, ONT.Relationship, ONT.DatedEvent,
+                    ONT.Performance, ONT.FormativeDeadline, ONT.KeyDate, ONT.Proceeding, ONT.Record, ONT.UsageAssignment)
 # Instance class -> class of its kind.
 KIND_CLASS = {
     ONT.Item: ONT.ItemKind,

@@ -248,11 +248,11 @@ Angaben am Gesetzestext geprüft (gesetze-im-internet.de, Stand 2026-12-18).
 | Überschusseinkünfte über 500.000 € (ab 01.01.2027: 750.000 €): Aufzeichnungen und Unterlagen zu Einnahmen und Werbungskosten (nichtselbständige Arbeit, Kapital, Vermietung, Sonstige) | 6 Jahre | Ende des Kalenderjahres | § 147a Abs. 1 AO; gilt ab dem Folgejahr, endet nach fünf Jahren unter der Grenze | `rc:surplus-income-records` |
 | Zuwendungsbestätigung beim Spender | 1 Jahr | Bekanntgabe der Steuerfestsetzung | § 50 Abs. 8 Satz 2 EStDV | `rc:donation-receipt` |
 | Gewährleistung Kauf und Werk | 2 Jahre | Ablieferung bzw. Abnahme | § 438 Abs. 1 Nr. 3, Abs. 2; § 634a Abs. 1 Nr. 1, Abs. 2 BGB | `rc:warranty` |
-| Gewährleistung Bauwerk | 5 Jahre | Abnahme | § 634a Abs. 1 Nr. 2 BGB (Kauf: § 438 Abs. 1 Nr. 2) | `rc:warranty-construction` |
+| Gewährleistung Bauwerk, auch Kauf eines Bauwerks oder von Baustoffen dafür | 5 Jahre | Abnahme bzw. Ablieferung | § 634a Abs. 1 Nr. 2, § 438 Abs. 1 Nr. 2 BGB | `rc:warranty-construction` |
 | Ablaufhemmung durch offene Festsetzungsfrist (§ 147 Abs. 3 Satz 5, §§ 169–171 AO) | – | – | – | Bindung nach E6, E29, keine Kategorie |
 
 Neue Startereignisse: „Ende der Periode“ (`se:period-end`, z. B. Umsatzsteuer-Voranmeldung, fällig zehn
-Tage nach Ende des Voranmeldungszeitraums, § 18 Abs. 1 UStG) und „Bekanntgabe oder Zugang“
+Tage nach Ende des Voranmeldungszeitraums, in der Regel das Quartal, § 18 Abs. 1, 2 UStG) und „Bekanntgabe oder Zugang“
 (`se:notification`, z. B. Einspruch ein Monat, § 355 AO; Widerruf eines Fernabsatzkaufs 14 Tage,
 § 355 Abs. 2, § 356 Abs. 2 BGB). „Abnahme“ umfasst jetzt die Ablieferung beim Kauf. Für das Ausstellungsdatum
 eines Ausweises reicht das Belegdatum.

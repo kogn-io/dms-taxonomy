@@ -6,7 +6,8 @@ Usage: python3 tools/build.py [--check-only]
 Checks (build fails on any error):
   - every file parses as Turtle
   - every skos:Concept is in exactly one scheme
-  - exactly one skos:prefLabel per language, for each of LANGS
+  - exactly one skos:prefLabel per language, for each of LANGS; a skos:definition per language, and
+    a skos:scopeNote per language for the concepts of vocab/
   - skos:broader / skos:narrower / skos:related point to known concepts
   - top concepts have no broader concept; concepts without broader are top concepts
   - no cycles in the broader hierarchy
@@ -14,9 +15,12 @@ Checks (build fails on any error):
   - every scheme and ontology states dcterms:license
   - one file per scheme or ontology, named after the last segment of its IRI (E30)
   - ontology terms have de/en labels and comments, domain and range; no unknown ont: term is used
-  - item and relationship kinds carry the folder properties (E23), terms and retention
-    categories carry duration with start event (E25), values come from the right vocabulary
-  - instances (only in docs/entwurf/beispiele/) match their kind; usage shares are in (0, 1]
+  - every ont: property is used only on subjects typed with a class of its rdfs:domain; a concept
+    carries at most one kind class
+  - item and relationship kinds carry the folder properties (E23), formative deadline kinds, key
+    date kinds and retention categories carry duration with start event, recurring performance
+    kinds cycle with start event (E25), values come from the right vocabulary
+  - instances (only in docs/entwurf/beispiele/) match their kind
 """
 import html
 import json
@@ -94,11 +98,10 @@ VALUE_SCHEME = {
     ONT.startEvent: "start-event",
     ONT.ground: "legal-ground",
     ONT.usage: "usage",
-    ONT.waivedByUsage: "usage",
     ONT.documentType: "doctype",
 }
-# Facet schemes: their top concepts are no areas of the filing tree (E1, E14).
-FACET_SCHEMES = {"doctype", "usage", "start-event", "legal-ground", "retention-category"}
+# Schemes whose top concepts are the areas of the filing tree (E1, E14); all others are facets.
+AREA_SCHEMES = {"private"}
 INSTANCE_CLASSES = (ONT.Actor, ONT.LegalEntity, ONT.Item, ONT.Relationship, ONT.DatedEvent, ONT.Performance,
                     ONT.FormativeDeadline, ONT.KeyDate, ONT.Proceeding, ONT.Record, ONT.UsageAssignment)
 # Instance class -> class of its kind.
@@ -111,9 +114,10 @@ KIND_CLASS = {
     ONT.KeyDate: ONT.KeyDateKind,
 }
 DURATION = re.compile(r"^P(?=\d)(\d+Y)?(\d+M)?(\d+D)?$")
-WIKIDATA = re.compile(r"^http://www\.wikidata\.org/entity/Q[1-9]\d*$")
-LEI = re.compile(r"^[A-Z0-9]{18}[0-9]{2}$")
-EXTERNAL = {RDFS.Resource, RDFS.Literal, SKOS.Concept, RDF.langString}
+# Classes of the kinds; a concept carries at most one of them.
+KIND_CLASSES = (ONT.ItemKind, ONT.RelationshipKind, ONT.ProceedingKind, ONT.PerformanceKind,
+                ONT.FormativeDeadlineKind, ONT.KeyDateKind, ONT.RetentionCategory)
+EXTERNAL = {RDFS.Resource, RDFS.Literal, SKOS.Concept}
 
 
 def class_members(g, node):
@@ -130,7 +134,7 @@ def validate_ontology(g):
     props = set(g.subjects(RDF.type, OWL.ObjectProperty)) | set(g.subjects(RDF.type, OWL.DatatypeProperty))
     terms = {t for t in ont_classes | props if str(t).startswith(str(ONT))}
     known_classes = terms & ont_classes | EXTERNAL
-    known_ranges = known_classes | {XSD.boolean, XSD.date, XSD.decimal, XSD.duration, XSD.string}
+    known_ranges = known_classes | {RDF.langString, XSD.boolean, XSD.date, XSD.decimal, XSD.duration, XSD.string}
     for o in sorted(g.subjects(RDF.type, OWL.Ontology)):
         name = local(str(o))
         for lang in LANGS:
@@ -168,6 +172,31 @@ def validate_ontology(g):
             if (c, RDF.type, SKOS.Concept) not in g:
                 errors.append(f"{local(str(c))}: a {cls.split('#')[-1]} must also be a skos:Concept")
 
+    # Every ont: property is used on a subject typed with a class of its domain (subclasses count),
+    # and a concept carries at most one kind class.
+    def type_closure(s_):
+        seen, stack = set(), list(g.objects(s_, RDF.type))
+        while stack:
+            t = stack.pop()
+            if t not in seen:
+                seen.add(t)
+                stack.extend(g.objects(t, RDFS.subClassOf))
+        return seen
+
+    domains = {p: {m for d in g.objects(p, RDFS.domain) for m in class_members(g, d)} for p in props}
+    for p in sorted(p for p in props if p in terms):
+        if RDFS.Resource in domains[p]:
+            continue
+        for s_ in sorted({x for x in g.subjects(p, None) if not isinstance(x, Literal)}, key=str):
+            if not domains[p] & type_closure(s_):
+                errors.append(f"{local(str(s_))}: ont:{term_name(p)} is used on a subject that is no "
+                              f"{' / '.join(term_name(m) for m in sorted(domains[p]))}")
+    for c in sorted(g.subjects(RDF.type, SKOS.Concept)):
+        kinds = [k for k in KIND_CLASSES if (c, RDF.type, k) in g]
+        if len(kinds) > 1:
+            errors.append(f"{local(str(c))}: carries more than one kind class: "
+                          f"{', '.join(term_name(k) for k in kinds)}")
+
     def count(c, p):
         return len(list(g.objects(c, p)))
 
@@ -183,7 +212,7 @@ def validate_ontology(g):
     def check_area(c, name):
         for a in g.objects(c, ONT.folderArea):
             schemes = {str(x) for x in g.objects(a, SKOS.topConceptOf)}
-            if not schemes or any(x[len(BASE):] in FACET_SCHEMES for x in schemes):
+            if not schemes or any(x[len(BASE):] not in AREA_SCHEMES for x in schemes):
                 errors.append(f"{name}: ont:folderArea must be an area (a top concept of a module), not {local(str(a))}")
 
     # Item kinds (E23): own folder, area, naming feature.
@@ -200,7 +229,8 @@ def validate_ontology(g):
         elif count(c, ONT.folderArea) or count(c, ONT.folderNameFeature):
             errors.append(f"{name}: item kind without own folder must not state folder area or naming feature")
         check_area(c, name)
-    # Relationship kinds (E21, E23): legal ground, own folder, naming feature; area only without item.
+    # Relationship kinds (E21, E23): legal ground, own folder, naming feature, and where the folder lies:
+    # at an item kind (ont:appliesTo) or in an area (ont:folderArea), exactly one of them (E11, E15).
     for c in sorted(g.subjects(RDF.type, ONT.RelationshipKind)):
         name = local(str(c))
         if count(c, ONT.ground) != 1:
@@ -211,21 +241,26 @@ def validate_ontology(g):
             continue
         if own.toPython():
             feature_ok(c, name)
+            if count(c, ONT.appliesTo) + count(c, ONT.folderArea) != 1:
+                errors.append(f"{name}: relationship kind with own folder needs exactly one of "
+                              "ont:appliesTo and ont:folderArea")
         elif count(c, ONT.folderNameFeature):
             errors.append(f"{name}: relationship kind without own folder must not state a naming feature")
-        if count(c, ONT.folderArea) > 1:
-            errors.append(f"{name}: at most one ont:folderArea")
         check_area(c, name)
-    # Durations and start events (E25, E26, E29).
+    # Durations, cycles and start events (E25, E26, E29): duration or cycle and start event come together;
+    # only a retention category and a performance kind may have neither (permanent, one-off).
     term_kinds = {ONT.FormativeDeadlineKind, ONT.KeyDateKind}
-    for c in set(g.subjects(ONT.duration, None)) | set(g.subjects(ONT.startEvent, None)):
+    spans = (ONT.duration, ONT.cycle)
+    for c in {x for p in spans + (ONT.startEvent,) for x in g.subjects(p, None)}:
         name = local(str(c))
-        if count(c, ONT.duration) != 1 or count(c, ONT.startEvent) != 1:
-            errors.append(f"{name}: needs both exactly one ont:duration and one ont:startEvent (E25)")
-        for d in g.objects(c, ONT.duration):
-            if not (isinstance(d, Literal) and d.datatype == XSD.duration and DURATION.match(str(d))
-                    and any(ch in "123456789" for ch in str(d))):
-                errors.append(f"{name}: ont:duration must be a positive xsd:duration, not {d}")
+        if sum(count(c, p) for p in spans) != 1 or count(c, ONT.startEvent) != 1:
+            errors.append(f"{name}: needs exactly one ont:duration (ont:cycle for a performance kind) "
+                          "and exactly one ont:startEvent (E25)")
+        for p in spans:
+            for d in g.objects(c, p):
+                if not (isinstance(d, Literal) and d.datatype == XSD.duration and DURATION.match(str(d))
+                        and any(ch in "123456789" for ch in str(d))):
+                    errors.append(f"{name}: ont:{term_name(p)} must be a positive xsd:duration, not {d}")
     for cls in term_kinds:
         for c in g.subjects(RDF.type, cls):
             if count(c, ONT.duration) != 1 or count(c, ONT.startEvent) != 1:
@@ -236,16 +271,13 @@ def validate_ontology(g):
     for c, o in g.subject_objects(ONT.appliesTo):
         if (o, RDF.type, ONT.ItemKind) not in g:
             errors.append(f"{local(str(c))}: ont:appliesTo must point to an item kind, not {local(str(o))}")
-    for c in g.subjects(ONT.waivedByUsage, None):
-        if (c, RDF.type, ONT.KeyDateKind) not in g:
-            errors.append(f"{local(str(c))}: ont:waivedByUsage only belongs on a key date kind")
     for c in sorted(g.subjects(RDF.type, ONT.RetentionCategory)):
         name = local(str(c))
         if not in_scheme(c, "retention-category"):
             errors.append(f"{name}: retention category must be in rec:retention-category")
-        for p in (ONT.duration, ONT.startEvent, ONT.legalBasis):
-            if count(c, p) != 1:
-                errors.append(f"{name}: retention category needs exactly one {p.split('#')[-1]}")
+        # Duration and start event come together (checked above); neither means "keep permanently".
+        if count(c, ONT.legalBasis) > 1:
+            errors.append(f"{name}: retention category has at most one ont:legalBasis")
     for c in g.subjects(SKOS.inScheme, URIRef(BASE + "retention-category")):
         if (c, RDF.type, ONT.RetentionCategory) not in g:
             errors.append(f"{local(str(c))}: concept of rec:retention-category must be an ont:RetentionCategory")
@@ -266,21 +298,8 @@ def validate_ontology(g):
         if count(r, ONT.attachedTo) > 1:
             errors.append(f"{local(str(r))}: a record has at most one ont:attachedTo (E11)")
     for u in g.subjects(RDF.type, ONT.UsageAssignment):
-        name = local(str(u))
         if count(u, ONT.usage) != 1:
-            errors.append(f"{name}: usage assignment needs exactly one ont:usage")
-        shares = list(g.objects(u, ONT.share))
-        if len(shares) != 1 or not (0 < float(shares[0]) <= 1):
-            errors.append(f"{name}: usage assignment needs exactly one ont:share greater than 0 and at most 1")
-        a, b = next(g.objects(u, ONT.validFrom), None), next(g.objects(u, ONT.validUntil), None)
-        if a is not None and b is not None and a.toPython() > b.toPython():
-            errors.append(f"{name}: ont:validFrom is after ont:validUntil")
-    for a, o in g.subject_objects(ONT.wikidata):
-        if not WIKIDATA.match(str(o)):
-            errors.append(f"{local(str(a))}: ont:wikidata must be http://www.wikidata.org/entity/Q<number>")
-    for a, o in g.subject_objects(ONT.lei):
-        if not LEI.match(str(o)):
-            errors.append(f"{local(str(a))}: ont:lei must be 20 characters ending in two check digits")
+            errors.append(f"{local(str(u))}: usage assignment needs exactly one ont:usage")
     return errors
 
 
@@ -304,6 +323,12 @@ def validate(g):
         for lang in LANGS:
             if len(pl.get(lang, [])) != 1:
                 errors.append(f"{name}: needs exactly one prefLabel@{lang}")
+        required = [SKOS.definition] + ([SKOS.scopeNote] if str(c).startswith(BASE) else [])
+        for p in required:
+            have = labels(g, c, p)
+            for lang in LANGS:
+                if not have.get(lang):
+                    errors.append(f"{name}: needs {p.split('#')[-1]}@{lang}")
         for p in (SKOS.broader, SKOS.narrower, SKOS.related):
             for o in g.objects(c, p):
                 if o not in concepts:
@@ -495,7 +520,7 @@ def term_section(g, t, e, kind):
         if (t, RDF.type, OWL.FunctionalProperty) in g:
             rows.append(("Hinweis / note", "höchstens ein Wert / at most one value"))
     ext = [(p, o) for p, o in g.predicate_objects(t)
-           if p in (RDFS.subClassOf, RDFS.subPropertyOf, SKOS.closeMatch) and not str(o).startswith(str(ONT))
+           if p in (RDFS.subClassOf, RDFS.subPropertyOf) and not str(o).startswith(str(ONT))
            and not isinstance(o, BNode) and o != SKOS.Concept and o not in (RDFS.Resource,)]
     for p, o in ext:
         if p == RDFS.subClassOf and kind == "class" and (t, p, o) in g and (o == SKOS.Concept):

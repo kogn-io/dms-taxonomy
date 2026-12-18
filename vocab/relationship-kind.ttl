@@ -22,8 +22,8 @@ rec:relationship-kind
     a skos:ConceptScheme ;
     skos:prefLabel "Relationship Kind"@en , "Verhältnisart"@de ;
     skos:definition
-        "Kinds of lasting relationships (contracts, memberships, statutory relationships, administrative acts) to which records attach."@en ,
-        "Arten von Verhältnissen mit Laufzeit (Verträge, Mitgliedschaften, gesetzliche Verhältnisse, Verwaltungsakte), an denen Belege hängen."@de ;
+        "Kinds of lasting relationships (contracts, memberships, statutory relationships, administrative acts, unilateral declarations) to which records attach."@en ,
+        "Arten von Verhältnissen mit Laufzeit (Verträge, Mitgliedschaften, gesetzliche Verhältnisse, Verwaltungsakte, einseitige Erklärungen), an denen Belege hängen."@de ;
     dcterms:title "Relationship Kind"@en , "Verhältnisart"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
@@ -584,8 +584,8 @@ rk:occupational-accident-insurance
     skos:prefLabel "Statutory accident insurance (Berufsgenossenschaft)"@en , "Berufsgenossenschaft"@de ;
     skos:definition "Membership of a business in the statutory accident insurance institution of its sector."@en ,
         "Die Mitgliedschaft einer Geschäftstätigkeit bei der Berufsgenossenschaft ihrer Branche."@de ;
-    skos:scopeNote "E.g. registration, contribution notice, entrepreneur's insurance. As statutory social insurance of the working life it lies under Work & Income like the artists' social insurance, not under Insurance (E21, E34)."@en ,
-        "Z. B. Anmeldung, Beitragsbescheid, Unternehmerversicherung. Als gesetzliche Sozialversicherung des Erwerbslebens liegt sie wie die Künstlersozialkasse unter Arbeit & Einkommen, nicht unter Versicherungen (E21, E34)."@de ;
+    skos:scopeNote "E.g. registration, contribution notice, entrepreneur's insurance. As statutory social insurance of the working life it lies, without employees, under Work & Income like the artists' social insurance, not under Insurance (E21, E34)."@en ,
+        "Z. B. Anmeldung, Beitragsbescheid, Unternehmerversicherung. Als gesetzliche Sozialversicherung des Erwerbslebens liegt sie ohne Beschäftigte wie die Künstlersozialkasse unter Arbeit & Einkommen, nicht unter Versicherungen (E21, E34)."@de ;
     ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
     ont:folderNameFeature "Berufsgenossenschaft"@de , "institution"@en .
 

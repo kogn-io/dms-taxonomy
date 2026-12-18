@@ -51,3 +51,13 @@ Anschaffungen“. Ein Tier ist rechtlich keine Sache (§ 90a BGB), und der Berei
 langlebigen Gütern; einen passenderen Bereich gibt es nicht.
 
 - Bis dahin: Art Haustier unter „Besitz & Anschaffungen“; beobachten, ob Nutzer es dort suchen.
+
+## 7. Stamm bei Kauf und Vermietung durch verschiedene Parteien
+
+Erika kauft eine Werkstatt und vermietet sie an ihre GmbH; oder Eltern vermieten eine Wohnung an
+ihr Kind mit eigenem Haushalt. Nach E24 liegt ein Gegenstand im Stamm dessen, der den Kauf-,
+Leasing- oder Mietvertrag geschlossen hat; hier haben beide Seiten einen solchen Vertrag, und die
+Regel liefert zwei Stämme.
+
+- Bis dahin: Gegenstand im Stamm der Käuferin bzw. Eigentümerin; der andere Stamm hält sein
+  Exemplar des Mietvertrags (E18).

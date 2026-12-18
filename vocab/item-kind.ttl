@@ -68,8 +68,8 @@ ik:appliance
         "A durable good for everyday use without a folder of its own."@en ,
         "Ein langlebiges Gut des täglichen Gebrauchs ohne eigenen Ordner."@de ;
     skos:scopeNote
-        "E.g. washing machine, furniture, laptop, smartphone, bicycle. The records (purchase receipt, warranty card, manual, repair invoice) lie directly in Possessions & Purchases. The end of the statutory warranty is not a term kind; the purchase receipt carries the date. Not: valuables held as an investment (Valuable)."@en ,
-        "Z. B. Waschmaschine, Möbel, Laptop, Smartphone, Fahrrad. Die Belege (Kaufbeleg, Garantieschein, Anleitung, Reparaturrechnung) liegen direkt unter Besitz & Anschaffungen. Das Ende der gesetzlichen Gewährleistung ist keine Terminart; der Kaufbeleg trägt das Datum. Nicht: Wertgegenstände als Geldanlage (Wertgegenstand)."@de ;
+        "E.g. washing machine, furniture, laptop, smartphone, bicycle. The records (purchase receipt, warranty card, manual, repair invoice) lie directly in Possessions & Purchases. The end of the statutory warranty is not a term kind; the purchase receipt carries the date. Also a hobby kiln, even when used for a business; machines built for commercial use are business machines. Not: valuables held as an investment (Valuable)."@en ,
+        "Z. B. Waschmaschine, Möbel, Laptop, Smartphone, Fahrrad. Die Belege (Kaufbeleg, Garantieschein, Anleitung, Reparaturrechnung) liegen direkt unter Besitz & Anschaffungen. Das Ende der gesetzlichen Gewährleistung ist keine Terminart; der Kaufbeleg trägt das Datum. Auch ein Hobby-Brennofen, selbst bei betrieblicher Nutzung; Maschinen gewerblicher Bauart sind Betriebsmaschinen. Nicht: Wertgegenstände als Geldanlage (Wertgegenstand)."@de ;
     ont:hasOwnFolder false ;
     ont:folderArea prv:possessions .
 

@@ -10,7 +10,8 @@ Gliederung nach Funktionen); Dokumenttyp, Gegenpartei, Steuerbezug und Status si
 Folgen: „Behörden“ ist eine Gegenpartei, „Verträge & Abos“ ein Dokumenttyp, „Archiv“ ein Status.
 
 Präzisiert durch E27: Die Gegenpartei ist eine Rolle am Verhältnis; als Facette am Dokument ist
-sie eine abgeleitete Sicht. „Behörde“ ist eine Akteurskategorie.
+sie eine abgeleitete Sicht. „Behörde“ ist eine Akteurskategorie. Präzisiert durch E6: Auch der
+Status ist eine Sicht, kein gepflegter Wert.
 
 ## E2 Module: privater Kern, Geschäft als Kern plus Erweiterungen
 

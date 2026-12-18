@@ -61,8 +61,8 @@ ont:Relationship
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "Relationship"@en , "Verhältnis"@de ;
     rdfs:comment
-        "A legal relationship between parties, such as a contract, membership, statutory relationship or administrative act (E21). May sit under another relationship."@en ,
-        "Ein Rechtsverhältnis zwischen Parteien, etwa Vertrag, Mitgliedschaft, gesetzliches Verhältnis oder Verwaltungsakt (E21). Kann unter einem anderen Verhältnis liegen."@de .
+        "A legal relationship, such as a contract, membership, statutory relationship, administrative act or unilateral declaration (E21). May sit under another relationship."@en ,
+        "Ein Rechtsverhältnis, etwa Vertrag, Mitgliedschaft, gesetzliches Verhältnis, Verwaltungsakt oder einseitige Erklärung (E21). Kann unter einem anderen Verhältnis liegen."@de .
 
 ont:DatedEvent
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;

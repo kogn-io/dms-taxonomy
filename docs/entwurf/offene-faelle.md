@@ -7,8 +7,8 @@ Belege vorerst wie unter „Bis dahin“ ab und notiert, was gefehlt hat.
 ## 1. Ablaufdatum eines Ausweises
 
 Ein Personalausweis, ausgestellt am 10.05.2020, gilt bis 09.05.2030; bei einer Person unter 24
-Jahren nur sechs Jahre. Die Dauer hängt vom Alter ab, und das Startereignis „Ausstellung“ fehlt
-im Vokabular der Startereignisse.
+Jahren nur sechs Jahre. Startereignis wäre das Belegdatum (Ausstellung), aber die Dauer hängt vom
+Alter ab; eine Terminart kann nur eine feste Dauer nennen.
 
 - Bis dahin: Art Ausweisdokument ohne Termin; das Datum steht auf dem Dokument.
 

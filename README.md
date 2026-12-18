@@ -36,8 +36,8 @@ geschäftlich ist kein Ordner, sondern die Facette Verwendung.
 | Modul | Inhalt | Stand |
 |---|---|---|
 | Privathaushalt | Lebensbereiche, nutzbar für jeden Haushalt | Bereiche und Arten im Entwurf |
-| Geschäft-Kern | Funktionen jeder Geschäftstätigkeit: Kunden, Lieferanten, Betriebsausstattung (E34) | Bereiche und Arten der Einzeltätigkeit im Entwurf |
-| Erweiterung Einzeltätigkeit | Freiberufler und Einzelunternehmer (EÜR, §19 UStG) | Arten im Entwurf (Gewerbeanmeldung, KSK, Umsatzsteuer …); Akteursmerkmale geplant |
+| Geschäft-Kern | Funktionen jeder Geschäftstätigkeit: Kunden, Lieferanten, Betriebsausstattung (E34) | Bereiche im Entwurf; Arten für jede Geschäftstätigkeit (Kunden, Lieferanten, Umsatzsteuer …) im Entwurf |
+| Erweiterung Einzeltätigkeit | Freiberufler und Einzelunternehmer (EÜR, §19 UStG) | Arten im Entwurf (Gewerbeanmeldung, Künstlersozialkasse …); Zuordnung der Arten zu Kern oder Erweiterung und Akteursmerkmale geplant |
 | Erweiterung Gesellschaft | GmbH, Personengesellschaften | mitgedacht, später |
 | Gemeinsame Facetten | Dokumenttyp, Verwendung, Aufbewahrungskategorie, Steuerbezug | Dokumenttyp, Verwendung, Aufbewahrungskategorie im Entwurf |
 

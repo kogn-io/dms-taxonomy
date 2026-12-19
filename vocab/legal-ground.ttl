@@ -1,5 +1,6 @@
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix rec:     <https://w3id.org/kognio/records/> .
 @prefix lg: <https://w3id.org/kognio/records/legal-ground/> .
@@ -16,6 +17,7 @@ rec:legal-ground
     dcterms:title "Legal Ground"@en , "Rechtsgrund"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-17"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         lg:contract , lg:membership , lg:statute , lg:administrative-act , lg:unilateral-declaration .

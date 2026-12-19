@@ -12,7 +12,7 @@ Checks (build fails on any error):
   - top concepts have no broader concept; concepts without broader are top concepts
   - no cycles in the broader hierarchy
   - notations are unique within a scheme
-  - every scheme and ontology states dcterms:license
+  - every scheme and ontology states dcterms:license and owl:versionInfo (semantic version, equal across files)
   - one file per scheme or ontology, named after the last segment of its IRI (E30)
   - ontology terms have de/en labels and comments, domain and range; no unknown ont: term is used
   - every ont: property is used only on subjects typed with a class of its rdfs:domain; a concept
@@ -139,6 +139,20 @@ def class_members(g, node):
     return [node]
 
 
+VERSION_RE = re.compile(r"^\d+\.\d+\.\d+$")
+
+
+def version_errors(g, node, name, what):
+    """Exactly one owl:versionInfo, a plain semantic version; feedback entries cite it (docs/feedback.md)."""
+    vs = list(g.objects(node, OWL.versionInfo))
+    if len(vs) != 1:
+        return [f"{name}: {what} needs exactly one owl:versionInfo"]
+    v = vs[0]
+    if not isinstance(v, Literal) or v.language or v.datatype or not VERSION_RE.fullmatch(str(v)):
+        return [f"{name}: owl:versionInfo {str(vs[0])!r} is not a version like 0.1.0"]
+    return []
+
+
 def validate_ontology(g):
     errors = []
     ont_classes = set(g.subjects(RDF.type, OWL.Class))
@@ -153,6 +167,7 @@ def validate_ontology(g):
                 errors.append(f"{name}: ontology needs exactly one rdfs:label@{lang}")
         if (o, DCTERMS.license, None) not in g:
             errors.append(f"{name}: ontology needs dcterms:license")
+        errors += version_errors(g, o, name, "ontology")
     # Every ont: term in use must be defined (catches typos and dangling links in the alignment file).
     used = {x for t3 in g for x in t3 if isinstance(x, URIRef) and str(x).startswith(str(ONT))}
     for x in sorted(used - terms):
@@ -381,6 +396,10 @@ def validate(g):
                 errors.append(f"{local(s)}: scheme needs exactly one prefLabel@{lang}")
         if (s, DCTERMS.license, None) not in g:
             errors.append(f"{local(s)}: scheme needs dcterms:license")
+        errors += version_errors(g, s, local(s), "scheme")
+    versions = {str(v) for n in schemes | set(g.subjects(RDF.type, OWL.Ontology)) for v in g.objects(n, OWL.versionInfo)}
+    if len(versions) > 1:
+        errors.append(f"schemes and ontologies carry different versions: {', '.join(sorted(versions))} (one release, one version)")
     for c in sorted(concepts):
         name = local(str(c))
         sch = set(g.objects(c, SKOS.inScheme))
@@ -514,9 +533,10 @@ def to_data(g, scheme_files, ontology_files):
             "definition": first(labels(g, s, SKOS.definition)),
             "top": sorted((str(t) for t in g.objects(s, SKOS.hasTopConcept)), key=order),
             "file": scheme_files.get(str(s)),
+            "version": str(next(iter(g.objects(s, OWL.versionInfo)), "")),
         })
     schemes.sort(key=lambda s: (s["iri"] != BASE + "private", s["iri"]))
-    ontologies = [{"iri": iri, "file": f} for iri, f in sorted(ontology_files.items())]
+    ontologies = [{"iri": iri, "file": f, "version": str(next(iter(g.objects(URIRef(iri), OWL.versionInfo)), ""))} for iri, f in sorted(ontology_files.items())]
     return {"base": BASE, "langs": list(LANGS), "schemes": schemes, "concepts": concepts,
             "ontologies": ontologies, "terms": ontology_terms(g)}
 

@@ -1,0 +1,46 @@
+name: Feedback aus der Anwendung
+description: Gebündelter, anonymisierter Fund aus der Anwendung der Vokabulare (Triage aus dem lokalen Protokoll)
+labels: [feedback]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Nur anonymisierte Fälle: keine Namen, Beträge, Aktenzeichen, Adressen oder Kennzeichen.
+        Format des lokalen Protokolls: [docs/feedback.md](../blob/main/docs/feedback.md).
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Art
+      options:
+        - human-corrected (Mensch hat den Vorschlag geändert)
+        - missing (kein passendes Konzept)
+        - ambiguous (zwei Konzepte passen gleich gut)
+        - rule-fails (Regel greift nicht)
+    validations:
+      required: true
+  - type: input
+    id: concept
+    attributes:
+      label: Betroffenes Konzept (IRI), bei „missing“ das nächstliegende oder leer
+  - type: input
+    id: other
+    attributes:
+      label: Zweites Konzept (IRI), falls vorhanden
+      description: Bei human-corrected der ursprüngliche Vorschlag, bei ambiguous das zweite passende Konzept.
+  - type: input
+    id: version
+    attributes:
+      label: Version der Vokabulare (owl:versionInfo)
+      placeholder: "0.1.0"
+    validations:
+      required: true
+  - type: textarea
+    id: case
+    attributes:
+      label: Fall (anonym, ein Satz je Fall) und Anzahl der gebündelten Einträge
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Vorschlag

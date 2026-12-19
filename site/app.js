@@ -2,12 +2,12 @@
 "use strict";
 
 const UI = {
-  de: { title: "DMS-Taxonomie", draft: "Entwurf", search: "Suchen …", download: "Download",
+  de: { title: "DMS-Taxonomie", draft: "Entwurf", version: "Version", search: "Suchen …", download: "Download",
         definition: "Definition", scope: "Abgrenzung", alt: "Synonyme", broader: "Übergeordnet",
         narrower: "Untergeordnet", related: "Verwandt", notation: "Notation", mappings: "Mappings",
         pick: "Wähle links ein Konzept.", none: "Keine Treffer.", kinds: "Klasse",
         ontology: "Ontologie", yes: "Ja", no: "Nein", years: "Jahre", months: "Monate", days: "Tage" },
-  en: { title: "DMS Taxonomy", draft: "Draft", search: "Search …", download: "Download",
+  en: { title: "DMS Taxonomy", draft: "Draft", version: "Version", search: "Search …", download: "Download",
         definition: "Definition", scope: "Scope note", alt: "Synonyms", broader: "Broader",
         narrower: "Narrower", related: "Related", notation: "Notation", mappings: "Mappings",
         pick: "Pick a concept on the left.", none: "No matches.", kinds: "Class",
@@ -53,7 +53,7 @@ function subtreeMatches(iri, memo = new Map()) {
 
 function renderTree() {
   const scheme = state.data.schemes.find((s) => s.iri === state.scheme);
-  $("#scheme-def").textContent = pick(scheme.definition);
+  $("#scheme-def").textContent = pick(scheme.definition) + (scheme.version ? ` (${t("version")} ${scheme.version})` : "");
   const tree = $("#tree");
   tree.replaceChildren();
   const memo = new Map();
@@ -170,6 +170,8 @@ function renderChrome() {
   $("#downloads").replaceChildren(...state.data.schemes.flatMap((s, i) => [i ? ", " : "", el("a", { href: "vocab/" + s.file }, s.file)]));
   $("#ontology-links").replaceChildren(...state.data.ontologies.flatMap((o, i) => [i ? ", " : "", el("a", { href: "vocab/" + o.file }, o.file)]),
     ", ", el("a", { href: "ontology/" }, t("ontology") + " (HTML)"));
+  const versions = [...new Set([...state.data.schemes, ...state.data.ontologies].map((x) => x.version).filter(Boolean))];
+  $("#version").textContent = versions.length ? `${t("version")} ${versions.join(", ")}` : "";
 }
 
 function render() { renderChrome(); renderTree(); renderDetail(); }

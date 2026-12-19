@@ -1,5 +1,6 @@
 @prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
 @prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix rec:     <https://w3id.org/kognio/records/> .
 @prefix ont:     <https://w3id.org/kognio/records/ontology#> .
@@ -21,6 +22,7 @@ rec:term-kind
     dcterms:title "Term Kind"@en , "Terminart"@de ;
     dcterms:language "de" , "en" ;
     dcterms:created "2026-12-18"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
     dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
     skos:hasTopConcept
         tk:vehicle-inspection , tk:heating-service , tk:machine-service , tk:income-tax-return-due , tk:dental-checkup ,

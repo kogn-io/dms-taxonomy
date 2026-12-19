@@ -81,6 +81,16 @@ Als Turtle umgesetzt (Entwurf):
 Entscheidungen mit Begründung: [`docs/decisions.md`](docs/decisions.md). Offene Fragen und
 geplante Arbeit stehen als [Issues](https://github.com/kogn-io/records/issues).
 
+## Feedback aus der Anwendung
+
+Wer die Vokabulare anwendet (Agent, Programm), schreibt ein lokales Protokoll im Format JSON Lines:
+Art (`human-corrected`, `missing`, `ambiguous`, `rule-fails`), betroffenes Konzept, Version der
+Vokabulare und der Fall als anonymer Satz. Format und Beispiele: [`docs/feedback.md`](docs/feedback.md).
+Anwendungen legen nie selbst Issues an, weil dieses Repository öffentlich ist und Records
+private Unterlagen sind: Eine Triage bündelt gleiche Fälle, entfernt Persönliches und legt dann
+Issues mit der Vorlage „Feedback aus der Anwendung“ an. Jedes Schema und die Ontologie tragen ihre
+Version als `owl:versionInfo` (im Viewer sichtbar).
+
 ## Bauen und prüfen
 
 ```sh

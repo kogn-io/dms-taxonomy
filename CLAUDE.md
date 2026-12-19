@@ -47,7 +47,8 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
 - Jedes Konzept: genau ein `skos:prefLabel` je `@de` und `@en`, `skos:definition` in beiden
   Sprachen, `skos:scopeNote` mit Beispielen und Abgrenzung, genau ein `skos:inScheme`. Eine
   inhaltliche Änderung ist erst vollständig, wenn beide Sprachen sie tragen.
-- Jedes Schema trägt `dcterms:license <https://creativecommons.org/licenses/by/4.0/>`.
+- Jedes Schema trägt `dcterms:license <https://creativecommons.org/licenses/by/4.0/>` und `owl:versionInfo`
+  (eine Version für alle Dateien, `docs/feedback.md`).
 - Top-Konzepte tragen `skos:topConceptOf` und stehen in `skos:hasTopConcept` des Schemas.
 - Deutsche Texte mit echten Umlauten und ß, nicht ae/oe/ue/ss.
 

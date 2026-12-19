@@ -94,6 +94,13 @@ private Unterlagen sind: Eine Triage bündelt gleiche Fälle, entfernt Persönli
 Issues mit der Vorlage „Feedback aus der Anwendung“ an. Jedes Schema und die Ontologie tragen ihre
 Version als `owl:versionInfo` (im Viewer sichtbar).
 
+## Feldversuch
+
+Ein kopierfertiger Prompt für einen Agenten, der echte Unterlagen (PDF, Scan, E-Mail mit Anhängen)
+gegen die Vokabulare einordnet und dabei das Feedback-Protokoll schreibt, dazu eine Anleitung für
+den Menschen und ein Durchspiel mit erfundenen Daten: [`docs/feldversuch.md`](docs/feldversuch.md).
+Unterlagen und Protokolle bleiben beim Anwender.
+
 ## Bauen und prüfen
 
 ```sh

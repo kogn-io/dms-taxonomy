@@ -409,6 +409,31 @@ Nutzung zum Umzug, wie E24 für Eigentum zeigt. Gesellschaften und Personal rege
 Erweiterung; Akteurskategorien und -merkmale (Gewerbe, Kleinunternehmer) brauchen eine neue
 Eigenschaft der Ontologie und folgen mit #22.
 
+## E35 Platz der Vorgangsarten und Modul der Arten
+
+Wo ein Vorgang liegt, steht als Eigenschaft an seiner Art, nicht im Text: `ont:appliesToRelationship`
+nennt die Verhältnisart, unter der eine Vorgangs- oder Terminart liegt (mehrwertig), `ont:appliesTo` die
+Gegenstandsart (jetzt auch für Vorgangsarten), `ont:folderNameFeature` das Merkmal, das den Vorgangsordner
+benennt. Beispiel: Die Nebenkostenabrechnung liegt unter Wohnraum- und Gewerbemietverhältnis und heißt nach
+dem Abrechnungsjahr; die Abgabe der Einkommensteuererklärung liegt unter dem Verhältnis Einkommensteuer.
+`tools/build.py` verlangt für jede Vorgangs- und Terminart einen Platz, für jede Vorgangsart genau ein
+Merkmal je Sprache und für jedes Ziel einen eigenen Ordner. Welches konkrete Verhältnis ein einzelner
+Vorgang trägt, ist Instanzdatum und noch nicht modelliert (#28).
+
+Das Modul einer Art sagt `ont:module` (Wert aus `vocab/module.ttl`: `private`, `business-core`,
+`sole-activity`), genau eines je Art: das erste Modul, das sie braucht. Eine Art, die auch ein Betrieb
+nutzt (Konto, Fahrzeug), bleibt im Privathaushalt. Zum Geschäft-Kern gehören, was jede Geschäftstätigkeit
+trifft, auch eine spätere Gesellschaft: Gewerbesteuer, Umsatzsteuer, Kammer, Berufsgenossenschaft, Kunden,
+Lieferanten, Gewerbemiete, Betriebsversicherungen. Zur Erweiterung Einzeltätigkeit gehört nur, was eine
+natürliche Person in eigener Tätigkeit trifft: Gewerbeanmeldung und die Künstlersozialversicherung des
+Künstlers.
+
+Die Künstlersozialkasse ist deshalb in zwei Verhältnisarten geteilt: Die Versicherung des Künstlers
+(Erweiterung Einzeltätigkeit; Einkommensmeldung zum 1. Dezember) und die Künstlersozialabgabe des Verwerters
+(Geschäft-Kern; Meldung der Honorare zum 31. März) haben je einen eigenen Ordner. Ihre Fristen sind noch
+keine Terminarten. Verworfen: ein Modul je Schema (E31) und eine `skos:Collection` je Modul, weil die Art
+ihr Modul selbst nennen soll, wie sie ihren Bereich nennt (E23).
+
 ## Offene Fragen
 
 Offene Fragen und geplante Arbeit stehen als

@@ -1,0 +1,50 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix mod:     <https://w3id.org/kognio/records/module/> .
+
+# Vokabular "Modul" (E35): die Module der Taxonomie als Wertebereich von ont:module. Jede Art nennt das
+# erste Modul, das sie braucht; die Erweiterung Gesellschaft kommt hinzu, sobald ihre Arten entstehen.
+# Stand: Entwurf für den Feldversuch.
+
+rec:module
+    a skos:ConceptScheme ;
+    skos:prefLabel "Module"@en , "Modul"@de ;
+    skos:definition
+        "The modules of the taxonomy, by which the kinds are assigned to those who need them."@en ,
+        "Die Module der Taxonomie, denen die Arten nach ihrem Bedarf zugeordnet werden."@de ;
+    dcterms:title "Module"@en , "Modul"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-19"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    skos:hasTopConcept mod:private , mod:business-core , mod:sole-activity .
+
+mod:private
+    a skos:Concept ; skos:inScheme rec:module ; skos:topConceptOf rec:module ;
+    skos:notation "M1" ;
+    skos:prefLabel "Private household"@en , "Privathaushalt"@de ;
+    skos:definition "The kinds that any household needs."@en ,
+        "Die Arten, die jeder Haushalt braucht."@de ;
+    skos:scopeNote "E.g. tenancy, car insurance, income tax. Needs no self-employment and no marriage. A kind that a business also uses (account, vehicle) stays here."@en ,
+        "Z. B. Mietverhältnis, Kfz-Versicherung, Einkommensteuer. Setzt weder Selbstständigkeit noch Ehe voraus. Eine Art, die auch ein Betrieb nutzt (Konto, Fahrzeug), bleibt hier."@de .
+
+mod:business-core
+    a skos:Concept ; skos:inScheme rec:module ; skos:topConceptOf rec:module ;
+    skos:notation "M2" ;
+    skos:prefLabel "Business core"@en , "Geschäft-Kern"@de ;
+    skos:definition "The kinds that any business activity needs, whatever its legal form."@en ,
+        "Die Arten, die jede Geschäftstätigkeit braucht, gleich in welcher Rechtsform."@de ;
+    skos:scopeNote "E.g. client relationship, VAT, trade tax, chamber, Berufsgenossenschaft, artists' social levy. Applies to a freelancer as well as to a later company."@en ,
+        "Z. B. Kundenbeziehung, Umsatzsteuer, Gewerbesteuer, Kammer, Berufsgenossenschaft, Künstlersozialabgabe. Gilt für einen Freiberufler wie für eine spätere Gesellschaft."@de .
+
+mod:sole-activity
+    a skos:Concept ; skos:inScheme rec:module ; skos:topConceptOf rec:module ;
+    skos:notation "M3" ;
+    skos:prefLabel "Extension sole activity"@en , "Erweiterung Einzeltätigkeit"@de ;
+    skos:definition "The kinds that only a natural person working on their own account needs."@en ,
+        "Die Arten, die nur eine natürliche Person in eigener Tätigkeit braucht."@de ;
+    skos:scopeNote "E.g. registration of the activity, artists' social insurance of the artist. Not: what a company would need as well (Business core)."@en ,
+        "Z. B. Anmeldung der Tätigkeit, Künstlersozialversicherung des Künstlers. Nicht: was auch eine Gesellschaft bräuchte (Geschäft-Kern)."@de .

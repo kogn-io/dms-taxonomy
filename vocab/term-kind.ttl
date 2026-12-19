@@ -4,8 +4,10 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix rec:     <https://w3id.org/kognio/records/> .
 @prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix mod:     <https://w3id.org/kognio/records/module/> .
 @prefix ik:      <https://w3id.org/kognio/records/item-kind/> .
 @prefix se:      <https://w3id.org/kognio/records/start-event/> .
+@prefix rk:      <https://w3id.org/kognio/records/relationship-kind/> .
 @prefix tk:      <https://w3id.org/kognio/records/term-kind/> .
 
 # Vokabular "Terminart" (E22, E25, E26, E31): Leistungs-, Gestaltungsfrist- und Stichtagsarten in einem
@@ -35,6 +37,7 @@ rec:term-kind
 # abgebildet [Annahme].
 tk:vehicle-inspection
     a skos:Concept , ont:PerformanceKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Vehicle inspection"@en , "Hauptuntersuchung"@de ;
     skos:definition "The periodic technical inspection of a vehicle."@en ,
         "Die regelmäßige technische Prüfung eines Fahrzeugs."@de ;
@@ -47,6 +50,7 @@ tk:vehicle-inspection
 
 tk:heating-service
     a skos:Concept , ont:PerformanceKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Heating service"@en , "Heizungswartung"@de ;
     skos:definition "The regular maintenance of the heating system of real estate."@en ,
         "Die regelmäßige Wartung der Heizungsanlage einer Immobilie."@de ;
@@ -58,6 +62,7 @@ tk:heating-service
 
 tk:machine-service
     a skos:Concept , ont:PerformanceKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "Machine service"@en , "Wartung Betriebsmaschine"@de ;
     skos:definition "The regular maintenance or inspection of a business machine."@en ,
         "Die regelmäßige Wartung oder Prüfung einer Betriebsmaschine."@de ;
@@ -69,11 +74,13 @@ tk:machine-service
 
 tk:income-tax-return-due
     a skos:Concept , ont:PerformanceKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Income tax return due"@en , "Abgabe Einkommensteuererklärung"@de ;
     skos:definition "The obligation to file the income tax return for a year."@en ,
         "Die Pflicht, die Einkommensteuererklärung eines Jahres abzugeben."@de ;
-    skos:scopeNote "Yearly; each return is due seven months after the end of the calendar year (31 July) if filing is compulsory. Extensions with a tax adviser and voluntary filing are noted on the single case. Belongs to the income tax relationship."@en ,
-        "Jährlich; jede Erklärung ist sieben Monate nach Ende des Kalenderjahres fällig (31. Juli), wenn eine Pflicht zur Abgabe besteht. Verlängerung mit Steuerberatung und freiwillige Abgabe werden am Einzelfall vermerkt. Gehört zum Verhältnis Einkommensteuer."@de ;
+    skos:scopeNote "Yearly; each return is due seven months after the end of the calendar year (31 July) if filing is compulsory. Extensions with a tax adviser and voluntary filing are noted on the single case. Lies below the income tax relationship."@en ,
+        "Jährlich; jede Erklärung ist sieben Monate nach Ende des Kalenderjahres fällig (31. Juli), wenn eine Pflicht zur Abgabe besteht. Verlängerung mit Steuerberatung und freiwillige Abgabe werden am Einzelfall vermerkt. Liegt unter dem Verhältnis Einkommensteuer."@de ;
+    ont:appliesToRelationship rk:income-tax ;
     ont:cycle "P1Y"^^xsd:duration ;
     ont:duration "P7M"^^xsd:duration ;
     ont:startEvent se:calendar-year-end ;
@@ -81,11 +88,13 @@ tk:income-tax-return-due
 
 tk:dental-checkup
     a skos:Concept , ont:PerformanceKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Dental check-up"@en , "Zahnvorsorge"@de ;
     skos:definition "The yearly dental check-up recorded in the bonus booklet."@en ,
         "Die jährliche Zahnvorsorge, eingetragen im Bonusheft."@de ;
-    skos:scopeNote "Yearly from the last check-up; keeps the bonus for dentures. Belongs to the statutory health insurance."@en ,
-        "Jährlich ab der letzten Untersuchung; sichert den Bonus beim Zahnersatz. Gehört zur gesetzlichen Krankenversicherung."@de ;
+    skos:scopeNote "Yearly from the last check-up; keeps the bonus for dentures. Lies below the statutory health insurance."@en ,
+        "Jährlich ab der letzten Untersuchung; sichert den Bonus beim Zahnersatz. Liegt unter der gesetzlichen Krankenversicherung."@de ;
+    ont:appliesToRelationship rk:statutory-health-insurance ;
     ont:cycle "P1Y"^^xsd:duration ;
     ont:startEvent se:last-performance .
 
@@ -94,6 +103,7 @@ tk:dental-checkup
 
 tk:holding-property
     a skos:Concept , ont:KeyDateKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Holding period (real estate)"@en , "Haltefrist (Immobilie)"@de ;
     skos:definition "Ten years from acquisition, after which a sale of real estate is free of tax."@en ,
         "Zehn Jahre ab der Anschaffung, danach ist ein Verkauf der Immobilie steuerfrei."@de ;
@@ -106,6 +116,7 @@ tk:holding-property
 
 tk:holding-valuable
     a skos:Concept , ont:KeyDateKind ; skos:inScheme rec:term-kind ; skos:topConceptOf rec:term-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Holding period (valuable)"@en , "Haltefrist (Wertgegenstand)"@de ;
     skos:definition "One year from acquisition, after which a sale of a valuable is free of tax."@en ,
         "Ein Jahr ab der Anschaffung, danach ist ein Verkauf des Wertgegenstands steuerfrei."@de ;

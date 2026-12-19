@@ -14,6 +14,8 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   w3id-Weiterleitung Turtle allgemein dorthin führt (E30). `ontology.ttl` ist die Ontologie der
   zweiten Schicht, `alignment.ttl` die Verknüpfung zu RiC-O, PROV-O und DCTERMS; `ontology`,
   `alignment` und `vocab` sind als Schema-Slug gesperrt.
+- `vocab/module.ttl`: die Module als Wertebereich von `ont:module` (E35); `module` ist als Schema-Slug
+  belegt. Jede Gegenstands-, Verhältnis-, Termin- und Vorgangsart trägt genau ein Modul, das erste, das sie braucht.
 - `tools/build.py`: prüft die Vokabulare und die Beispiele und erzeugt `_site/` (Viewer,
   `data.json`, eine Seite je Konzept unter seinem IRI-Pfad, `ontology/` mit Ankern je Klasse und
   Eigenschaft, Kopie der Turtle-Dateien).
@@ -39,6 +41,7 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   SKOS-Konzepte mit einer Klasse der Ontologie als zweitem Typ, in einem Schema je Artklasse
   (`item-kind`, `relationship-kind`, `proceeding-kind`, `term-kind`; E31); ihre Eigenschaften
   (Ordnerregel, Dauer, Startereignis) stehen als Eigenschaften, nicht im Text der `skos:scopeNote`.
+  Dazu gehören Platz (`ont:appliesToRelationship`, `ont:appliesTo`) und Modul (`ont:module`) einer Art (E35).
 - **Aufbewahrung** reicht bis zum Ende der Frist der Aufbewahrungskategorie des Belegs oder der
   Pflichten und Ansprüche, an denen er hängt, je nachdem, was später kommt; nie am Bereich (E6).
   Dokumenttyp, Verhältnis- und Leistungsart schlagen die Kategorie nur vor; sie hängt am Beleg und

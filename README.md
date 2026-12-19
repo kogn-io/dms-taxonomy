@@ -36,15 +36,16 @@ geschäftlich ist kein Ordner, sondern die Facette Verwendung.
 | Modul | Inhalt | Stand |
 |---|---|---|
 | Privathaushalt | Lebensbereiche, nutzbar für jeden Haushalt | Bereiche und Arten im Entwurf |
-| Geschäft-Kern | Funktionen jeder Geschäftstätigkeit: Kunden, Lieferanten, Betriebsausstattung (E34) | Bereiche im Entwurf; Arten für jede Geschäftstätigkeit (Kunden, Lieferanten, Umsatzsteuer …) im Entwurf |
-| Erweiterung Einzeltätigkeit | Freiberufler und Einzelunternehmer (EÜR, §19 UStG) | Arten im Entwurf (Gewerbeanmeldung, Künstlersozialkasse …); Zuordnung der Arten zu Kern oder Erweiterung und Akteursmerkmale geplant |
+| Geschäft-Kern | Funktionen jeder Geschäftstätigkeit: Kunden, Lieferanten, Betriebsausstattung (E34) | Bereiche im Entwurf; Arten für jede Geschäftstätigkeit (Kunden, Lieferanten, Umsatzsteuer, Künstlersozialabgabe …) im Entwurf |
+| Erweiterung Einzeltätigkeit | Freiberufler und Einzelunternehmer (EÜR, §19 UStG) | Arten im Entwurf (Gewerbeanmeldung, Künstlersozialversicherung); Akteursmerkmale geplant |
 | Erweiterung Gesellschaft | GmbH, Personengesellschaften | mitgedacht, später |
 | Gemeinsame Facetten | Dokumenttyp, Verwendung, Aufbewahrungskategorie, Steuerbezug | Dokumenttyp, Verwendung, Aufbewahrungskategorie im Entwurf |
 
 Die Module sagen, welche Arten für wen relevant sind, nicht, wo ein Ordner liegt. Die Arten
 selbst stehen in je einem Vokabular je Artklasse (E31): `vocab/item-kind.ttl` (Gegenstände),
 `vocab/relationship-kind.ttl` (Verhältnisse), `vocab/proceeding-kind.ttl` (Vorgänge) und
-`vocab/term-kind.ttl` (Leistungen und Stichtage).
+`vocab/term-kind.ttl` (Leistungen und Stichtage). Jede Art nennt ihr Modul selbst (`ont:module`, Wert aus
+`vocab/module.ttl`, E35); Vorgangs- und Terminarten nennen die Verhältnisart, unter der sie liegen.
 
 ## Zielmodell (Entwurf)
 

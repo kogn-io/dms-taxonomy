@@ -138,8 +138,8 @@ ont:ProceedingKind
     rdfs:subClassOf skos:Concept ;
     rdfs:label "Proceeding kind"@en , "Vorgangsart"@de ;
     rdfs:comment
-        "Kind of proceeding (insurance claim, tax assessment). A SKOS concept."@en ,
-        "Art eines Vorgangs (Schadensfall, Veranlagung). Ein SKOS-Konzept."@de .
+        "Kind of proceeding (insurance claim, tax assessment). States where it lies (ont:appliesToRelationship or ont:appliesTo) and which feature names it (ont:folderNameFeature, E35). A SKOS concept."@en ,
+        "Art eines Vorgangs (Schadensfall, Veranlagung). Sagt, wo er liegt (ont:appliesToRelationship oder ont:appliesTo) und welches Merkmal ihn benennt (ont:folderNameFeature, E35). Ein SKOS-Konzept."@de .
 
 ont:TermKind
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -467,10 +467,28 @@ ont:appliesTo
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "applies to"@en , "gilt für"@de ;
     rdfs:comment
-        "Item kind to which the term kind or relationship kind attaches (vehicle inspection, car insurance on a vehicle). Applies along skos:broader downwards: to the item kind and its narrower kinds. A relationship kind with its own folder states either this or ont:folderArea (E15). A policy over several items lies at the item it is about; if there is no such item, state the area instead (like liability insurance)."@en ,
-        "Gegenstandsart, an der die Terminart oder Verhältnisart hängt (Hauptuntersuchung, Kfz-Versicherung am Fahrzeug). Gilt entlang skos:broader abwärts: für die Gegenstandsart und ihre engeren Arten. Eine Verhältnisart mit eigenem Ordner nennt entweder diese Eigenschaft oder ont:folderArea (E15). Eine Police über mehrere Gegenstände liegt bei dem Gegenstand, um den es ihr geht; gibt es keinen, steht stattdessen der Bereich (wie bei der Haftpflicht)."@de ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RelationshipKind ) ] ;
+        "Item kind to which the term kind, relationship kind or proceeding kind attaches (vehicle inspection, car insurance on a vehicle, vehicle incident). Applies along skos:broader downwards: to the item kind and its narrower kinds. A relationship kind with its own folder states either this or ont:folderArea (E15). A policy over several items lies at the item it is about; if there is no such item, state the area instead (like liability insurance)."@en ,
+        "Gegenstandsart, an der die Terminart, Verhältnisart oder Vorgangsart hängt (Hauptuntersuchung, Kfz-Versicherung am Fahrzeug, Fahrzeugvorfall). Gilt entlang skos:broader abwärts: für die Gegenstandsart und ihre engeren Arten. Eine Verhältnisart mit eigenem Ordner nennt entweder diese Eigenschaft oder ont:folderArea (E15). Eine Police über mehrere Gegenstände liegt bei dem Gegenstand, um den es ihr geht; gibt es keinen, steht stattdessen der Bereich (wie bei der Haftpflicht)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:TermKind ont:RelationshipKind ont:ProceedingKind ) ] ;
     rdfs:range ont:ItemKind .
+
+ont:appliesToRelationship
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "applies to relationship"@en , "gilt für Verhältnisart"@de ;
+    rdfs:comment
+        "Relationship kind below which a proceeding kind or term kind lies (service charge statement below tenancy, income tax return below income tax). Several values are allowed; each target has its own folder. Applies along skos:broader downwards. Which concrete relationship a proceeding hangs on is instance data and not yet modelled (E35)."@en ,
+        "Verhältnisart, unter der eine Vorgangsart oder Terminart liegt (Nebenkostenabrechnung unter Mietverhältnis, Einkommensteuererklärung unter Einkommensteuer). Mehrere Werte sind erlaubt; jedes Ziel hat einen eigenen Ordner. Gilt entlang skos:broader abwärts. Welches konkrete Verhältnis ein Vorgang trägt, ist Instanzdatum und noch nicht modelliert (E35)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ProceedingKind ont:TermKind ) ] ;
+    rdfs:range ont:RelationshipKind .
+
+ont:module
+    a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
+    rdfs:label "module"@en , "Modul"@de ;
+    rdfs:comment
+        "Module of the taxonomy that first needs this kind: private household, business core or sole activity extension; concept of the module vocabulary. Exactly one per kind; a later module that also uses it does not change it (E35)."@en ,
+        "Modul der Taxonomie, das diese Art als erstes braucht: Privathaushalt, Geschäft-Kern oder Erweiterung Einzeltätigkeit; Konzept aus dem Vokabular Modul. Genau eines je Art; ein späteres Modul, das sie ebenfalls nutzt, ändert es nicht (E35)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ont:ProceedingKind ont:TermKind ) ] ;
+    rdfs:range skos:Concept .
 
 ont:startEvent
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
@@ -494,9 +512,9 @@ ont:folderNameFeature
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "naming feature"@en , "benennendes Merkmal"@de ;
     rdfs:comment
-        "Which feature of the record names the folder (make and model for a vehicle). If it is missing there is no substitute name (E23)."@en ,
-        "Welches Merkmal aus dem Beleg den Ordner benennt (beim Fahrzeug Marke und Modell). Fehlt es, gibt es keinen Ersatznamen (E23)."@de ;
-    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ) ] ;
+        "Which feature of the record names the folder (make and model for a vehicle, accounting year for a service charge statement). If it is missing there is no substitute name (E23)."@en ,
+        "Welches Merkmal aus dem Beleg den Ordner benennt (beim Fahrzeug Marke und Modell, bei der Nebenkostenabrechnung das Abrechnungsjahr). Fehlt es, gibt es keinen Ersatznamen (E23)."@de ;
+    rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ont:ProceedingKind ) ] ;
     rdfs:range rdf:langString .
 
 ont:duration

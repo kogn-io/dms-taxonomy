@@ -4,6 +4,7 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix rec:     <https://w3id.org/kognio/records/> .
 @prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix mod:     <https://w3id.org/kognio/records/module/> .
 @prefix prv:     <https://w3id.org/kognio/records/private/> .
 @prefix biz:     <https://w3id.org/kognio/records/business/> .
 @prefix ik:      <https://w3id.org/kognio/records/item-kind/> .
@@ -29,6 +30,7 @@ rec:item-kind
 
 ik:identity-document
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Identity document"@en , "Ausweisdokument"@de ;
     skos:definition
         "An official document that proves the identity of a person."@en ,
@@ -41,6 +43,7 @@ ik:identity-document
 
 ik:property
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Real estate"@en , "Immobilie"@de ;
     skos:definition
         "A flat, house, plot of land or set of rooms that a legal entity owns, rents or uses."@en ,
@@ -54,6 +57,7 @@ ik:property
 
 ik:vehicle
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Vehicle"@en , "Fahrzeug"@de ;
     skos:definition "A motor vehicle."@en , "Ein Kraftfahrzeug."@de ;
     skos:scopeNote
@@ -65,6 +69,7 @@ ik:vehicle
 
 ik:appliance
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Appliance"@en , "Gerät"@de ;
     skos:definition
         "A durable good for everyday use without a folder of its own."@en ,
@@ -77,6 +82,7 @@ ik:appliance
 
 ik:valuable
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Valuable"@en , "Wertgegenstand"@de ;
     skos:definition
         "A tangible asset of lasting value, often held as an investment."@en ,
@@ -90,6 +96,7 @@ ik:valuable
 
 ik:pet
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Pet"@en , "Haustier"@de ;
     skos:definition "An animal kept in the household."@en , "Ein Tier, das im Haushalt gehalten wird."@de ;
     skos:scopeNote
@@ -101,6 +108,7 @@ ik:pet
 
 ik:business-machine
     a skos:Concept , ont:ItemKind ; skos:inScheme rec:item-kind ; skos:topConceptOf rec:item-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "Business machine"@en , "Betriebsmaschine"@de ;
     skos:definition
         "A machine or installation built for commercial use, whoever uses it and for what."@en ,

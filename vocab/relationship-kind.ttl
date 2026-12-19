@@ -4,6 +4,7 @@
 @prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
 @prefix rec:     <https://w3id.org/kognio/records/> .
 @prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix mod:     <https://w3id.org/kognio/records/module/> .
 @prefix prv:     <https://w3id.org/kognio/records/private/> .
 @prefix biz:     <https://w3id.org/kognio/records/business/> .
 @prefix ik:      <https://w3id.org/kognio/records/item-kind/> .
@@ -16,7 +17,7 @@
 # Bereich (ont:folderArea), eine ohne eigenen Ordner legt ihre Belege dort direkt ab (E23).
 # Eine Versicherung liegt bei dem Ding, das sie absichert (E21). Die Abschnitte folgen den Bereichen;
 # die Arten der Einzeltätigkeit (Geschäft-Kern und Erweiterung Einzeltätigkeit, E34) stehen am Ende;
-# welche Art zu welchem Modul gehört, ist noch nicht maschinenlesbar.
+# zu welchem Modul eine Art gehört, sagt sie selbst (ont:module, E35).
 # Stand: Entwurf für den Feldversuch.
 
 rec:relationship-kind
@@ -47,7 +48,7 @@ rec:relationship-kind
         rk:mobile-contract , rk:internet-contract , rk:media-subscription ,
         rk:device-insurance , rk:pet-insurance ,
         rk:membership , rk:leisure-contract ,
-        rk:self-employment , rk:chamber-membership , rk:artists-social-insurance ,
+        rk:self-employment , rk:chamber-membership , rk:artists-social-insurance , rk:artists-social-levy ,
         rk:occupational-accident-insurance , rk:client-relationship , rk:supply-relationship ,
         rk:commercial-tenancy , rk:business-contents-insurance , rk:professional-liability , rk:vat ,
         rk:trade-tax .
@@ -57,6 +58,7 @@ rec:relationship-kind
 
 rk:childcare
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Childcare"@en , "Kinderbetreuung"@de ;
     skos:definition "A contract for the care of a child by a day-care centre or childminder."@en ,
         "Ein Vertrag über die Betreuung eines Kindes in einer Kita oder Tagespflege."@de ;
@@ -67,6 +69,7 @@ rk:childcare
 
 rk:child-benefit
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Child benefit"@en , "Kindergeld"@de ;
     skos:definition "The entitlement to child benefit for a child, granted by notice."@en ,
         "Der Anspruch auf Kindergeld für ein Kind, festgesetzt durch Bescheid."@de ;
@@ -77,6 +80,7 @@ rk:child-benefit
 
 rk:parental-allowance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Parental allowance"@en , "Elterngeld"@de ;
     skos:definition "The entitlement to parental allowance after the birth of a child, granted by notice."@en ,
         "Der Anspruch auf Elterngeld nach der Geburt eines Kindes, festgesetzt durch Bescheid."@de ;
@@ -87,6 +91,7 @@ rk:parental-allowance
 
 rk:maintenance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Maintenance"@en , "Unterhalt"@de ;
     skos:definition "The statutory obligation to pay maintenance to a child or (former) partner."@en ,
         "Die gesetzliche Pflicht, einem Kind oder (früheren) Partner Unterhalt zu zahlen."@de ;
@@ -97,6 +102,7 @@ rk:maintenance
 
 rk:partnership-agreement
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Marital or partnership agreement"@en , "Ehe- oder Partnerschaftsvertrag"@de ;
     skos:definition "A contract that governs property and maintenance between partners."@en ,
         "Ein Vertrag, der Vermögen und Unterhalt zwischen Partnern regelt."@de ;
@@ -110,6 +116,7 @@ rk:partnership-agreement
 
 rk:tenancy
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Tenancy"@en , "Mietverhältnis"@de ;
     skos:definition "A residential lease of real estate, as tenant or as landlord."@en ,
         "Ein Mietvertrag über Wohnraum, als Mieter oder als Vermieter."@de ;
@@ -120,6 +127,7 @@ rk:tenancy
 
 rk:land-charge
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Land charge"@en , "Grundschuld"@de ;
     skos:definition "A land charge registered on real estate as security."@en ,
         "Eine als Sicherheit im Grundbuch eingetragene Grundschuld."@de ;
@@ -129,6 +137,7 @@ rk:land-charge
 
 rk:building-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Buildings insurance"@en , "Wohngebäudeversicherung"@de ;
     skos:definition "Insurance of a building against fire, storm and water damage."@en ,
         "Versicherung eines Gebäudes gegen Feuer-, Sturm- und Wasserschäden."@de ;
@@ -139,6 +148,7 @@ rk:building-insurance
 
 rk:contents-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Household contents insurance"@en , "Hausratversicherung"@de ;
     skos:definition "Insurance of the household contents of a home."@en ,
         "Versicherung des Hausrats einer Wohnung."@de ;
@@ -149,6 +159,7 @@ rk:contents-insurance
 
 rk:utility-contract
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Utility contract"@en , "Versorgungsvertrag"@de ;
     skos:definition "A contract for the supply of electricity, gas, water or district heating to real estate."@en ,
         "Ein Vertrag über die Lieferung von Strom, Gas, Wasser oder Fernwärme an eine Immobilie."@de ;
@@ -159,6 +170,7 @@ rk:utility-contract
 
 rk:construction-work
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Construction work contract"@en , "Bauleistung"@de ;
     skos:definition "A contract for construction work on a building."@en ,
         "Ein Werkvertrag über Bauwerksleistungen an einem Gebäude."@de ;
@@ -170,6 +182,7 @@ rk:construction-work
 
 rk:property-tax
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Property tax"@en , "Grundsteuer"@de ;
     skos:definition "The property tax on real estate, set by notice."@en ,
         "Die Grundsteuer auf eine Immobilie, festgesetzt durch Bescheid."@de ;
@@ -182,6 +195,7 @@ rk:property-tax
 
 rk:employment
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Employment"@en , "Arbeitsverhältnis"@de ;
     skos:definition "An employment contract, including apprenticeship and marginal employment."@en ,
         "Ein Arbeitsvertrag, auch Ausbildung und Minijob."@de ;
@@ -192,6 +206,7 @@ rk:employment
 
 rk:income-support
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Income replacement benefit"@en , "Lohnersatzleistung"@de ;
     skos:definition "The entitlement to a benefit that replaces earned income, granted by notice."@en ,
         "Der Anspruch auf eine Leistung, die Erwerbseinkommen ersetzt, festgesetzt durch Bescheid."@de ;
@@ -205,6 +220,7 @@ rk:income-support
 
 rk:account
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Bank account"@en , "Konto"@de ;
     skos:definition "A current, overnight or savings account with a bank."@en ,
         "Ein Giro-, Tagesgeld- oder Sparkonto bei einer Bank."@de ;
@@ -215,6 +231,7 @@ rk:account
 
 rk:credit-card
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Credit card"@en , "Kreditkarte"@de ;
     skos:definition "A credit card contract with a bank."@en , "Ein Kreditkartenvertrag mit einer Bank."@de ;
     skos:scopeNote "E.g. card agreement, monthly statements."@en , "Z. B. Kartenvertrag, Monatsabrechnungen."@de ;
@@ -223,6 +240,7 @@ rk:credit-card
 
 rk:securities-account
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Securities account"@en , "Depot"@de ;
     skos:definition "A securities account with a bank or broker."@en , "Ein Wertpapierdepot bei einer Bank oder einem Broker."@de ;
     skos:scopeNote "E.g. account opening, annual tax certificate, contract notes. Also gold as a security (ETC, certificate, E24)."@en ,
@@ -232,6 +250,7 @@ rk:securities-account
 
 rk:loan
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Loan"@en , "Darlehen"@de ;
     skos:definition "A loan contract, as borrower or lender."@en , "Ein Darlehensvertrag, als Darlehensnehmer oder -geber."@de ;
     skos:scopeNote "E.g. loan agreement, repayment schedule, special repayment. Mortgage and car loans lie here, not at the thing they finance (E15)."@en ,
@@ -241,6 +260,7 @@ rk:loan
 
 rk:building-savings
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Building savings contract"@en , "Bausparvertrag"@de ;
     skos:definition "A building savings contract with a building society."@en , "Ein Bausparvertrag mit einer Bausparkasse."@de ;
     skos:scopeNote "E.g. contract, annual account statement, allocation."@en , "Z. B. Vertrag, Jahreskontoauszug, Zuteilung."@de ;
@@ -252,6 +272,7 @@ rk:building-savings
 
 rk:liability-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Personal liability insurance"@en , "Privathaftpflichtversicherung"@de ;
     skos:definition "Insurance against claims for damage caused to others in private life."@en ,
         "Versicherung gegen Ansprüche aus Schäden, die man im Privatleben anderen zufügt."@de ;
@@ -262,6 +283,7 @@ rk:liability-insurance
 
 rk:legal-protection-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Legal expenses insurance"@en , "Rechtsschutzversicherung"@de ;
     skos:definition "Insurance of the costs of legal disputes."@en , "Versicherung der Kosten von Rechtsstreitigkeiten."@de ;
     skos:scopeNote "E.g. policy, confirmation of cover."@en , "Z. B. Police, Deckungszusage."@de ;
@@ -270,6 +292,7 @@ rk:legal-protection-insurance
 
 rk:accident-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Private accident insurance"@en , "Unfallversicherung"@de ;
     skos:definition "Private insurance against the consequences of accidents."@en ,
         "Private Versicherung gegen die Folgen von Unfällen."@de ;
@@ -280,6 +303,7 @@ rk:accident-insurance
 
 rk:term-life-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Term life insurance"@en , "Risikolebensversicherung"@de ;
     skos:definition "Insurance that pays a sum on death within the term."@en ,
         "Versicherung, die bei Tod während der Laufzeit eine Summe zahlt."@de ;
@@ -290,6 +314,7 @@ rk:term-life-insurance
 
 rk:disability-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Occupational disability insurance"@en , "Berufsunfähigkeitsversicherung"@de ;
     skos:definition "Insurance that pays a pension if one can no longer work in one's occupation."@en ,
         "Versicherung, die eine Rente zahlt, wenn man den Beruf nicht mehr ausüben kann."@de ;
@@ -302,6 +327,7 @@ rk:disability-insurance
 
 rk:statutory-health-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Statutory health insurance"@en , "Gesetzliche Krankenversicherung"@de ;
     skos:definition "Membership in a statutory health insurance fund, including long-term care insurance."@en ,
         "Die Mitgliedschaft in einer gesetzlichen Krankenkasse, samt Pflegeversicherung."@de ;
@@ -312,6 +338,7 @@ rk:statutory-health-insurance
 
 rk:private-health-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Private health insurance"@en , "Private Krankenversicherung"@de ;
     skos:definition "Full private health insurance instead of statutory insurance."@en ,
         "Eine private Krankenvollversicherung anstelle der gesetzlichen."@de ;
@@ -322,6 +349,7 @@ rk:private-health-insurance
 
 rk:supplementary-health-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Supplementary health insurance"@en , "Krankenzusatzversicherung"@de ;
     skos:definition "Private insurance that adds to statutory health insurance."@en ,
         "Eine private Versicherung, die die gesetzliche Krankenversicherung ergänzt."@de ;
@@ -332,6 +360,7 @@ rk:supplementary-health-insurance
 
 rk:treatment
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Treatment relationship"@en , "Behandlungsverhältnis"@de ;
     skos:definition "The treatment contract with a practice or clinic."@en ,
         "Der Behandlungsvertrag mit einer Praxis oder Klinik."@de ;
@@ -342,6 +371,7 @@ rk:treatment
 
 rk:care-disability-status
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Care level or severe disability"@en , "Pflegegrad oder Schwerbehinderung"@de ;
     skos:definition "An official finding of a care level or a degree of disability."@en ,
         "Eine amtliche Feststellung eines Pflegegrads oder eines Grads der Behinderung."@de ;
@@ -354,6 +384,7 @@ rk:care-disability-status
 
 rk:statutory-pension
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Statutory pension insurance"@en , "Gesetzliche Rentenversicherung"@de ;
     skos:definition "Insurance with a statutory pension fund."@en , "Die Versicherung bei einem Träger der gesetzlichen Rentenversicherung."@de ;
     skos:scopeNote "E.g. pension information, insurance record, pension notice; suggested for permanent retention (E6)."@en ,
@@ -364,6 +395,7 @@ rk:statutory-pension
 
 rk:private-pension
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Private pension"@en , "Private Altersvorsorge"@de ;
     skos:definition "A private contract for retirement provision."@en , "Ein privater Vertrag zur Altersvorsorge."@de ;
     skos:scopeNote "E.g. Riester, Rürup, private pension insurance: contract, annual notice, certificate under § 92 EStG."@en ,
@@ -373,6 +405,7 @@ rk:private-pension
 
 rk:occupational-pension
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Occupational pension"@en , "Betriebliche Altersversorgung"@de ;
     skos:definition "A pension promised or funded through an employer."@en ,
         "Eine Altersversorgung, die über einen Arbeitgeber zugesagt oder finanziert wird."@de ;
@@ -383,6 +416,7 @@ rk:occupational-pension
 
 rk:advance-directive
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Advance directive"@en , "Vorsorgeverfügung"@de ;
     skos:definition "A disposition for incapacity or death."@en , "Eine Verfügung für Handlungsunfähigkeit oder Tod."@de ;
     skos:scopeNote "E.g. lasting power of attorney, living will, will. No folder of its own; the records lie directly in Retirement Provision & Estate and are suggested for permanent retention."@en ,
@@ -395,6 +429,7 @@ rk:advance-directive
 
 rk:income-tax
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Income tax"@en , "Einkommensteuer"@de ;
     skos:definition "The income tax liability of a person, also for income from self-employment."@en ,
         "Die Einkommensteuerpflicht einer Person, auch für Einkünfte aus selbstständiger Tätigkeit."@de ;
@@ -408,6 +443,7 @@ rk:income-tax
 
 rk:schooling
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Schooling"@en , "Schulverhältnis"@de ;
     skos:definition "Attendance of a school."@en , "Der Besuch einer Schule."@de ;
     skos:scopeNote "E.g. registration, school reports, school certificate. Reports are kept permanently via their document type."@en ,
@@ -417,6 +453,7 @@ rk:schooling
 
 rk:studies
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Studies"@en , "Studium"@de ;
     skos:definition "Enrolment at a university."@en , "Die Einschreibung an einer Hochschule."@de ;
     skos:scopeNote "E.g. enrolment, certificate of enrolment, degree certificate."@en ,
@@ -426,6 +463,7 @@ rk:studies
 
 rk:student-aid
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Student aid (BAföG)"@en , "BAföG"@de ;
     skos:definition "The entitlement to education grants under BAföG, granted by notice."@en ,
         "Der Anspruch auf Ausbildungsförderung nach dem BAföG, festgesetzt durch Bescheid."@de ;
@@ -439,6 +477,7 @@ rk:student-aid
 
 rk:car-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Car insurance"@en , "Kfz-Versicherung"@de ;
     skos:definition "Insurance of a motor vehicle."@en , "Versicherung eines Kraftfahrzeugs."@de ;
     skos:scopeNote "E.g. policy, premium invoice, letter from a broker (the insurer stays the counterparty, E27)."@en ,
@@ -448,6 +487,7 @@ rk:car-insurance
 
 rk:vehicle-tax
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Vehicle tax"@en , "Kfz-Steuer"@de ;
     skos:definition "The tax on holding a registered vehicle."@en , "Die Steuer auf das Halten eines zugelassenen Fahrzeugs."@de ;
     skos:scopeNote "E.g. vehicle tax notice, direct debit mandate."@en , "Z. B. Kfz-Steuerbescheid, SEPA-Lastschriftmandat."@de ;
@@ -456,6 +496,7 @@ rk:vehicle-tax
 
 rk:vehicle-lease
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Vehicle lease"@en , "Fahrzeugleasing"@de ;
     skos:definition "A leasing contract for a vehicle."@en , "Ein Leasingvertrag über ein Fahrzeug."@de ;
     skos:scopeNote "E.g. leasing contract, handover and return protocol. The leased vehicle lies under Mobility like a bought one (E24)."@en ,
@@ -465,6 +506,7 @@ rk:vehicle-lease
 
 rk:transit-subscription
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Public transport subscription"@en , "Fahrkarten-Abo"@de ;
     skos:definition "A subscription for public transport."@en , "Ein Abonnement für den öffentlichen Verkehr."@de ;
     skos:scopeNote "E.g. Deutschlandticket, BahnCard, job ticket: subscription contract, cancellation. Single tickets and travel bookings go into the receipt stack."@en ,
@@ -477,6 +519,7 @@ rk:transit-subscription
 
 rk:mobile-contract
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Mobile phone contract"@en , "Mobilfunkvertrag"@de ;
     skos:definition "A contract for mobile telephony and data."@en , "Ein Vertrag über Mobilfunk und mobile Daten."@de ;
     skos:scopeNote "E.g. contract, invoices, number porting. Not: insurance of the phone (Device insurance)."@en ,
@@ -486,6 +529,7 @@ rk:mobile-contract
 
 rk:internet-contract
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Internet and landline contract"@en , "Internet- und Festnetzvertrag"@de ;
     skos:definition "A contract for internet access and landline telephony."@en ,
         "Ein Vertrag über Internetzugang und Festnetztelefonie."@de ;
@@ -495,6 +539,7 @@ rk:internet-contract
 
 rk:media-subscription
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Media subscription"@en , "Medienabo"@de ;
     skos:definition "A subscription for streaming, newspapers, software or online services."@en ,
         "Ein Abonnement für Streaming, Zeitungen, Software oder Online-Dienste."@de ;
@@ -507,6 +552,7 @@ rk:media-subscription
 
 rk:device-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Device insurance"@en , "Geräteversicherung"@de ;
     skos:definition "Insurance of an appliance against damage and theft."@en ,
         "Versicherung eines Geräts gegen Beschädigung und Diebstahl."@de ;
@@ -517,6 +563,7 @@ rk:device-insurance
 
 rk:pet-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Pet insurance"@en , "Tierversicherung"@de ;
     skos:definition "Insurance for a pet or for liability as its keeper."@en ,
         "Versicherung für ein Haustier oder für die Haftung als Halter."@de ;
@@ -530,6 +577,7 @@ rk:pet-insurance
 
 rk:membership
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Membership"@en , "Mitgliedschaft"@de ;
     skos:definition "Membership in an association, union, church or club."@en ,
         "Die Mitgliedschaft in einem Verein, einer Gewerkschaft, Kirche oder einem Club."@de ;
@@ -540,6 +588,7 @@ rk:membership
 
 rk:leisure-contract
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:private ;
     skos:prefLabel "Fitness and leisure contract"@en , "Fitness- und Hobbyvertrag"@de ;
     skos:definition "A contract with a provider of leisure activities."@en ,
         "Ein Vertrag mit einem Anbieter von Freizeitangeboten."@de ;
@@ -553,6 +602,7 @@ rk:leisure-contract
 
 rk:self-employment
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:sole-activity ;
     skos:prefLabel "Self-employment"@en , "Selbstständige Tätigkeit"@de ;
     skos:definition "The registration of a trade or freelance activity of a natural person with the authorities."@en ,
         "Die Anmeldung eines Gewerbes oder einer freiberuflichen Tätigkeit einer natürlichen Person bei den Behörden."@de ;
@@ -563,6 +613,7 @@ rk:self-employment
 
 rk:chamber-membership
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "Chamber or professional association"@en , "Kammer oder Berufsverband"@de ;
     skos:definition "Membership of a business in a chamber or professional association, compulsory or voluntary."@en ,
         "Die Mitgliedschaft einer Geschäftstätigkeit in einer Kammer oder einem Berufsverband, Pflicht oder freiwillig."@de ;
@@ -573,16 +624,29 @@ rk:chamber-membership
 
 rk:artists-social-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
-    skos:prefLabel "Artists' social insurance"@en , "Künstlersozialkasse"@de ;
-    skos:definition "Compulsory insurance of self-employed artists and publicists through the Künstlersozialkasse, or the levy a business pays to it as a user of artistic work."@en ,
-        "Die Pflichtversicherung selbstständiger Künstler und Publizisten über die Künstlersozialkasse oder die Abgabe, die ein Betrieb als Verwerter künstlerischer Leistungen an sie zahlt."@de ;
-    skos:scopeNote "E.g. notice of insurance obligation, contribution notice, annual income estimate. Also the levy a business pays as a user of artistic work."@en ,
-        "Z. B. Feststellungsbescheid, Beitragsbescheid, jährliche Einkommensmeldung. Auch die Abgabe, die ein Betrieb als Verwerter zahlt."@de ;
+    ont:module mod:sole-activity ;
+    skos:prefLabel "Artists' social insurance"@en , "Künstlersozialversicherung"@de ;
+    skos:definition "The compulsory insurance of a self-employed artist or publicist through the Künstlersozialkasse."@en ,
+        "Die Pflichtversicherung eines selbstständigen Künstlers oder Publizisten über die Künstlersozialkasse."@de ;
+    skos:scopeNote "E.g. notice of insurance obligation, contribution notice, annual income estimate (due 1 December). Not: the levy a business pays as a user of artistic work (Artists' social levy)."@en ,
+        "Z. B. Feststellungsbescheid, Beitragsbescheid, jährliche Einkommensmeldung (zum 1. Dezember). Nicht: die Abgabe, die ein Betrieb als Verwerter künstlerischer Leistungen zahlt (Künstlersozialabgabe)."@de ;
+    ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
+    ont:folderNameFeature "Träger"@de , "institution"@en .
+
+rk:artists-social-levy
+    a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:business-core ;
+    skos:prefLabel "Artists' social levy"@en , "Künstlersozialabgabe"@de ;
+    skos:definition "The levy that a business pays to the Künstlersozialkasse for fees to self-employed artists and publicists."@en ,
+        "Die Abgabe, die ein Betrieb an die Künstlersozialkasse für Honorare an selbstständige Künstler und Publizisten zahlt."@de ;
+    skos:scopeNote "E.g. registration as a user, annual report of the fees (due 31 March), levy notice. Affects any business that commissions artistic work, also a later company. Not: the insurance of the artist (Artists' social insurance)."@en ,
+        "Z. B. Anmeldung als Verwerter, jährliche Meldung der Honorare (zum 31. März), Abgabebescheid. Trifft jede Geschäftstätigkeit, die künstlerische Leistungen beauftragt, auch eine spätere Gesellschaft. Nicht: die Versicherung des Künstlers (Künstlersozialversicherung)."@de ;
     ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
     ont:folderNameFeature "Träger"@de , "institution"@en .
 
 rk:occupational-accident-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "Statutory accident insurance (Berufsgenossenschaft)"@en , "Berufsgenossenschaft"@de ;
     skos:definition "Membership of a business in the statutory accident insurance institution of its sector."@en ,
         "Die Mitgliedschaft einer Geschäftstätigkeit bei der Berufsgenossenschaft ihrer Branche."@de ;
@@ -593,6 +657,7 @@ rk:occupational-accident-insurance
 
 rk:client-relationship
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "Client relationship"@en , "Kundenbeziehung"@de ;
     skos:definition "A lasting business relationship with a customer."@en ,
         "Eine laufende Geschäftsbeziehung zu einem Kunden."@de ;
@@ -603,6 +668,7 @@ rk:client-relationship
 
 rk:supply-relationship
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "Supply relationship"@en , "Lieferverhältnis"@de ;
     skos:definition "A lasting relationship with a supplier of material or outsourced work for the business."@en ,
         "Ein laufendes Verhältnis zu einem Lieferanten von Material oder Fremdleistungen für den Betrieb."@de ;
@@ -613,6 +679,7 @@ rk:supply-relationship
 
 rk:commercial-tenancy
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "Commercial tenancy"@en , "Gewerbemietverhältnis"@de ;
     skos:definition "A lease of rooms for a business, as tenant or as landlord."@en ,
         "Ein Mietvertrag über Räume für eine Geschäftstätigkeit, als Mieter oder als Vermieter."@de ;
@@ -623,6 +690,7 @@ rk:commercial-tenancy
 
 rk:business-contents-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "Business contents insurance"@en , "Inhaltsversicherung"@de ;
     skos:definition "Insurance of the equipment and stock in business premises."@en ,
         "Versicherung von Einrichtung und Waren in Geschäftsräumen."@de ;
@@ -633,6 +701,7 @@ rk:business-contents-insurance
 
 rk:professional-liability
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "Professional and business liability insurance"@en , "Berufs- und Betriebshaftpflichtversicherung"@de ;
     skos:definition "Insurance against claims for damage caused in the course of a business."@en ,
         "Versicherung gegen Ansprüche aus Schäden, die bei einer Geschäftstätigkeit entstehen."@de ;
@@ -643,6 +712,7 @@ rk:professional-liability
 
 rk:vat
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "VAT"@en , "Umsatzsteuer"@de ;
     skos:definition "The VAT liability of a business."@en , "Die Umsatzsteuerpflicht einer Geschäftstätigkeit."@de ;
     skos:scopeNote "E.g. advance VAT returns, permanent extension, annual return, small business status. Annual assessments are proceedings below it (E16)."@en ,
@@ -652,6 +722,7 @@ rk:vat
 
 rk:trade-tax
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
+    ont:module mod:business-core ;
     skos:prefLabel "Trade tax"@en , "Gewerbesteuer"@de ;
     skos:definition "The trade tax liability of a trade towards a municipality."@en ,
         "Die Gewerbesteuerpflicht eines Gewerbes gegenüber einer Gemeinde."@de ;

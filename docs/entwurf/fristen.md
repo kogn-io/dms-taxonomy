@@ -36,7 +36,7 @@ Dokumenttypen aus `vocab/doctype.ttl` (15 Konzepte). Schreibweise nach E25: **Da
 | Entgeltunterlagen, Beitragsabrechnungen/-nachweise (Arbeitgeber) | bis Ablauf des Kalenderjahres, das auf die letzte Betriebsprüfung folgt | letzte Prüfung nach § 28p SGB IV; Privathaushalte als Arbeitgeber nach Satz 2 ausgenommen | § 28f Abs. 1 SGB IV |
 | Zuwendungsbestätigung (Spendenquittung) beim Spender | 1 Jahr | Bekanntgabe der Steuerfestsetzung | § 50 Abs. 8 Satz 2 EStDV |
 
-**Ablaufhemmung** (§ 147 Abs. 3 Satz 5 AO): Die Frist läuft nicht ab, „soweit und solange die Unterlagen für Steuern von Bedeutung sind, für welche die Festsetzungsfrist noch nicht abgelaufen ist“; § 169 Abs. 2 Satz 2 AO gilt nicht. Festsetzungsfrist nach § 169 Abs. 2 AO: 4 Jahre (Regel), 5 Jahre (leichtfertige Verkürzung), 10 Jahre (Hinterziehung). Beginn nach § 170 Abs. 1 AO mit Ablauf des Jahres, in dem die Steuer entstanden ist; ist eine Erklärung oder Anmeldung einzureichen, erst mit Ablauf des Jahres der Einreichung, **spätestens mit Ablauf des dritten Kalenderjahres** nach der Entstehung (Anlaufhemmung, § 170 Abs. 2 Nr. 1 AO). Beispiel: Einkommensteuer 2026 entsteht am 31.12.2026, die Frist beginnt spätestens am 31.12.2029 und endet in der Regel spätestens am 31.12.2033. Bei Erbschaft und Schenkung beginnt sie erst, wenn der Erwerber vom Erwerb erfährt bzw. das Finanzamt von der Schenkung (§ 170 Abs. 5 AO). § 171 AO hemmt den Ablauf, u. a. bei Antrag, Einspruch oder Klage, Außenprüfung, vorläufiger Festsetzung, Grundlagenbescheid. Folge für das Modell (E29): Das Ende ist das spätere von Fristende und Ende der Festsetzungsfrist; die Festsetzungsfrist ist eine Bindung nach E6, keine eigene Kategorie und kein Startereignis.
+**Ablaufhemmung** (§ 147 Abs. 3 Satz 5 AO): Die Frist läuft nicht ab, „soweit und solange die Unterlagen für Steuern von Bedeutung sind, für welche die Festsetzungsfrist noch nicht abgelaufen ist“; § 169 Abs. 2 Satz 2 AO gilt nicht. Festsetzungsfrist nach § 169 Abs. 2 AO: 4 Jahre (Regel), 5 Jahre (leichtfertige Verkürzung), 10 Jahre (Hinterziehung). Beginn nach § 170 Abs. 1 AO mit Ablauf des Jahres, in dem die Steuer entstanden ist; ist eine Erklärung oder Anmeldung einzureichen, erst mit Ablauf des Jahres der Einreichung, **spätestens mit Ablauf des dritten Kalenderjahres** nach der Entstehung (Anlaufhemmung, § 170 Abs. 2 Nr. 1 AO). Beispiel: Einkommensteuer 2026 entsteht am 31.12.2026, die Frist beginnt spätestens am 31.12.2029 und endet in der Regel spätestens am 31.12.2033. Bei Erbschaft beginnt sie erst mit Ablauf des Jahres, in dem der Erwerber vom Erwerb erfährt, bei Schenkung erst mit Ablauf des Jahres, in dem der Schenker stirbt oder das Finanzamt von der Schenkung erfährt (§ 170 Abs. 5 AO). § 171 AO hemmt den Ablauf, u. a. bei Antrag, Einspruch oder Klage, Außenprüfung, vorläufiger Festsetzung, Grundlagenbescheid. Folge für das Modell (E29): Das Ende ist das spätere von Fristende und Ende der Festsetzungsfrist; die Festsetzungsfrist ist eine Bindung nach E6, keine eigene Kategorie und kein Startereignis.
 
 **Weitere Primärbefunde:**
 - Kürzere Fristen nach außersteuerlichen Gesetzen ändern § 147 AO nicht (Abs. 3 Satz 2). Außersteuerliche Fristen sind für uns nicht gefragt.
@@ -202,7 +202,7 @@ Quellen: Sekundärliteratur/Praxis, nicht gesetzlich. Daher ausdrücklich als Em
 | Kaufbelege Wertgegenstände | bis Verkauf/Haltefrist § 23 EStG + Festsetzung | Haltefrist ist keine Aufbewahrungsfrist (E22, Issue #5) |
 | Nebenkostenabrechnung (Mieter) | 3 Jahre | Verjährung, Belegeinsicht |
 
-Für Lohnabrechnungen, Versicherungsverlauf und Rentenbescheid gibt es keine gesetzliche Pflicht der Versicherten (§ 28f SGB IV betrifft nur Arbeitgeber); `rc:permanent` nennt sie als Empfehlung.
+Für Lohnabrechnungen, Versicherungsverlauf und Rentenbescheid gibt es keine gesetzliche Pflicht der Versicherten (§ 28f SGB IV betrifft nur Arbeitgeber), außer bei hohen Überschusseinkünften (§ 147a AO); `rc:permanent` nennt sie als Empfehlung.
 
 ## 5. Wo die handelsrechtlichen Kategorien nicht passen
 
@@ -261,5 +261,5 @@ Nicht aufgenommen:
 - § 147a Abs. 2 AO (Beherrschung einer Drittstaat-Gesellschaft): für den Zielkreis selten.
 - Haltefrist nach § 23 EStG: keine Aufbewahrungsfrist, sondern ein Stichtag (E26).
 - Regelmäßige Verjährung (§§ 195, 199 BGB): Ende eines Anspruchs, keine Aufbewahrungspflicht; nur als Begründung von Empfehlungen (Abschnitt 4).
-- Rentenversicherung, Lohnabrechnungen der Arbeitnehmer, Kfz: keine gesetzliche Pflicht, nur Empfehlung (Abschnitt 4).
+- Rentenversicherung, Lohnabrechnungen der Arbeitnehmer (außer bei hohen Überschusseinkünften, § 147a AO), Kfz: keine gesetzliche Pflicht, nur Empfehlung (Abschnitt 4).
 - Arbeitgeberpflichten (Lohnkonto § 41 EStG, Entgeltunterlagen § 28f SGB IV), Gesellschaften und Bilanzierende nach HGB, Institute: #15.

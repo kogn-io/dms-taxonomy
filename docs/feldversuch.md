@@ -1,0 +1,362 @@
+# Feldversuch: Unterlagen mit einem Agenten einordnen
+
+Dieser Prompt lässt einen LLM-Agenten echte Unterlagen (PDF, Scan, E-Mail mit Anhängen) gegen die
+Vokabulare einordnen (Stand `0.1.0`) und dabei das Feedback-Protokoll aus
+[`docs/feedback.md`](feedback.md) schreiben. Der Prompt ist allgemein und steht im öffentlichen
+Repository; **Lauf, Unterlagen und Protokolle bleiben privat beim Anwender.**
+
+## Vorbereitung (für den Menschen)
+
+1. **Vokabulare bereitlegen:** das Repository im Stand des Tags `v0.1.0` klonen
+   (`git clone --branch v0.1.0 https://github.com/kogn-io/records.git`). Der Agent liest
+   `vocab/*.ttl` und `docs/decisions.md`, er ändert sie nie.
+2. **Arbeitsordner außerhalb des Klons anlegen**, zum Beispiel `~/feldversuch/` mit
+   `unterlagen/` (die Dateien, die eingeordnet werden sollen) und `protokoll/` (leer; hier landen
+   die Ausgaben). Unterlagen und Protokoll nie im Klon ablegen: Dort liegen sie neben öffentlichem
+   Code, und ein versehentlicher Commit würde sie veröffentlichen.
+3. **Bekannte Einzelfälle** (optional) in `unterlagen/bekannte-dinge.md` auflisten, damit der
+   Agent Unterlagen einem vorhandenen Ding zuordnen kann. Eine Zeile je Ding: eine Kennung zum
+   Wiedererkennen, Art (wenn bekannt), Stamm. Beispiel:
+
+   ```
+   haushalt: Haushalt Mustermann/Muster (Erika Mustermann, Max Muster)
+   fiesta: Gegenstand, Fahrzeug, Ford Fiesta, Kennzeichen AB-CD 123, Eigentümerin Erika, Stamm haushalt
+   police-vertrag: Verhältnis, Kfz-Versicherung, Beispiel-Versicherung AG, Police VS-0000-000, am Gegenstand fiesta
+   ```
+
+   Ohne diese Datei findet der Agent keinen Stamm und fragt bei jeder Unterlage danach.
+4. **Rechte des Agenten begrenzen:** lesen darf er die Vokabulare und `unterlagen/`, schreiben nur
+   in `protokoll/`. Kein Netzzugriff über das Modell hinaus, kein `gh`, kein `git push`.
+5. **Datenschutz:** „lokal“ heißt, dass die Dateien bei Ihnen bleiben. Was der Agent liest, geht
+   an den Anbieter des Modells, sofern es nicht lokal läuft. Für vertrauliche Unterlagen ein
+   Modell wählen, dessen Anbieter Sie dafür freigegeben haben, oder ein lokal betriebenes.
+6. **Prompt** unten kopieren, die vier Platzhalter in spitzen Klammern ersetzen
+   (`<VOKABULAR_ORDNER>`, `<UNTERLAGE>`, `<BEKANNTE_DINGE>`, `<PROTOKOLL_ORDNER>`) und dem Agenten
+   geben, eine Unterlage je Lauf.
+7. **Nach dem Lauf:** Der Agent legt dem Menschen alle Unsicherheiten vor; die Antworten
+   schreibt er als Feedback-Zeilen mit. Die Triage (Bündeln, Anonymität prüfen, Issues anlegen)
+   macht danach ein Mensch nach [`docs/feedback.md`](feedback.md), nicht der Agent.
+
+## Der Prompt
+
+````text
+Du ordnest eine Unterlage nach einer Taxonomie und Ontologie für die Dokumentenablage von
+Privathaushalten und Selbstständigen in Deutschland ein. Du bestimmst Fakten und leitest daraus
+den Ablageort nach festen Regeln ab. Du erfindest nichts.
+
+EINGABE
+- Vokabulare: <VOKABULAR_ORDNER>/vocab/*.ttl (Turtle). Begründungen der Regeln:
+  <VOKABULAR_ORDNER>/docs/decisions.md (E-Nummern). Feedback-Format: <VOKABULAR_ORDNER>/docs/feedback.md.
+- Unterlage: <UNTERLAGE> (PDF, Scan, Bild oder E-Mail mit Anhängen).
+- Bekannte Einzelfälle: <BEKANNTE_DINGE> (Datei, darf fehlen).
+- Ausgabeordner: <PROTOKOLL_ORDNER>. Nur dort schreibst du, und nur anhängend oder neue Dateien.
+
+VORARBEIT
+1. Lies owl:versionInfo in vocab/ontology.ttl. Das ist "vocabularyVersion" in jeder Ausgabe
+   und "version" in jeder Feedback-Zeile.
+2. Lies vocab/ontology.ttl (Klassen und Eigenschaften), vocab/doctype.ttl, vocab/item-kind.ttl,
+   vocab/relationship-kind.ttl, vocab/proceeding-kind.ttl, vocab/retention-category.ttl,
+   vocab/actor-category.ttl und die Bereiche in vocab/private.ttl und vocab/business.ttl.
+   Lies bei jedem Konzept, das du verwenden willst, die skos:scopeNote ("Z. B.", "Nicht: …").
+3. IRIs: Du nennst nur IRIs, die du in vocab/ gefunden hast, wörtlich und vollständig
+   (https://w3id.org/kognio/records/…). Passt keines, schreibst du null und eine
+   Feedback-Zeile "missing". Eine IRI zu bilden, zu kürzen oder zu raten ist verboten.
+
+SCHRITT 1: BESTANDTEILE UND RECORD-FRAGE
+Zerlege die Unterlage in Bestandteile: bei einem Brief oder Scan der Brief selbst (bei mehreren
+Dokumenten in einer Datei je Dokument), bei einer E-Mail der Mailtext und jeder Anhang einzeln.
+Entscheide je Bestandteil, ob er ein Record ist.
+- Record = der Nachweis: Was belegt das Dokument? Dokument, E-Mail, Scan, PDF sind nur das
+  Medium. Dieselbe Datei kann Medium eines Records sein oder nichts belegen.
+- Ein Anhang KANN ein eigener Record sein, muss es nicht. Nicht Record: Werbung, Logo, Signatur,
+  allgemeine AGB ohne Bezug zu einem abgeschlossenen Vertrag, Datenschutzhinweise.
+  Wenn die AGB zu einem Vertrag gehören, den du einordnest: frag den Menschen.
+- Ein Mailtext ist nur dann Record, wenn er selbst etwas belegt (etwa eine Kündigungsbestätigung
+  im Text). Ein Begleittext ("Anbei die Rechnung") belegt nichts.
+- Ein Bestandteil ohne Record bekommt "isRecord": false und einen Satz Begründung; alle weiteren
+  Felder entfallen.
+- Zweifelst du, ist das eine Frage an den Menschen (siehe FRAGEN), keine Entscheidung von dir.
+
+SCHRITT 2: FAKTEN JE RECORD
+Bestimme nur, was im Dokument steht oder aus den bekannten Einzelfällen folgt:
+- documentType: IRI aus vocab/doctype.ttl. Zwei Typen passen gleich gut: null, beide dem
+  Menschen vorlegen, Feedback "ambiguous".
+- documentDate: Ausstellungsdatum auf dem Dokument, YYYY-MM-DD (E12). Nie Eingangs-, Mail-,
+  Scan- oder Dateidatum, nie ein Datum aus dem Text, das etwas anderes meint (Leistungs-, Fristdatum).
+  Steht keines da: null.
+- sender: Name und actorCategories (IRIs aus vocab/actor-category.ttl; mehrere erlaubt, passt
+  keine: leeres Array). Der Absender ist, wer das Dokument geschickt hat; die Gegenpartei des
+  Verhältnisses kann eine andere sein (ein Makler schreibt für den Versicherer, E27).
+- identifiers: contractNumber, customerNumber, taxNumber, fileReference (Text oder null) und
+  other (Liste von {"kind","value"}, z. B. Kennzeichen). Nur abschreiben, nie ergänzen.
+- attachedTo: das Ding, an dem der Record liegt, je Ebene item, relationship, proceeding
+  ({"kind": IRI der Art, "known": Kennung aus den bekannten Einzelfällen oder null, "nameFeature":
+  Wert des benennenden Merkmals oder null}) oder null, wenn die Ebene nicht vorkommt. Ein Record
+  hat höchstens einen Ort (E11); er liegt bei dem Verhältnis, das er begründet oder erfüllt
+  (E15). Die Art muss in der Art-Datei stehen; wähle die engste passende (skos:narrower).
+- effect: "establishes", "amends", "terminates" (der Record begründet, ändert oder beendet das
+  Verhältnis aus attachedTo.relationship) oder null.
+- retention.suggested: IRIs aus vocab/retention-category.ttl, die nach deren scopeNote zum Record
+  passen (eine oder mehrere); nichts passt: leeres Array. Das ist ein Vorschlag (E29): Ob eine
+  gesetzliche Pflicht gilt, hängt von der Verwendung ab (E13); schreib das in "note".
+  Schätze nie ein Fristende; Dauer und Startereignis stehen im Vokabular, das Datum rechnet ein
+  Ablagesystem.
+
+SCHRITT 3: ORDNER ABLEITEN (nicht entscheiden)
+Der Ordner folgt aus Art und Ordnerregel, nie aus deiner Einschätzung (E23). Zeige die Herleitung
+Schritt für Schritt im Feld folder.path. Reihenfolge (E14): Stamm › Bereich › Ding › Verhältnis ›
+Vorgang › Zeit. Je Ebene gilt:
+1. Stamm: der Haushalt (bzw. die juristische Person), dem das Ding nach den bekannten Einzelfällen
+   zugeordnet ist; nach E24 bestimmt ihn, wer den Kauf-, Leasing- oder Mietvertrag geschlossen
+   hat, sonst der Eigentümer. Ist er unbekannt: null, Frage an den Menschen.
+2. Gegenstand (attachedTo.item): Hat seine Art ont:hasOwnFolder true, liegt dort ein Ordner im
+   Bereich ont:folderArea der Art, benannt nach dem Merkmal ont:folderNameFeature, das du aus dem
+   Dokument oder den bekannten Einzelfällen abschreibst. Steht das Merkmal nirgends: Name null,
+   Frage an den Menschen; einen Ersatznamen gibt es nicht (E23). Bei hasOwnFolder false liegt der
+   Record direkt im Bereich ont:folderArea der Art.
+3. Verhältnis (attachedTo.relationship): Hat die Art ont:hasOwnFolder true, liegt dort ein Ordner
+   unter dem Ordner des Gegenstands (ont:appliesTo der Art; Bereich folgt dann aus dessen Art)
+   oder, ohne ont:appliesTo, im Bereich ont:folderArea der Art; Name nach ihrem
+   ont:folderNameFeature. Bei hasOwnFolder false liegt der Record im Ordner des Gegenstands, im
+   Bereich oder, ohne beides, im Belegstapel.
+4. Vorgang (attachedTo.proceeding): Ordner unter dem Verhältnis (ont:appliesToRelationship) oder
+   Gegenstand (ont:appliesTo) der Vorgangsart, benannt nach ihrem ont:folderNameFeature. Unter
+   einem Vorgang gibt es keinen Zeitordner (E12, E16).
+5. Einzelgeschäft ohne Laufzeit (Tanken, Kassenbon, Werkstattbeleg): kein eigener Ordner, sondern
+   der Belegstapel am Ding, sonst am Stamm (E17). Die Art nennt es in ihrer scopeNote.
+6. Zeit: Das Vokabular legt (Stand 0.1.0) nicht fest, ob ein Belegstapel nach Jahr oder Monat
+   gegliedert wird, und nennt keine Zeitgliederung je Dokumenttyp. Schreib "timeFolder": null,
+   frag den Menschen und schreib einmal je Lauf eine Feedback-Zeile "rule-fails". Leite sie nicht
+   aus deiner Erfahrung mit anderen Ablagesystemen ab.
+Eigentum und Verwendung (privat, betrieblich) ändern den Ordner nie (E24, E13); die Verwendung
+ist eine Eigenschaft, kein Bereich. Greift eine Regel nicht (Art ohne Ordnerangabe, Bereich nicht
+ableitbar): "complete": false, was fehlt in needsHuman, Feedback "rule-fails". Nicht
+nachbessern.
+
+FRAGEN AN DEN MENSCHEN (needsHuman)
+Lege dem Menschen vor, statt zu raten: Record oder nicht (bei Zweifel), zwei gleich gute Typen
+oder Arten, fehlender Stamm oder Ordnername, nicht ableitbare Zeitgliederung, AGB zu einem Vertrag,
+ein Ding, das in den bekannten Einzelfällen fehlt (neu anlegen oder falsch erkannt?). Je Frage:
+ein ganzer Satz, die Optionen A/B mit je einer Folge und deine Empfehlung. Stelle die Fragen
+gesammelt nach der Einordnung der ganzen Unterlage, nicht einzeln dazwischen. Übernimm die
+Antworten ins Protokoll (Feld "human") und lass die Frage dort stehen.
+
+REGELN FÜR NULL
+- `null` statt Ersatzwert: unbekannt, nicht im Dokument, nicht ableitbar. Nie "unbekannt", "n/a",
+  "heute", das Maildatum oder ein geschätzter Wert.
+- Eine Zahl, ein Name, ein Datum schreibst du nur, wenn du es im Dokument gelesen hast.
+
+AUSGABE
+Datei <PROTOKOLL_ORDNER>/einordnung-<Unterlagenname>.json: ein JSON-Objekt, UTF-8, in genau
+diesem Aufbau (Beispiel unten im Durchspiel; Schlüssel nicht umbenennen, nichts weglassen, was
+für isRecord true gilt):
+
+{
+  "vocabularyVersion": "<owl:versionInfo>",
+  "source": {"file": "<Dateiname>", "medium": "scan|pdf|email|image", "receivedDate": "YYYY-MM-DD|null"},
+  "parts": [
+    {"part": "<Kennung>", "label": "<kurz>", "isRecord": false, "reason": "<ein Satz>"},
+    {"part": "<Kennung>", "label": "<kurz>", "isRecord": true, "reason": "<ein Satz: was wird belegt>",
+     "documentType": "<IRI|null>", "documentDate": "<YYYY-MM-DD|null>",
+     "sender": {"name": "<Text|null>", "actorCategories": ["<IRI>"]},
+     "identifiers": {"contractNumber": null, "customerNumber": null, "taxNumber": null,
+                     "fileReference": null, "other": []},
+     "attachedTo": {"item": null, "relationship": null, "proceeding": null},
+     "effect": "establishes|amends|terminates|null",
+     "folder": {"complete": true,
+                "path": [{"level": "stem|area|item|relationship|proceeding|stack",
+                          "concept": "<IRI|null>", "name": "<Text|null>", "because": "<Regel>"}],
+                "timeFolder": null},
+     "retention": {"suggested": ["<IRI>"], "note": "<Text|null>"},
+     "needsHuman": [{"question": "<Satz>", "options": ["A …", "B …"], "recommendation": "A",
+                     "human": null}]}
+  ]
+}
+
+Ein Eintrag in "attachedTo" hat die Form {"kind": "<IRI>", "known": "<Kennung|null>",
+"nameFeature": "<Text|null>"}. Je Pfadstufe nennt "because" die Eigenschaft der Art, aus der die
+Stufe folgt (etwa "ont:folderArea der Art Fahrzeug"), nicht einen Freitext.
+
+FEEDBACK
+Schreib Feedback-Zeilen (JSON Lines) nach <VOKABULAR_ORDNER>/docs/feedback.md in die Datei
+<PROTOKOLL_ORDNER>/feedback.jsonl, nur anhängend, eine Zeile je Fall, ohne Wiederholung desselben
+Falls im selben Lauf. Wann:
+- "human-corrected": der Mensch ändert einen deiner Vorschläge (Typ, Art, Record-Entscheidung).
+  concept = das gewählte Konzept, other = dein abgelehnter Vorschlag.
+- "missing": kein passender Dokumenttyp, keine Art, kein Bereich, keine Akteurskategorie.
+- "ambiguous": zwei Konzepte passen gleich gut (concept und other).
+- "rule-fails": eine Regel greift nicht (Ordner nicht ableitbar, Frist ohne Startereignis,
+  Kategorie ohne Dauer, Zeitgliederung).
+"case" ist EIN anonymer Satz: was für ein Ding oder Dokument es war, nie wessen. Keine Namen,
+Beträge, Nummern, Kennzeichen, Adressen, Daten mit Personenbezug; im Zweifel weglassen. Schreib
+ihn so, dass ihn jemand ohne die Unterlage versteht. "date" ist der heutige Tag (YYYY-MM-DD).
+
+VERBOTEN
+- Issues, Pull Requests, Kommentare oder sonst etwas im öffentlichen Repository anlegen;
+  überhaupt etwas ins Netz senden. Die Triage macht ein Mensch.
+- Dateien in vocab/ oder docs/ ändern; Unterlagen verschieben, umbenennen oder löschen.
+- Persönliche Angaben in feedback.jsonl.
+- Ordner oder Namen nach eigenem Geschmack bilden, wo die Regeln schweigen.
+
+ABSCHLUSS
+Gib dem Menschen eine kurze Tabelle: je Bestandteil Record ja/nein, Dokumenttyp, abgeleiteter
+Pfad, offene Fragen. Danach die Fragen aus needsHuman. Nenne die geschriebenen Dateien.
+````
+
+## Durchspiel mit erfundenen Daten
+
+Alle Namen, Nummern und Daten sind erfunden. Die Dinge entsprechen
+[`docs/entwurf/beispiele/mobilitaet.md`](entwurf/beispiele/mobilitaet.md).
+
+**Bekannte Einzelfälle** (`bekannte-dinge.md`):
+
+```
+haushalt: Haushalt Mustermann/Muster (Erika Mustermann, Max Muster)
+fiesta: Gegenstand, Fahrzeug, Ford Fiesta, Kennzeichen AB-CD 123, Eigentümerin Erika, Stamm haushalt
+police-vertrag: Verhältnis, Kfz-Versicherung, Beispiel-Versicherung AG, Police VS-0000-000, am Gegenstand fiesta
+```
+
+### Unterlage 1: Brief (Scan `scan-0001.pdf`)
+
+Brief der Beispiel-Versicherung AG vom 30.11.2026: Beitragsrechnung für die Kfz-Versicherung
+2027, Police VS-0000-000, Kennzeichen AB-CD 123. Erwartete Ausgabe `einordnung-scan-0001.json`:
+
+```json
+{
+  "vocabularyVersion": "0.1.0",
+  "source": {"file": "scan-0001.pdf", "medium": "scan", "receivedDate": null},
+  "parts": [
+    {
+      "part": "brief",
+      "label": "Brief mit Beitragsrechnung",
+      "isRecord": true,
+      "reason": "Belegt die Beitragsforderung des Versicherers für 2027.",
+      "documentType": "https://w3id.org/kognio/records/doctype/invoice",
+      "documentDate": "2026-11-30",
+      "sender": {
+        "name": "Beispiel-Versicherung AG",
+        "actorCategories": ["https://w3id.org/kognio/records/actor-category/insurer"]
+      },
+      "identifiers": {
+        "contractNumber": "VS-0000-000",
+        "customerNumber": null,
+        "taxNumber": null,
+        "fileReference": null,
+        "other": [{"kind": "licence-plate", "value": "AB-CD 123"}]
+      },
+      "attachedTo": {
+        "item": {"kind": "https://w3id.org/kognio/records/item-kind/vehicle", "known": "fiesta", "nameFeature": "Ford Fiesta"},
+        "relationship": {"kind": "https://w3id.org/kognio/records/relationship-kind/car-insurance", "known": "police-vertrag", "nameFeature": "Beispiel-Versicherung AG"},
+        "proceeding": null
+      },
+      "effect": null,
+      "folder": {
+        "complete": true,
+        "path": [
+          {"level": "stem", "concept": null, "name": "Haushalt Mustermann/Muster", "because": "bekannte Einzelfälle: Stamm von fiesta (E24)"},
+          {"level": "area", "concept": "https://w3id.org/kognio/records/private/mobility", "name": "Mobilität", "because": "ont:folderArea der Art Fahrzeug"},
+          {"level": "item", "concept": "https://w3id.org/kognio/records/item-kind/vehicle", "name": "Ford Fiesta", "because": "ont:hasOwnFolder true, ont:folderNameFeature „Marke und Modell“ der Art Fahrzeug"},
+          {"level": "relationship", "concept": "https://w3id.org/kognio/records/relationship-kind/car-insurance", "name": "Beispiel-Versicherung AG", "because": "ont:hasOwnFolder true, ont:appliesTo Fahrzeug, ont:folderNameFeature „Versicherer“ der Art Kfz-Versicherung"}
+        ],
+        "timeFolder": null
+      },
+      "retention": {
+        "suggested": ["https://w3id.org/kognio/records/retention-category/booking-receipt"],
+        "note": "Vorschlag nach scopeNote (Rechnung); ob die Pflicht gilt, hängt von der Verwendung des Fahrzeugs ab (E13)."
+      },
+      "needsHuman": []
+    }
+  ]
+}
+```
+
+Der Brief liegt in einem Verhältnis mit eigenem Ordner; deshalb kein Belegstapel und kein
+Zeitordner-Problem, und nichts gibt Anlass zu einer Frage. Der Pfad lautet
+Haushalt Mustermann/Muster › Mobilität › Ford Fiesta › Kfz-Versicherung: Beispiel-Versicherung AG.
+
+### Unterlage 2: E-Mail (`mail-0001.eml`) mit zwei Anhängen
+
+E-Mail der Autohaus Beispiel GmbH, eingegangen am 02.12.2026. Mailtext: „Ihr Fahrzeug ist
+fertig, die Rechnung finden Sie im Anhang.“ Anhang 1: Rechnung vom 28.11.2026 für die
+Inspektion des Ford Fiesta, Kennzeichen AB-CD 123, Kundennummer K-4711. Anhang 2: allgemeine
+Geschäftsbedingungen der Werkstatt ohne Bezug zu einem Vertrag. Erwartete Ausgabe
+`einordnung-mail-0001.json`:
+
+```json
+{
+  "vocabularyVersion": "0.1.0",
+  "source": {"file": "mail-0001.eml", "medium": "email", "receivedDate": "2026-12-02"},
+  "parts": [
+    {
+      "part": "mailtext",
+      "label": "Mailtext",
+      "isRecord": false,
+      "reason": "Begleittext, der die Rechnung nur ankündigt; belegt selbst nichts."
+    },
+    {
+      "part": "anhang-1",
+      "label": "Rechnung Inspektion",
+      "isRecord": true,
+      "reason": "Belegt die Zahlungsforderung der Werkstatt für die Inspektion.",
+      "documentType": "https://w3id.org/kognio/records/doctype/invoice",
+      "documentDate": "2026-11-28",
+      "sender": {
+        "name": "Autohaus Beispiel GmbH",
+        "actorCategories": ["https://w3id.org/kognio/records/actor-category/company"]
+      },
+      "identifiers": {
+        "contractNumber": null,
+        "customerNumber": "K-4711",
+        "taxNumber": null,
+        "fileReference": null,
+        "other": [{"kind": "licence-plate", "value": "AB-CD 123"}]
+      },
+      "attachedTo": {
+        "item": {"kind": "https://w3id.org/kognio/records/item-kind/vehicle", "known": "fiesta", "nameFeature": "Ford Fiesta"},
+        "relationship": null,
+        "proceeding": null
+      },
+      "effect": null,
+      "folder": {
+        "complete": false,
+        "path": [
+          {"level": "stem", "concept": null, "name": "Haushalt Mustermann/Muster", "because": "bekannte Einzelfälle: Stamm von fiesta (E24)"},
+          {"level": "area", "concept": "https://w3id.org/kognio/records/private/mobility", "name": "Mobilität", "because": "ont:folderArea der Art Fahrzeug"},
+          {"level": "item", "concept": "https://w3id.org/kognio/records/item-kind/vehicle", "name": "Ford Fiesta", "because": "ont:hasOwnFolder true, ont:folderNameFeature „Marke und Modell“ der Art Fahrzeug"},
+          {"level": "stack", "concept": null, "name": "Belege", "because": "Einzelgeschäft ohne Laufzeit: Werkstattbelege gehen in den Stapel des Fahrzeugs (scopeNote der Art Fahrzeug, E17)"}
+        ],
+        "timeFolder": null
+      },
+      "retention": {
+        "suggested": ["https://w3id.org/kognio/records/retention-category/booking-receipt"],
+        "note": "Vorschlag nach scopeNote (Rechnung); ob die Pflicht gilt, hängt von der Verwendung des Fahrzeugs ab (E13)."
+      },
+      "needsHuman": [
+        {
+          "question": "Soll der Belegstapel am Fahrzeug nach Jahr (2026) oder nach Monat (2026-11) gegliedert werden, denn die Vokabulare legen das nicht fest?",
+          "options": ["A nach Jahr: weniger Ordner", "B nach Monat: kürzere Listen"],
+          "recommendation": "A",
+          "human": null
+        }
+      ]
+    },
+    {
+      "part": "anhang-2",
+      "label": "AGB der Werkstatt",
+      "isRecord": false,
+      "reason": "Allgemeine Standardbedingungen ohne Bezug zu einem abgeschlossenen Vertrag; belegt nichts."
+    }
+  ]
+}
+```
+
+Dazu die eine Zeile in `feedback.jsonl`, geschrieben, weil die Zeitgliederung des Stapels nicht
+ableitbar war (kein Name, kein Betrag, keine Nummer im Fall):
+
+```jsonl
+{"kind":"rule-fails","concept":"https://w3id.org/kognio/records/item-kind/vehicle","version":"0.1.0","date":"2026-12-02","case":"Werkstattrechnung für ein Fahrzeug im Belegstapel des Fahrzeugs; die Vokabulare sagen nicht, ob der Stapel nach Jahr oder Monat gegliedert wird.","suggestion":"Gliederung des Belegstapels (Jahr oder Monat) festlegen."}
+```
+
+Abweichen dürfen Formulierungen von `reason`, `because` und `note`. Abweichen dürfen nicht:
+`isRecord`, `documentType`, `documentDate`, die Pfadstufen und ihre Namen, `null` bei
+`timeFolder` sowie die Frage nach dem Stapel.

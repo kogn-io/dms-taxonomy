@@ -137,8 +137,8 @@ ont:ActivityTrait
     rdfs:subClassOf skos:Concept ;
     rdfs:label "Activity trait"@en , "Tätigkeitsmerkmal"@de ;
     rdfs:comment
-        "Trait of a single activity (trade, freelance), held by its self-employment relationship, because tax law fixes it per activity (§ 15, § 18 EStG; § 2 GewStG; E36). A SKOS concept."@en ,
-        "Merkmal einer einzelnen Tätigkeit (Gewerbe, freiberuflich); es hängt am Verhältnis „Selbstständige Tätigkeit“, weil das Steuerrecht es je Tätigkeit festmacht (§ 15, § 18 EStG; § 2 GewStG; E36). Ein SKOS-Konzept."@de .
+        "Trait of a single activity (trade, freelance), held by its self-employment relationship, because tax law fixes it per activity (§ 15, § 18 para. 1 no. 1 EStG; § 2 GewStG; E36). A SKOS concept."@en ,
+        "Merkmal einer einzelnen Tätigkeit (Gewerbe, freiberuflich); es hängt am Verhältnis „Selbstständige Tätigkeit“, weil das Steuerrecht es je Tätigkeit festmacht (§ 15, § 18 Abs. 1 Nr. 1 EStG; § 2 GewStG; E36). Ein SKOS-Konzept."@de .
 
 ont:EntrepreneurTrait
     a owl:Class ; rdfs:isDefinedBy rec:ontology ;
@@ -327,8 +327,8 @@ ont:establishes
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "establishes"@en , "begründet"@de ;
     rdfs:comment
-        "The record establishes a relationship, a performance (invoice → payment duty, E15), a legal entity or a trait assignment (notice of the tax office → small business status, E36)."@en ,
-        "Der Beleg begründet ein Verhältnis, eine Leistung (Rechnung → Zahlungspflicht, E15), einen Rechtsträger oder eine Merkmalszuordnung (Schreiben des Finanzamts → Kleinunternehmerstatus, E36)."@de ;
+        "The record establishes a relationship, a performance (invoice → payment duty, E15), a legal entity or a trait assignment (waiver declaration to the tax office → standard VAT taxation, E36)."@en ,
+        "Der Beleg begründet ein Verhältnis, eine Leistung (Rechnung → Zahlungspflicht, E15), einen Rechtsträger oder eine Merkmalszuordnung (Verzichtserklärung an das Finanzamt → Regelbesteuerung, E36)."@de ;
     rdfs:domain ont:Record ;
     rdfs:range [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Performance ont:LegalEntity ont:TraitAssignment ) ] .
 
@@ -444,7 +444,7 @@ ont:hasTrait
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "has trait"@en , "hat Merkmal"@de ;
     rdfs:comment
-        "Trait assignment of a legal entity (small business, standard VAT taxation) or of a self-employment relationship (trade, freelance), where tax law fixes the trait (E36). Prose only: no duty or deadline is derived from it."@en ,
+        "Trait assignment of a legal entity (small business, standard VAT taxation) or of a self-employment relationship (trade, freelance), where tax law fixes the trait (E36). Descriptive only: the vocabulary derives no duty or deadline from it."@en ,
         "Merkmalszuordnung eines Rechtsträgers (Kleinunternehmer, Regelbesteuerung) oder eines Verhältnisses der Art „Selbstständige Tätigkeit“ (Gewerbe, freiberuflich), dort, wo das Steuerrecht das Merkmal festmacht (E36). Nur Beschreibung: Pflichten oder Fristen leitet das Vokabular nicht daraus ab."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:LegalEntity ont:Relationship ) ] ;
     rdfs:range ont:TraitAssignment .
@@ -633,8 +633,8 @@ ont:validUntil
     a owl:DatatypeProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "valid until"@en , "gültig bis"@de ;
     rdfs:comment
-        "End of the relationship, proceeding, usage or trait; the last day it applies."@en ,
-        "Ende des Verhältnisses, Vorgangs, der Verwendung oder des Merkmals; der letzte Tag, an dem es gilt."@de ;
+        "End of the relationship, proceeding, usage or trait: the last day on which it applies (E36)."@en ,
+        "Ende des Verhältnisses, Vorgangs, der Verwendung oder des Merkmals; der letzte Tag, an dem es gilt (E36)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:Relationship ont:Proceeding ont:UsageAssignment ont:TraitAssignment ) ] ;
     rdfs:range xsd:date .
 

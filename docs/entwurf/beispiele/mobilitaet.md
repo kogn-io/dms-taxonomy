@@ -28,6 +28,7 @@ Erika Mustermann und Max Muster.
 
 ```
 Haushalt Mustermann/Muster (Erika, Max)
+├── Arbeit & Einkommen / Keramikshop  (Verhältnis „Selbstständige Tätigkeit“, auf das die betriebliche Verwendung verweist)
 └── Mobilität                         (Bereich der Art „Fahrzeug“)
     └── Ford Fiesta                   (Marke und Modell)
         ├── Prüfbericht Hauptuntersuchung 2025-03-14      (liegt am Fahrzeug, kein Vertrag)

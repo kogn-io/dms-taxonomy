@@ -4,6 +4,7 @@
 @prefix ont:     <https://w3id.org/kognio/records/ontology#> .
 @prefix dt:      <https://w3id.org/kognio/records/doctype/> .
 @prefix rk:      <https://w3id.org/kognio/records/relationship-kind/> .
+@prefix use:     <https://w3id.org/kognio/records/usage/> .
 @prefix at:      <https://w3id.org/kognio/records/actor-trait/> .
 @prefix ac:      <https://w3id.org/kognio/records/actor-category/> .
 @prefix ex:      <https://example.org/records/einzeltaetigkeit/> .
@@ -77,13 +78,14 @@ ex:dok-fragebogen
     ont:documentType dt:application ; ont:documentDate "2024-05-10"^^xsd:date ;
     ont:sender ex:erika ;
     ont:establishes ex:status-kleinunternehmer ;
-    ont:attachedTo ex:umsatzsteuer .
+    ont:attachedTo ex:keramikshop .
 
-# Das Schreiben des Finanzamts begründet die Regelbesteuerung und beendet den Kleinunternehmerstatus.
+# Die Verzichtserklärung an das Finanzamt (§ 19 Abs. 3 UStG) begründet die Regelbesteuerung und beendet den
+# Kleinunternehmerstatus; sie liegt bei der Umsatzsteuer, die es nur einmal gibt.
 ex:dok-wechsel
     a ont:Record ;
     ont:documentType dt:correspondence ; ont:documentDate "2026-11-20"^^xsd:date ;
-    ont:sender ex:finanzamt ;
+    ont:sender ex:erika ;
     ont:establishes ex:status-regelbesteuerung ;
     ont:terminates ex:status-kleinunternehmer ;
     ont:attachedTo ex:umsatzsteuer .
@@ -96,9 +98,18 @@ ex:dok-messbescheid
     ont:attachedTo ex:gewerbesteuer ;
     ont:refersTo ex:keramikshop .
 
-# Der Kursvertrag der Töpferschule gehört zur freiberuflichen Tätigkeit.
+# Der Kursvertrag ist ein Geschäftsvorfall: Er liegt bei der Kundenbeziehung (Bereich Kunden), nicht im Ordner
+# der Tätigkeit. Die betriebliche Verwendung verweist auf die Töpferkurse (E19, E36).
+ex:kunde-toepferschule
+    a ont:Relationship ; ont:kind rk:client-relationship ;
+    rdfs:label "Töpferschule Musterstadt GmbH" ;
+    ont:party ex:erika ; ont:counterparty ex:vhs ;
+    ont:validFrom "2025-09-01"^^xsd:date ;
+    ont:hasUsage [ a ont:UsageAssignment ; ont:usage use:business ; ont:forActivity ex:toepferkurse ;
+                   ont:share 1 ; ont:validFrom "2025-09-01"^^xsd:date ] .
+
 ex:dok-kursvertrag
     a ont:Record ;
     ont:documentType dt:contract ; ont:documentDate "2025-09-01"^^xsd:date ;
     ont:sender ex:vhs ;
-    ont:attachedTo ex:toepferkurse .
+    ont:attachedTo ex:kunde-toepferschule .

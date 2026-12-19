@@ -25,15 +25,19 @@ zur Regelbesteuerung ist eine zweite Zuordnung mit „gilt ab“ 2027-01-01; die
 ```
 Haushalt Mustermann (Erika)
 ├── Arbeit & Einkommen
-│   ├── Keramikshop            (Gewerbeanmeldung)
-│   └── Töpferkurse            (Kursvertrag)
+│   ├── Keramikshop            (Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung)
+│   └── Töpferkurse            (Anmeldung der freiberuflichen Tätigkeit; im Beispiel kein Beleg)
+├── Kunden
+│   └── Töpferschule Musterstadt GmbH   (Kursvertrag; betriebliche Verwendung für die Töpferkurse)
 └── Steuern
-    ├── Umsatzsteuer           (Fragebogen zur steuerlichen Erfassung, Schreiben des Finanzamts zum Wechsel)
+    ├── Umsatzsteuer           (Verzichtserklärung zum Wechsel)
     └── Gewerbesteuer: Stadt Musterstadt   (Messbescheid)
 ```
 
-- Das Schreiben des Finanzamts vom 2026-11-20 begründet die Regelbesteuerung und beendet den
-  Kleinunternehmerstatus; es liegt bei der Umsatzsteuer, die es nur einmal gibt.
+- Der Fragebogen zur steuerlichen Erfassung liegt bei der Tätigkeit, begründet aber den Kleinunternehmerstatus
+  der Person: Liegen und Begründen sind getrennt.
+- Die Verzichtserklärung vom 2026-11-20 (§ 19 Abs. 3 UStG) begründet die Regelbesteuerung und beendet den
+  Kleinunternehmerstatus; sie liegt bei der Umsatzsteuer, die es nur einmal gibt.
 - Der Gewerbesteuer-Messbescheid liegt bei der Gewerbesteuer und verweist auf den Keramikshop
   (`ont:refersTo`); die Töpferkurse sind freiberuflich und tragen keine Gewerbesteuer.
 

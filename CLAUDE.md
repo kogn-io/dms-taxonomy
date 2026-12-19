@@ -18,7 +18,7 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   belegt. Jede Gegenstands-, Verhältnis-, Termin- und Vorgangsart trägt genau ein Modul, das erste, das sie braucht.
 - `vocab/actor-category.ttl` und `vocab/actor-trait.ttl`: Akteurskategorien (mit `skos:closeMatch` auf
   höchstens eine Wikidata-Klasse, E28) und Akteursmerkmale (E36); Konzepte tragen als zweiten Typ
-  `ont:ActorCategory` bzw. `ont:ActivityTrait` / `ont:EntrepreneurTrait`. Die Merkmale setzt eine
+  `ont:ActorCategory` bzw. `ont:ActivityTrait` / `ont:EntrepreneurTrait` (das Schema `actor-trait` hält zwei Klassen, E36). Die Merkmale setzt eine
   `ont:TraitAssignment` mit „gilt ab“ und „gilt bis“, nie das Konzept selbst.
 - `tools/build.py`: prüft die Vokabulare und die Beispiele und erzeugt `_site/` (Viewer,
   `data.json`, eine Seite je Konzept unter seinem IRI-Pfad, `ontology/` mit Ankern je Klasse und

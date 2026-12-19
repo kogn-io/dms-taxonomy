@@ -42,8 +42,8 @@ at:freelance
     skos:inScheme rec:actor-trait ; skos:topConceptOf rec:actor-trait ;
     skos:prefLabel "Freelance"@en , "Freiberuflich"@de ;
     skos:definition
-        "The activity is a freelance activity: it yields income from self-employed work (§ 18 EStG)."@en ,
-        "Die Tätigkeit ist eine freiberufliche Tätigkeit: Sie bringt Einkünfte aus selbstständiger Arbeit (§ 18 EStG)."@de ;
+        "The activity is a freelance activity: it yields income from freelance work (§ 18 para. 1 no. 1 EStG)."@en ,
+        "Die Tätigkeit ist eine freiberufliche Tätigkeit: Sie bringt Einkünfte aus freiberuflicher Tätigkeit (§ 18 Abs. 1 Nr. 1 EStG)."@de ;
     skos:scopeNote
         "E.g. pottery courses (teaching), writing, a medical practice. Held by the self-employment relationship of the activity. Not: a trade (Trade)."@en ,
         "Z. B. Töpferkurse (unterrichtende Tätigkeit), Schreiben, eine Arztpraxis. Gehört zum Verhältnis „Selbstständige Tätigkeit“ der Tätigkeit. Nicht: Gewerbe (Gewerbe)."@de .

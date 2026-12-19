@@ -185,12 +185,12 @@ verbunden durch „Exemplar von“. Das gilt auch für zwei Haushalte: Schließt
 zusammen wohnt, einen gemeinsamen Vertrag, hält jeder Haushalt ein eigenes Exemplar. E11 bleibt
 gewahrt. Ob ein System gleiche Dateien zusammenführt, ist Ablauf.
 
-## E19 Die Tätigkeit einer natürlichen Person ist eine Verwendung
+## E19 Die Tätigkeit einer natürlichen Person ist ein Verhältnis, die Verwendung verweist darauf
 
-Ein Einzelunternehmen oder eine freiberufliche Tätigkeit bekommt keinen eigenen Ordner; die
+Ein Einzelunternehmen oder eine freiberufliche Tätigkeit bekommt keinen eigenen Stamm; die
 Tätigkeit ist das Verhältnis der Art „Selbstständige Tätigkeit“; die Facette Verwendung nennt
 sie über `ont:forActivity` („betrieblich: Keramikshop“). Kunden und Lieferanten liegen direkt
-unter dem Stamm; bei zwei Tätigkeiten trennt die Facette die Gewinnermittlungen. Nur die Anmeldung hat einen Ordner: Die Gewerbeanmeldung liegt in der
+unter dem Stamm; bei zwei Tätigkeiten trennt die Facette die Gewinnermittlungen. Der Ordner der Tätigkeit enthält nur ihre Anmeldung: Die Gewerbeanmeldung liegt in der
 Verhältnisart „Selbstständige Tätigkeit“ unter „Arbeit & Einkommen“, benannt nach der Tätigkeit
 („Arbeit & Einkommen / Keramikshop“); Kammer, Künstlersozialkasse und Berufsgenossenschaft liegen
 daneben (E34). Die Geschäftsvorfälle liegen bei ihren Dingen, nicht in diesem Ordner.
@@ -442,7 +442,7 @@ festmacht. Beispiel: Erika führt einen Keramikshop und gibt Töpferkurse.
 
 - Kleinunternehmer (§ 19 UStG) und Regelbesteuerung gelten für das Unternehmen der Person, und es gibt eines je
   Person (§ 2 Abs. 1 UStG): Sie hängen am Rechtsträger (`ont:EntrepreneurTrait`).
-- Gewerbe (§ 15 EStG; Gewerbesteuer je Betrieb, § 2 GewStG) und freiberuflich (§ 18 EStG) gelten je Tätigkeit: Sie
+- Gewerbe (§ 15 EStG; Gewerbesteuer je Betrieb, § 2 GewStG) und freiberuflich (§ 18 Abs. 1 Nr. 1 EStG) gelten je Tätigkeit: Sie
   hängen am Verhältnis „Selbstständige Tätigkeit“ (`ont:ActivityTrait`). Die Tätigkeit ist kein neues Ding,
   sondern dieses Verhältnis, das E19 schon als Ordner führt; die Verwendung verweist darauf
   (`ont:forActivity`, ersetzt den Freitext `ont:activity`).
@@ -450,10 +450,12 @@ festmacht. Beispiel: Erika führt einen Keramikshop und gibt Töpferkurse.
 Die Zuordnung ist ein eigenes Ding (`ont:TraitAssignment`, wie die Verwendungszuordnung) mit Merkmal,
 „gilt ab“ und „gilt bis“, damit ein Wechsel die Vergangenheit nicht überschreibt: Erika ist Kleinunternehmerin
 bis 31.12.2026, Regelbesteuerung gilt ab 01.01.2027 (`docs/entwurf/beispiele/einzeltaetigkeit.ttl`). Ein Beleg
-darf die Zuordnung begründen oder beenden (`ont:establishes`, `ont:terminates`): Das Schreiben des Finanzamts
-begründet das Merkmal. `tools/build.py` prüft, dass ein Tätigkeitsmerkmal nur an einem Verhältnis der Art
+darf die Zuordnung begründen oder beenden (`ont:establishes`, `ont:terminates`): Die Verzichtserklärung an das Finanzamt
+begründet die Regelbesteuerung (§ 19 Abs. 3 UStG). „Gilt bis“ ist der letzte Tag, an dem das Merkmal gilt. `tools/build.py` prüft, dass ein Tätigkeitsmerkmal nur an einem Verhältnis der Art
 Selbstständige Tätigkeit und ein Unternehmermerkmal nur an einem Rechtsträger hängt, dass jede Zuordnung ein
-Merkmal und einen Beginn hat und dass Merkmale derselben Klasse am selben Träger zeitlich nicht überlappen.
+Merkmal und einen Beginn hat und dass Merkmale derselben Klasse am selben Träger zeitlich nicht überlappen. Das
+setzt voraus, dass sich die Merkmale einer Klasse ausschließen; kommt eines hinzu, das sich nicht ausschließt
+(Ist-Versteuerung, Buchführungspflicht), braucht der Ausschluss eine eigene Eigenschaft.
 
 Das Vokabular hält nur fest, welcher Status ab wann gilt. Es leitet daraus keine Pflichten und Termine ab
 (keine Umsatzsteuer-Voranmeldung als Terminart, kein „verlangt Merkmal“): Das ist Anwendungslogik. Bewusst

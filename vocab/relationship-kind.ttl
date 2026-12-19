@@ -606,8 +606,8 @@ rk:self-employment
     skos:prefLabel "Self-employment"@en , "Selbstständige Tätigkeit"@de ;
     skos:definition "A trade or freelance activity of a natural person together with its registration with the authorities."@en ,
         "Eine gewerbliche oder freiberufliche Tätigkeit einer natürlichen Person samt ihrer Anmeldung bei den Behörden."@de ;
-    skos:scopeNote "E.g. trade registration, tax registration questionnaire, professional licence, deregistration. Only the registration has this folder; the business transactions of the activity lie with their things. A business usage names the activity by pointing to this relationship, and trade or freelance is a trait of it (E19, E36). Not: small business declaration (VAT)."@en ,
-        "Z. B. Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung, Zulassung, Abmeldung. Nur die Anmeldung hat diesen Ordner; die Geschäftsvorfälle der Tätigkeit liegen bei ihren Dingen. Eine betriebliche Verwendung nennt die Tätigkeit, indem sie auf dieses Verhältnis verweist; Gewerbe oder freiberuflich ist ein Merkmal davon (E19, E36). Nicht: Kleinunternehmer-Erklärung (Umsatzsteuer)."@de ;
+    skos:scopeNote "E.g. trade registration, tax registration questionnaire, professional licence, deregistration. The folder of the activity holds only its registration; the business transactions lie with their things. A business usage names the activity by pointing to this relationship, and trade or freelance is a trait of it (E19, E36). Not: small business declaration (VAT)."@en ,
+        "Z. B. Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung, Zulassung, Abmeldung. Der Ordner der Tätigkeit enthält nur ihre Anmeldung; die Geschäftsvorfälle liegen bei ihren Dingen. Eine betriebliche Verwendung nennt die Tätigkeit, indem sie auf dieses Verhältnis verweist; Gewerbe oder freiberuflich ist ein Merkmal davon (E19, E36). Nicht: Kleinunternehmer-Erklärung (Umsatzsteuer)."@de ;
     ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
     ont:folderNameFeature "Bezeichnung der Tätigkeit"@de , "name of the activity"@en .
 

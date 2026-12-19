@@ -30,8 +30,8 @@ Checks (build fails on any error):
   - actor categories and traits (E28, E36): a scheme and the second type of its concepts agree; a category
     has at most one Wikidata skos:closeMatch; an activity trait hangs only on a self-employment relationship,
     an entrepreneur trait only on a legal entity; each trait assignment has one trait and one start, and
-    traits of one class never overlap on one holder; ont:forActivity only with business usage and only
-    to a self-employment relationship
+    traits of one class never overlap on one holder, dates are xsd:date; ont:forActivity at most one,
+    only with business usage and only to a self-employment relationship
   - a household is never party, counterparty, entitled, obligated or owner; a person has one household (E32)
 """
 import html
@@ -41,6 +41,7 @@ import sys
 from pathlib import Path
 
 import re
+from datetime import date
 
 from rdflib import BNode, Graph, Literal, Namespace, URIRef
 from rdflib.collection import Collection
@@ -470,6 +471,9 @@ def validate_actors(g):
     periods = {}
     for h, a in g.subject_objects(ONT.hasTrait):
         hname = local(str(h))
+        if (a, RDF.type, ONT.TraitAssignment) not in g:
+            errors.append(f"{hname}: ont:hasTrait must point to an ont:TraitAssignment, not {local(str(a))} (E36)")
+            continue
         traits = list(g.objects(a, ONT.trait))
         if len(traits) != 1:
             continue
@@ -487,10 +491,16 @@ def validate_actors(g):
             continue
         start = next(g.objects(a, ONT.validFrom), None)
         end = next(g.objects(a, ONT.validUntil), None)
-        if not isinstance(start, Literal) or start.datatype != XSD.date:
+        bad = [v for v in (start, end) if v is not None
+               and not (isinstance(v, Literal) and v.datatype == XSD.date and isinstance(v.toPython(), date))]
+        if bad:
+            errors.append(f"{hname}: trait {local(str(t))} needs ont:validFrom and ont:validUntil as valid "
+                          "xsd:date values (E36)")
+            continue
+        if start is None:
             continue
         s_ = start.toPython()
-        e_ = end.toPython() if isinstance(end, Literal) and end.datatype == XSD.date else None
+        e_ = end.toPython() if end is not None else None
         if e_ is not None and e_ < s_:
             errors.append(f"{hname}: trait {local(str(t))} ends before it starts")
         periods.setdefault((h, cls), []).append((s_, e_, t))
@@ -501,6 +511,10 @@ def validate_actors(g):
                 errors.append(f"{local(str(h))}: {local(str(t1))} and {local(str(t2))} overlap in time "
                               f"(ont:{term_name(cls)}, E36)")
     # The activity of a business usage: a self-employment relationship, only for ont:usage business.
+    for u in sorted(set(g.subjects(ONT.forActivity, None)), key=str):
+        if len(set(g.objects(u, ONT.forActivity))) > 1:
+            errors.append(f"{'usage assignment' if isinstance(u, BNode) else local(str(u))}: "
+                          "at most one ont:forActivity (E36)")
     for u, o in g.subject_objects(ONT.forActivity):
         if (u, ONT.usage, BUSINESS) not in g:
             errors.append(f"{'usage assignment' if isinstance(u, BNode) else local(str(u))}: "

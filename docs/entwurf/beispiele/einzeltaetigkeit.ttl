@@ -25,7 +25,7 @@ ex:erika a ont:LegalEntity ; rdfs:label "Erika Mustermann" ; ont:memberOfHouseho
 ex:finanzamt a ont:Actor ; rdfs:label "Finanzamt Musterstadt" ; ont:actorCategory ac:authority .
 ex:gewerbeamt a ont:Actor ; rdfs:label "Gewerbeamt Musterstadt" ; ont:actorCategory ac:authority .
 ex:gemeinde a ont:Actor ; rdfs:label "Stadt Musterstadt" ; ont:actorCategory ac:authority .
-ex:vhs a ont:Actor ; rdfs:label "Töpferschule Musterstadt GmbH" ; ont:actorCategory ac:company .
+ex:toepferschule a ont:Actor ; rdfs:label "Töpferschule Musterstadt GmbH" ; ont:actorCategory ac:company .
 
 ex:status-kleinunternehmer
     a ont:TraitAssignment ; ont:trait at:small-business ;
@@ -36,7 +36,7 @@ ex:status-regelbesteuerung
 
 # Die Tätigkeiten sind keine neuen Dinge, sondern Verhältnisse der Art "Selbstständige Tätigkeit"
 # (Ordner "Arbeit & Einkommen / Keramikshop"). Gewerbe und freiberuflich hängen dort, weil das Recht
-# sie je Tätigkeit festmacht (§ 15, § 18 EStG; § 2 GewStG; E36).
+# sie je Tätigkeit festmacht (§ 15, § 18 Abs. 1 Nr. 1 EStG; § 2 GewStG; E36).
 ex:keramikshop
     a ont:Relationship ; ont:kind rk:self-employment ;
     rdfs:label "Keramikshop" ;
@@ -103,7 +103,7 @@ ex:dok-messbescheid
 ex:kunde-toepferschule
     a ont:Relationship ; ont:kind rk:client-relationship ;
     rdfs:label "Töpferschule Musterstadt GmbH" ;
-    ont:party ex:erika ; ont:counterparty ex:vhs ;
+    ont:party ex:erika ; ont:counterparty ex:toepferschule ;
     ont:validFrom "2025-09-01"^^xsd:date ;
     ont:hasUsage [ a ont:UsageAssignment ; ont:usage use:business ; ont:forActivity ex:toepferkurse ;
                    ont:share 1 ; ont:validFrom "2025-09-01"^^xsd:date ] .
@@ -111,5 +111,5 @@ ex:kunde-toepferschule
 ex:dok-kursvertrag
     a ont:Record ;
     ont:documentType dt:contract ; ont:documentDate "2025-09-01"^^xsd:date ;
-    ont:sender ex:vhs ;
+    ont:sender ex:toepferschule ;
     ont:attachedTo ex:kunde-toepferschule .

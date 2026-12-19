@@ -457,7 +457,8 @@ Merkmal und einen Beginn hat und dass Merkmale derselben Klasse am selben Träge
 setzt voraus, dass sich die Merkmale einer Klasse ausschließen; kommt eines hinzu, das sich nicht ausschließt
 (Ist-Versteuerung, Buchführungspflicht), braucht der Ausschluss eine eigene Eigenschaft.
 
-Das Vokabular hält nur fest, welcher Status ab wann gilt. Es leitet daraus keine Pflichten und Termine ab
+Das Schema `actor-trait` hält beide Merkmalsklassen und ist damit die Ausnahme zu „ein Schema je Artklasse“
+(E31): Beide Klassen teilen die Zuordnung. Das Vokabular hält nur fest, welcher Status ab wann gilt. Es leitet daraus keine Pflichten und Termine ab
 (keine Umsatzsteuer-Voranmeldung als Terminart, kein „verlangt Merkmal“): Das ist Anwendungslogik. Bewusst
 offen: Gesellschaften und Abfärbung (#15), Buchführungspflicht und Gewinnermittlung (#4), Steuerbefreiung
 einzelner Umsätze, die Verknüpfung von Merkmal und Pflicht. Die Rechtsgrundlagen sind am Gesetzestext geprüft;

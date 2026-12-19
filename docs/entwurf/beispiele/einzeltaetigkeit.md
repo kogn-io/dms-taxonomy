@@ -14,7 +14,7 @@ Erika eröffnet am 02.05.2024 einen Keramikshop (Gewerbe) und gibt ab 01.09.2025
 |---|---|---|
 | Kleinunternehmer, Regelbesteuerung | Erika (Rechtsträger) | ein Unternehmen je Person, § 2 Abs. 1 UStG; § 19 UStG |
 | Gewerbe | Verhältnis „Keramikshop“ | Einkünfte aus Gewerbebetrieb, § 15 EStG; Gewerbesteuer je Betrieb, § 2 GewStG |
-| freiberuflich | Verhältnis „Töpferkurse“ | Einkünfte aus selbstständiger Arbeit, § 18 EStG |
+| freiberuflich | Verhältnis „Töpferkurse“ | Einkünfte aus freiberuflicher Tätigkeit, § 18 Abs. 1 Nr. 1 EStG |
 
 Die Tätigkeiten sind Verhältnisse der Art Selbstständige Tätigkeit, keine neuen Dinge. Der Wechsel
 zur Regelbesteuerung ist eine zweite Zuordnung mit „gilt ab“ 2027-01-01; die erste behält ihr „gilt bis“

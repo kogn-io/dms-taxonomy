@@ -45,7 +45,8 @@ Repository; **Lauf, Unterlagen und Protokolle bleiben privat beim Anwender.**
    (`<VOKABULAR_ORDNER>`, `<UNTERLAGE>`, `<BEKANNTE_DINGE>`, `<PROTOKOLL_ORDNER>`) und dem Agenten
    geben, eine Unterlage je Lauf.
 7. **Nach dem Lauf:** Der Agent legt dem Menschen alle Unsicherheiten vor; die Antworten
-   schreibt er als Feedback-Zeilen mit. Die Triage (Bündeln, Anonymität prüfen, Issues anlegen)
+   schreibt er ins Protokoll (`human`); Antworten, die einen seiner Vorschläge ändern, schreibt er
+   zusätzlich als Feedback-Zeilen mit. Die Triage (Bündeln, Anonymität prüfen, Issues anlegen)
    macht danach ein Mensch (oder ein Agent unter seiner Aufsicht) nach [`docs/feedback.md`](feedback.md); der Agent des Laufs legt nie Issues an.
    Antworten gelten nur für den Lauf: Wollen Sie sie in weiteren Läufen nutzen (etwa die Gliederung des
    Belegstapels), tragen Sie sie als Zeile in `bekannte-dinge.md` ein.
@@ -142,7 +143,8 @@ Vorgang › Zeit. Je Ebene gilt:
    Gegenstand (ont:appliesTo) der Vorgangsart, benannt nach ihrem ont:folderNameFeature. Unter
    einem Vorgang gibt es keinen Zeitordner (E12, E16).
 5. Einzelgeschäft ohne Laufzeit (Tanken, Kassenbon, Werkstattbeleg): kein eigener Ordner, sondern
-   der Belegstapel am Ding, sonst am Stamm (E17); er gilt auch für ein Einzelgeschäft ganz ohne Ding.
+   der Belegstapel im Ordner des Dings, wenn dessen Art einen eigenen Ordner hat (Punkt 2); hat die
+   Art keinen, gilt Punkt 2; ohne Ding liegt er im Belegstapel des Stamms (E17).
    Die Art nennt es in ihrer scopeNote.
 6. Zeit: Das Vokabular nennt (Stand 0.1.0) keine Zeitgliederung je Dokumenttyp und legt nicht
    fest, ob ein Belegstapel nach Jahr oder Monat gegliedert wird (E12, E17). "timeFolder" ist
@@ -155,7 +157,7 @@ Vorgang › Zeit. Je Ebene gilt:
    fragst nicht. Ohne Antwort bleibt
    "timeFolder" null und "human" null. Leite die Zeit nie aus deiner Erfahrung mit anderen
    Ablagesystemen ab. Der Belegstapel heißt "Belege" (E17).
-7. Sonstiger Record ohne Ding (attachedTo ganz null, kein Einzelgeschäft, etwa ein Ausweis): er liegt direkt im Bereich (E11), den die scopeNote
+7. Sonstiger Record ohne Ding (attachedTo ganz null, kein Einzelgeschäft, etwa ein Schreiben ohne Bezug zu einem Ding): er liegt direkt im Bereich (E11), den die scopeNote
    eines Bereichs in vocab/private.ttl oder vocab/business.ttl eindeutig nennt. Nennt keiner ihn
    eindeutig: Frage an den Menschen und Feedback "missing"; den Belegstapel des Stamms nimmst du
    nur, wenn der Mensch es sagt.
@@ -213,10 +215,10 @@ Der Record liegt an der untersten gefüllten Ebene von "attachedTo" (E11); die h
 beschreiben die Kette dorthin. Ein Eintrag hat die Form {"kind": "<IRI>", "known": "<Kennung|null>",
 "nameFeature": "<Text|null>"}. Je Pfadstufe ist "concept" die IRI der Art (bei "area" des Bereichs) oder null (Stamm, Stapel),
 "name" der Ordnername, "because" die Eigenschaft der Art, aus der die Stufe folgt (etwa
-"ont:folderArea der Art Fahrzeug"), nicht ein Freitext. "complete" ist true, wenn jede Stufe bis
+"ont:folderArea der Art Fahrzeug"), nicht ein Freitext; bei Stamm und Stapel die Regel mit E-Nummer (E24, E17). "complete" ist true, wenn jede Stufe bis
 zum Ort des Records einen Namen hat; die Zeit zählt nicht dazu. "receivedDate" ist das
-Eingangsdatum der Mail aus ihrem Kopf, sonst null; es ersetzt nie ein Belegdatum. Den Der Ordnername von Stamm und Bereich ist die Bezeichnung aus den bekannten Einzelfällen
-bzw. das skos:prefLabel@de des Bereichs.
+Eingangsdatum der Mail aus ihrem Kopf, sonst null; es ersetzt nie ein Belegdatum. Der Ordnername des Stamms ist die Bezeichnung aus den bekannten Einzelfällen ohne Klammerzusatz,
+der des Bereichs sein skos:prefLabel@de.
 
 FEEDBACK
 Schreib Feedback-Zeilen (JSON Lines) nach <VOKABULAR_ORDNER>/docs/feedback.md in die Datei
@@ -402,8 +404,8 @@ ableitbar war (kein Name, kein Betrag, keine Nummer im Fall):
 {"kind":"rule-fails","concept":"https://w3id.org/kognio/records/item-kind/vehicle","version":"0.1.0","date":"2026-12-02","case":"Werkstattrechnung für ein Fahrzeug im Belegstapel des Fahrzeugs; die Vokabulare sagen nicht, ob der Stapel nach Jahr oder Monat gegliedert wird.","suggestion":"Gliederung des Belegstapels (Jahr oder Monat) festlegen."}
 ```
 
-Abweichen dürfen Formulierungen von `reason`, `because` (auch Freitext bei Stamm und Stapel) und `note`, `label`, `recommendation`,
-die Reihenfolge der Bestandteile, `recommendation` (null), `identifiers`, `effect` sowie `retention.suggested` (die Werkstattrechnung darf zusätzlich
+Abweichen dürfen Formulierungen von `reason`, `because` (auch Freitext bei Stamm und Stapel) und `note`, `label`,
+die Reihenfolge der Bestandteile, `recommendation` (null), das `date` der Feedback-Zeile, `identifiers`, `effect` sowie `retention.suggested` (die Werkstattrechnung darf zusätzlich
 `warranty` tragen) und `actorCategories` (der Versicherer darf zusätzlich `company` tragen). Auch `part`, `source.medium` und `identifiers.other[].kind` dürfen abweichen. Nicht
 abweichen dürfen: `isRecord`, `documentType`, `documentDate`, `attachedTo.*.kind`, die Pfadstufen
 und ihre Namen, `timeFolder` (`null` beim Brief, `"2026"` bei der Werkstattrechnung nach Antwort A) sowie die

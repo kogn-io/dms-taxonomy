@@ -1,0 +1,107 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix ac:      <https://w3id.org/kognio/records/actor-category/> .
+
+# Vokabular "Akteurskategorie" (E28, E36): die Art einer Organisation, wie sie die Ablage braucht. Flach,
+# ein Akteur kann mehrere tragen (ont:actorCategory). Der Verweis auf Wikidata (skos:closeMatch, höchstens
+# einer) ist ein Hinweis, keine Definition: Welche Art eine Organisation ist, bestimmt dieses Vokabular.
+# Stand: Entwurf für den Feldversuch.
+
+rec:actor-category
+    a skos:ConceptScheme ;
+    skos:prefLabel "Actor Category"@en , "Akteurskategorie"@de ;
+    skos:definition
+        "Kinds of organisations that appear as counterparties or senders in the records: authority, company, insurer, bank, health insurance fund, social insurance institution, association, chamber."@en ,
+        "Arten von Organisationen, die in der Ablage als Gegenpartei oder Absender vorkommen: Behörde, Unternehmen, Versicherer, Bank, Krankenkasse, Sozialversicherungsträger, Verein, Kammer."@de ;
+    dcterms:title "Actor Category"@en , "Akteurskategorie"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-19"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    skos:hasTopConcept
+        ac:authority , ac:company , ac:insurer , ac:bank , ac:health-insurance-fund ,
+        ac:social-insurance-institution , ac:association , ac:chamber .
+
+ac:authority
+    a skos:Concept , ont:ActorCategory ;
+    skos:inScheme rec:actor-category ; skos:topConceptOf rec:actor-category ;
+    skos:prefLabel "Authority"@en , "Behörde"@de ;
+    skos:definition "A public body that acts by sovereign power, e.g. a tax office or a registration office."@en ,
+        "Eine öffentliche Stelle, die hoheitlich handelt, etwa ein Finanzamt oder ein Gewerbeamt."@de ;
+    skos:scopeNote "E.g. tax office, customs office, municipality. Not: a social insurance institution or a chamber, which have their own categories."@en ,
+        "Z. B. Finanzamt, Hauptzollamt, Gemeinde. Nicht: Sozialversicherungsträger oder Kammer, die eigene Kategorien haben."@de ;
+    skos:closeMatch <http://www.wikidata.org/entity/Q327333> .
+
+ac:company
+    a skos:Concept , ont:ActorCategory ;
+    skos:inScheme rec:actor-category ; skos:topConceptOf rec:actor-category ;
+    skos:prefLabel "Company"@en , "Unternehmen"@de ;
+    skos:definition "A commercial enterprise of any legal form that offers goods or services."@en ,
+        "Ein wirtschaftliches Unternehmen beliebiger Rechtsform, das Waren oder Leistungen anbietet."@de ;
+    skos:scopeNote "E.g. a supplier, a landlord company, an employer. Not: insurer, bank or health insurance fund, which have their own categories and may be combined with this one."@en ,
+        "Z. B. Lieferant, Vermietungsgesellschaft, Arbeitgeber. Nicht: Versicherer, Bank oder Krankenkasse, die eigene Kategorien haben und mit dieser kombiniert werden dürfen."@de ;
+    skos:closeMatch <http://www.wikidata.org/entity/Q4830453> .
+
+ac:insurer
+    a skos:Concept , ont:ActorCategory ;
+    skos:inScheme rec:actor-category ; skos:topConceptOf rec:actor-category ;
+    skos:prefLabel "Insurer"@en , "Versicherer"@de ;
+    skos:definition "A company that takes over risks against a premium."@en ,
+        "Ein Unternehmen, das gegen Prämie Risiken übernimmt."@de ;
+    skos:scopeNote "E.g. car, liability or household contents insurer. Not: health insurance fund (statutory health insurance)."@en ,
+        "Z. B. Kfz-, Haftpflicht- oder Hausratversicherer. Nicht: Krankenkasse (gesetzliche Krankenversicherung)."@de ;
+    skos:closeMatch <http://www.wikidata.org/entity/Q2143354> .
+
+ac:bank
+    a skos:Concept , ont:ActorCategory ;
+    skos:inScheme rec:actor-category ; skos:topConceptOf rec:actor-category ;
+    skos:prefLabel "Bank"@en , "Bank"@de ;
+    skos:definition "A credit institution that keeps accounts and grants loans."@en ,
+        "Ein Kreditinstitut, das Konten führt und Kredite vergibt."@de ;
+    skos:scopeNote "E.g. current account bank, savings bank, building society."@en ,
+        "Z. B. Girokonto-Bank, Sparkasse, Bausparkasse."@de ;
+    skos:closeMatch <http://www.wikidata.org/entity/Q22687> .
+
+ac:health-insurance-fund
+    a skos:Concept , ont:ActorCategory ;
+    skos:inScheme rec:actor-category ; skos:topConceptOf rec:actor-category ;
+    skos:prefLabel "Health insurance fund"@en , "Krankenkasse"@de ;
+    skos:definition "A carrier of statutory health insurance."@en ,
+        "Ein Träger der gesetzlichen Krankenversicherung."@de ;
+    skos:scopeNote "E.g. a statutory health insurance fund with its care insurance. Not: a private health insurer (Insurer)."@en ,
+        "Z. B. eine gesetzliche Krankenkasse samt Pflegekasse. Nicht: private Krankenversicherung (Versicherer)."@de ;
+    skos:closeMatch <http://www.wikidata.org/entity/Q563787> .
+
+ac:social-insurance-institution
+    a skos:Concept , ont:ActorCategory ;
+    skos:inScheme rec:actor-category ; skos:topConceptOf rec:actor-category ;
+    skos:prefLabel "Social insurance institution"@en , "Sozialversicherungsträger"@de ;
+    skos:definition "A public carrier of statutory pension, accident or unemployment insurance."@en ,
+        "Ein öffentlich-rechtlicher Träger der gesetzlichen Renten-, Unfall- oder Arbeitslosenversicherung."@de ;
+    skos:scopeNote "E.g. pension insurance, employers' liability insurance association, artists' social insurance fund. Not: health insurance fund."@en ,
+        "Z. B. Rentenversicherung, Berufsgenossenschaft, Künstlersozialkasse. Nicht: Krankenkasse."@de ;
+    skos:closeMatch <http://www.wikidata.org/entity/Q2306006> .
+
+ac:association
+    a skos:Concept , ont:ActorCategory ;
+    skos:inScheme rec:actor-category ; skos:topConceptOf rec:actor-category ;
+    skos:prefLabel "Association"@en , "Verein"@de ;
+    skos:definition "A voluntary union of persons for a common purpose."@en ,
+        "Ein freiwilliger Zusammenschluss von Personen zu einem gemeinsamen Zweck."@de ;
+    skos:scopeNote "E.g. sports club, tenants' association, trade association. Not: a chamber with statutory membership."@en ,
+        "Z. B. Sportverein, Mieterverein, Berufsverband. Nicht: Kammer mit Pflichtmitgliedschaft."@de ;
+    skos:closeMatch <http://www.wikidata.org/entity/Q15911314> .
+
+# Keine passende Wikidata-Klasse: Kammern der Berufe und der Wirtschaft sind dort uneinheitlich erfasst (E28).
+ac:chamber
+    a skos:Concept , ont:ActorCategory ;
+    skos:inScheme rec:actor-category ; skos:topConceptOf rec:actor-category ;
+    skos:prefLabel "Chamber"@en , "Kammer"@de ;
+    skos:definition "A public-law body of self-administration of a profession or of trade, with statutory membership."@en ,
+        "Eine Körperschaft des öffentlichen Rechts zur Selbstverwaltung eines Berufs oder der Wirtschaft, mit Pflichtmitgliedschaft."@de ;
+    skos:scopeNote "E.g. chamber of commerce, chamber of crafts, bar association. Not: a voluntary association."@en ,
+        "Z. B. Industrie- und Handelskammer, Handwerkskammer, Rechtsanwaltskammer. Nicht: freiwilliger Verein."@de .

@@ -27,6 +27,11 @@ Checks (build fails on any error):
   - domains and ranges are stated only in vocab/ontology.ttl; vocab/alignment.ttl holds only
     rdfs:subClassOf and rdfs:subPropertyOf
   - instances (only in docs/entwurf/beispiele/) match their kind
+  - actor categories and traits (E28, E36): a scheme and the second type of its concepts agree; a category
+    has at most one Wikidata skos:closeMatch; an activity trait hangs only on a self-employment relationship,
+    an entrepreneur trait only on a legal entity; each trait assignment has one trait and one start, and
+    traits of one class never overlap on one holder; ont:forActivity only with business usage and only
+    to a self-employment relationship
   - a household is never party, counterparty, entitled, obligated or owner; a person has one household (E32)
 """
 import html
@@ -113,11 +118,13 @@ VALUE_SCHEME = {
     ONT.usage: "usage",
     ONT.documentType: "doctype",
     ONT.module: "module",
+    ONT.trait: "actor-trait",
+    ONT.actorCategory: "actor-category",
 }
 # Schemes whose top concepts are the areas of the filing tree (E1, E14); all others are facets.
 AREA_SCHEMES = {"private", "business"}
 INSTANCE_CLASSES = (ONT.Actor, ONT.LegalEntity, ONT.Household, ONT.Item, ONT.Relationship, ONT.DatedEvent,
-                    ONT.Performance, ONT.FormativeDeadline, ONT.KeyDate, ONT.Proceeding, ONT.Record, ONT.UsageAssignment)
+                    ONT.Performance, ONT.FormativeDeadline, ONT.KeyDate, ONT.Proceeding, ONT.Record, ONT.UsageAssignment, ONT.TraitAssignment)
 # Instance class -> class of its kind.
 KIND_CLASS = {
     ONT.Item: ONT.ItemKind,
@@ -130,7 +137,14 @@ KIND_CLASS = {
 DURATION = re.compile(r"^P(?=\d)(\d+Y)?(\d+M)?(\d+D)?$")
 # Classes of the kinds; a concept carries at most one of them.
 KIND_CLASSES = (ONT.ItemKind, ONT.RelationshipKind, ONT.ProceedingKind, ONT.PerformanceKind,
-                ONT.FormativeDeadlineKind, ONT.KeyDateKind, ONT.RetentionCategory)
+                ONT.FormativeDeadlineKind, ONT.KeyDateKind, ONT.RetentionCategory,
+                ONT.ActorCategory, ONT.ActivityTrait, ONT.EntrepreneurTrait)
+# Second type of the concepts of a scheme (E31, E36): scheme slug -> classes of its concepts.
+SCHEME_CLASSES = {
+    "actor-category": (ONT.ActorCategory,),
+    "actor-trait": (ONT.ActivityTrait, ONT.EntrepreneurTrait),
+}
+WIKIDATA_CLASS = re.compile(r"^http://www\.wikidata\.org/entity/Q\d+$")
 EXTERNAL = {RDFS.Resource, RDFS.Literal, SKOS.Concept}
 
 
@@ -410,6 +424,90 @@ def validate_ontology(g):
     for u in g.subjects(RDF.type, ONT.UsageAssignment):
         if count(u, ONT.usage) != 1:
             errors.append(f"{local(str(u))}: usage assignment needs exactly one ont:usage")
+    errors += validate_actors(g)
+    return errors
+
+
+def validate_actors(g):
+    """Actor categories and traits (E28, E36): scheme and second type agree, Wikidata link, where a
+    trait hangs, dated assignments that do not overlap, the activity of a business usage."""
+    errors = []
+    SELF_EMPLOYMENT = URIRef(BASE + "relationship-kind/self-employment")
+    BUSINESS = URIRef(BASE + "usage/business")
+    for slug, classes in SCHEME_CLASSES.items():
+        for c in sorted(g.subjects(SKOS.inScheme, URIRef(BASE + slug))):
+            if sum((c, RDF.type, k) in g for k in classes) != 1:
+                errors.append(f"{local(str(c))}: concept of rec:{slug} must carry exactly one of "
+                              f"{', '.join('ont:' + term_name(k) for k in classes)} (E31, E36)")
+        for k in classes:
+            for c in sorted(g.subjects(RDF.type, k)):
+                if (c, SKOS.inScheme, URIRef(BASE + slug)) not in g:
+                    errors.append(f"{local(str(c))}: an ont:{term_name(k)} must be in rec:{slug} (E31, E36)")
+    for c in sorted(g.subjects(RDF.type, ONT.ActorCategory)):
+        links = list(g.objects(c, SKOS.closeMatch))
+        if len(links) > 1:
+            errors.append(f"{local(str(c))}: at most one skos:closeMatch (the Wikidata class)")
+        for o in links:
+            if not isinstance(o, URIRef) or not WIKIDATA_CLASS.match(str(o)):
+                errors.append(f"{local(str(c))}: skos:closeMatch must be a Wikidata entity "
+                              f"http://www.wikidata.org/entity/Q<number>, not {o}")
+    # Trait assignments: one trait, one start; the trait hangs where the law fixes it.
+    placed = {}
+    for h, a in g.subject_objects(ONT.hasTrait):
+        placed.setdefault(a, set()).add(h)
+    for a in sorted(g.subjects(RDF.type, ONT.TraitAssignment), key=str):
+        name = local(str(a)) if isinstance(a, URIRef) else "trait assignment"
+        traits = list(g.objects(a, ONT.trait))
+        if len(traits) != 1:
+            errors.append(f"{name}: trait assignment needs exactly one ont:trait")
+        if len(list(g.objects(a, ONT.validFrom))) != 1:
+            errors.append(f"{name}: trait assignment needs exactly one ont:validFrom")
+        if len(list(g.objects(a, ONT.validUntil))) > 1:
+            errors.append(f"{name}: trait assignment has at most one ont:validUntil")
+        if len(placed.get(a, ())) != 1:
+            errors.append(f"{name}: trait assignment must hang on exactly one holder via ont:hasTrait")
+    # Holder rules and overlap: per holder and trait class, the periods must not overlap.
+    periods = {}
+    for h, a in g.subject_objects(ONT.hasTrait):
+        hname = local(str(h))
+        traits = list(g.objects(a, ONT.trait))
+        if len(traits) != 1:
+            continue
+        t = traits[0]
+        if (t, RDF.type, ONT.ActivityTrait) in g:
+            cls = ONT.ActivityTrait
+            if (h, RDF.type, ONT.Relationship) not in g or (h, ONT.kind, SELF_EMPLOYMENT) not in g:
+                errors.append(f"{hname}: activity trait {local(str(t))} only on a relationship of kind "
+                              "rk:self-employment (E36)")
+        elif (t, RDF.type, ONT.EntrepreneurTrait) in g:
+            cls = ONT.EntrepreneurTrait
+            if (h, RDF.type, ONT.LegalEntity) not in g:
+                errors.append(f"{hname}: entrepreneur trait {local(str(t))} only on a legal entity (E36)")
+        else:
+            continue
+        start = next(g.objects(a, ONT.validFrom), None)
+        end = next(g.objects(a, ONT.validUntil), None)
+        if not isinstance(start, Literal) or start.datatype != XSD.date:
+            continue
+        s_ = start.toPython()
+        e_ = end.toPython() if isinstance(end, Literal) and end.datatype == XSD.date else None
+        if e_ is not None and e_ < s_:
+            errors.append(f"{hname}: trait {local(str(t))} ends before it starts")
+        periods.setdefault((h, cls), []).append((s_, e_, t))
+    for (h, cls), items in periods.items():
+        items.sort(key=lambda x: x[0])
+        for (s1, e1, t1), (s2, e2, t2) in zip(items, items[1:]):
+            if e1 is None or e1 >= s2:
+                errors.append(f"{local(str(h))}: {local(str(t1))} and {local(str(t2))} overlap in time "
+                              f"(ont:{term_name(cls)}, E36)")
+    # The activity of a business usage: a self-employment relationship, only for ont:usage business.
+    for u, o in g.subject_objects(ONT.forActivity):
+        if (u, ONT.usage, BUSINESS) not in g:
+            errors.append(f"{'usage assignment' if isinstance(u, BNode) else local(str(u))}: "
+                          "ont:forActivity only with usage use:business (E19, E36)")
+        if (o, ONT.kind, SELF_EMPLOYMENT) not in g:
+            errors.append(f"{local(str(o))}: ont:forActivity must point to a relationship of kind "
+                          "rk:self-employment (E36)")
     return errors
 
 

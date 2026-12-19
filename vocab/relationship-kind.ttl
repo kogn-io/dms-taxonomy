@@ -604,10 +604,10 @@ rk:self-employment
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
     ont:module mod:sole-activity ;
     skos:prefLabel "Self-employment"@en , "Selbstständige Tätigkeit"@de ;
-    skos:definition "The registration of a trade or freelance activity of a natural person with the authorities."@en ,
-        "Die Anmeldung eines Gewerbes oder einer freiberuflichen Tätigkeit einer natürlichen Person bei den Behörden."@de ;
-    skos:scopeNote "E.g. trade registration, tax registration questionnaire, professional licence, deregistration. Only the registration has this folder; the business transactions of the activity lie with their things, and the activity itself is a value of the usage facet (E19). Not: small business declaration (VAT)."@en ,
-        "Z. B. Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung, Zulassung, Abmeldung. Nur die Anmeldung hat diesen Ordner; die Geschäftsvorfälle der Tätigkeit liegen bei ihren Dingen, und die Tätigkeit selbst ist ein Wert der Facette Verwendung (E19). Nicht: Kleinunternehmer-Erklärung (Umsatzsteuer)."@de ;
+    skos:definition "A trade or freelance activity of a natural person together with its registration with the authorities."@en ,
+        "Eine gewerbliche oder freiberufliche Tätigkeit einer natürlichen Person samt ihrer Anmeldung bei den Behörden."@de ;
+    skos:scopeNote "E.g. trade registration, tax registration questionnaire, professional licence, deregistration. Only the registration has this folder; the business transactions of the activity lie with their things. A business usage names the activity by pointing to this relationship, and trade or freelance is a trait of it (E19, E36). Not: small business declaration (VAT)."@en ,
+        "Z. B. Gewerbeanmeldung, Fragebogen zur steuerlichen Erfassung, Zulassung, Abmeldung. Nur die Anmeldung hat diesen Ordner; die Geschäftsvorfälle der Tätigkeit liegen bei ihren Dingen. Eine betriebliche Verwendung nennt die Tätigkeit, indem sie auf dieses Verhältnis verweist; Gewerbe oder freiberuflich ist ein Merkmal davon (E19, E36). Nicht: Kleinunternehmer-Erklärung (Umsatzsteuer)."@de ;
     ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
     ont:folderNameFeature "Bezeichnung der Tätigkeit"@de , "name of the activity"@en .
 
@@ -714,7 +714,8 @@ rk:vat
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
     ont:module mod:business-core ;
     skos:prefLabel "VAT"@en , "Umsatzsteuer"@de ;
-    skos:definition "The VAT liability of a business."@en , "Die Umsatzsteuerpflicht einer Geschäftstätigkeit."@de ;
+    skos:definition "The VAT liability of an entrepreneur; one per person, covering all their activities."@en ,
+        "Die Umsatzsteuerpflicht eines Unternehmers; eine je Person für alle ihre Tätigkeiten."@de ;
     skos:scopeNote "E.g. advance VAT returns, permanent extension, annual return, small business status. Annual assessments are proceedings below it (E16)."@en ,
         "Z. B. Umsatzsteuer-Voranmeldungen, Dauerfristverlängerung, Jahreserklärung, Kleinunternehmerstatus. Jahresveranlagungen sind Vorgänge darunter (E16)."@de ;
     ont:ground lg:statute ; ont:folderArea prv:taxes ; ont:hasOwnFolder true ;

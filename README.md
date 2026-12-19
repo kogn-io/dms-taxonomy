@@ -37,7 +37,7 @@ geschäftlich ist kein Ordner, sondern die Facette Verwendung.
 |---|---|---|
 | Privathaushalt | Lebensbereiche, nutzbar für jeden Haushalt | Bereiche und Arten im Entwurf |
 | Geschäft-Kern | Funktionen jeder Geschäftstätigkeit: Kunden, Lieferanten, Betriebsausstattung (E34) | Bereiche im Entwurf; Arten für jede Geschäftstätigkeit (Kunden, Lieferanten, Umsatzsteuer, Künstlersozialabgabe …) im Entwurf |
-| Erweiterung Einzeltätigkeit | Freiberufler und Einzelunternehmer (EÜR, §19 UStG) | Arten im Entwurf (Gewerbeanmeldung, Künstlersozialversicherung); Akteursmerkmale geplant |
+| Erweiterung Einzeltätigkeit | Freiberufler und Einzelunternehmer (EÜR, §19 UStG) | Arten im Entwurf (Gewerbeanmeldung, Künstlersozialversicherung); Akteursmerkmale im Entwurf (E36) |
 | Erweiterung Gesellschaft | GmbH, Personengesellschaften | mitgedacht, später |
 | Gemeinsame Facetten | Dokumenttyp, Verwendung, Aufbewahrungskategorie, Steuerbezug | Dokumenttyp, Verwendung, Aufbewahrungskategorie im Entwurf |
 
@@ -69,12 +69,14 @@ Als Turtle umgesetzt (Entwurf):
   Akteur, Gegenstand, Verhältnis, Termin mit Leistung, Gestaltungsfrist und Stichtag, Vorgang, Dokument);
   HTML-Darstellung mit Ankern unter `ontology/` im Viewer.
 - [`vocab/alignment.ttl`](vocab/alignment.ttl): Verknüpfung zu RiC-O, PROV-O und DCTERMS.
-- Vokabulare `usage`, `start-event`, `legal-ground`, `retention-category`, `module`.
+- Vokabulare `usage`, `start-event`, `legal-ground`, `retention-category`, `module`, `actor-category`
+  (Kategorien von Organisationen mit Wikidata-Verweis) und `actor-trait` (Gewerbe, freiberuflich,
+  Kleinunternehmer, Regelbesteuerung; E36).
 - Artvokabulare `item-kind`, `relationship-kind`, `proceeding-kind`, `term-kind` für den
   Feldversuch; Fälle, die das Modell noch nicht abbildet:
   [`docs/entwurf/offene-faelle.md`](docs/entwurf/offene-faelle.md).
 - Durchgespielt an erfundenen Daten: [`docs/entwurf/beispiele/`](docs/entwurf/beispiele/)
-  (Mobilität mit Ableitung der Ordner, Haltefrist nach § 23 EStG). Verhältnis, Leistung,
+  (Mobilität mit Ableitung der Ordner, Haltefrist nach § 23 EStG, Einzeltätigkeit mit Merkmalen). Verhältnis, Leistung,
   Gestaltungsfrist und Gegenstand sind Eigenbau.
 
 ## Entscheidungen und offene Fragen

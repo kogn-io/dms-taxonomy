@@ -16,6 +16,10 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   `alignment` und `vocab` sind als Schema-Slug gesperrt.
 - `vocab/module.ttl`: die Module als Wertebereich von `ont:module` (E35); `module` ist als Schema-Slug
   belegt. Jede Gegenstands-, Verhältnis-, Termin- und Vorgangsart trägt genau ein Modul, das erste, das sie braucht.
+- `vocab/actor-category.ttl` und `vocab/actor-trait.ttl`: Akteurskategorien (mit `skos:closeMatch` auf
+  höchstens eine Wikidata-Klasse, E28) und Akteursmerkmale (E36); Konzepte tragen als zweiten Typ
+  `ont:ActorCategory` bzw. `ont:ActivityTrait` / `ont:EntrepreneurTrait`. Die Merkmale setzt eine
+  `ont:TraitAssignment` mit „gilt ab“ und „gilt bis“, nie das Konzept selbst.
 - `tools/build.py`: prüft die Vokabulare und die Beispiele und erzeugt `_site/` (Viewer,
   `data.json`, eine Seite je Konzept unter seinem IRI-Pfad, `ontology/` mit Ankern je Klasse und
   Eigenschaft, Kopie der Turtle-Dateien).
@@ -33,6 +37,9 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   Erweiterungen je Rechtsform, gemeinsame Facetten. Kein Modul setzt eine Selbstständigkeit voraus,
   der Privathaushalt keine Ehe.
 - **Akteure** (Personen, Haushalte, Unternehmen) sind keine Konzepte der Taxonomie.
+  Merkmale hängen dort, wo das Recht sie festmacht (E36): Kleinunternehmer und Regelbesteuerung am Rechtsträger,
+  Gewerbe und freiberuflich am Verhältnis „Selbstständige Tätigkeit“. Das Vokabular hält nur fest, welcher
+  Status ab wann gilt; Pflichten und Termine leitet es nicht daraus ab.
 - **Ablageort:** Der Bereich folgt aus der Art des Dings, nie aus Eigentum oder Verwendung (E24).
   Jede Art von Ding trägt als eigene Eigenschaften, ob sie einen eigenen Ordner bildet, in welchem
   Bereich er liegt und welches Merkmal ihn benennt (E23).

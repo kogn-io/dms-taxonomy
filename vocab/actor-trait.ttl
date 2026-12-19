@@ -1,0 +1,71 @@
+@prefix skos:    <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix rec:     <https://w3id.org/kognio/records/> .
+@prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix at:      <https://w3id.org/kognio/records/actor-trait/> .
+
+# Vokabular "Akteursmerkmal" (E36): steuerrechtliche Statuswerte, die ein Rechtsträger oder eine Tätigkeit
+# ab einem Datum trägt. Ein Merkmal hängt dort, wo das Recht es festmacht: Gewerbe und freiberuflich an
+# der einzelnen Tätigkeit (ont:ActivityTrait), Kleinunternehmer und Regelbesteuerung an der Person
+# (ont:EntrepreneurTrait). Gesetzt wird es über ont:TraitAssignment mit "gilt ab" und "gilt bis".
+# Das Vokabular hält nur fest, welcher Status ab wann gilt; Pflichten und Termine leitet es nicht ab (E36).
+# Stand: Entwurf für den Feldversuch.
+
+rec:actor-trait
+    a skos:ConceptScheme ;
+    skos:prefLabel "Actor Trait"@en , "Akteursmerkmal"@de ;
+    skos:definition
+        "Tax-law statuses that a legal entity or an activity holds from a date: trade, freelance, small business, standard VAT taxation."@en ,
+        "Steuerrechtliche Statuswerte, die ein Rechtsträger oder eine Tätigkeit ab einem Datum trägt: Gewerbe, freiberuflich, Kleinunternehmer, Regelbesteuerung."@de ;
+    dcterms:title "Actor Trait"@en , "Akteursmerkmal"@de ;
+    dcterms:language "de" , "en" ;
+    dcterms:created "2026-12-19"^^xsd:date ;
+    owl:versionInfo "0.1.0" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    skos:hasTopConcept at:trade , at:freelance , at:small-business , at:standard-vat .
+
+at:trade
+    a skos:Concept , ont:ActivityTrait ;
+    skos:inScheme rec:actor-trait ; skos:topConceptOf rec:actor-trait ;
+    skos:prefLabel "Trade"@en , "Gewerbe"@de ;
+    skos:definition
+        "The activity is a trade: it yields income from a business (§ 15 EStG) and is subject to trade tax per business (§ 2 GewStG)."@en ,
+        "Die Tätigkeit ist ein Gewerbe: Sie bringt Einkünfte aus Gewerbebetrieb (§ 15 EStG) und unterliegt je Betrieb der Gewerbesteuer (§ 2 GewStG)."@de ;
+    skos:scopeNote
+        "E.g. a ceramics shop. Held by the self-employment relationship of the activity, not by the person; a person may run a trade and a freelance activity at once. Not: a freelance activity (Freelance)."@en ,
+        "Z. B. ein Keramikshop. Gehört zum Verhältnis „Selbstständige Tätigkeit“ der Tätigkeit, nicht zur Person; eine Person kann ein Gewerbe und eine freiberufliche Tätigkeit zugleich ausüben. Nicht: freiberufliche Tätigkeit (Freiberuflich)."@de .
+
+at:freelance
+    a skos:Concept , ont:ActivityTrait ;
+    skos:inScheme rec:actor-trait ; skos:topConceptOf rec:actor-trait ;
+    skos:prefLabel "Freelance"@en , "Freiberuflich"@de ;
+    skos:definition
+        "The activity is a freelance activity: it yields income from self-employed work (§ 18 EStG)."@en ,
+        "Die Tätigkeit ist eine freiberufliche Tätigkeit: Sie bringt Einkünfte aus selbstständiger Arbeit (§ 18 EStG)."@de ;
+    skos:scopeNote
+        "E.g. pottery courses (teaching), writing, a medical practice. Held by the self-employment relationship of the activity. Not: a trade (Trade)."@en ,
+        "Z. B. Töpferkurse (unterrichtende Tätigkeit), Schreiben, eine Arztpraxis. Gehört zum Verhältnis „Selbstständige Tätigkeit“ der Tätigkeit. Nicht: Gewerbe (Gewerbe)."@de .
+
+at:small-business
+    a skos:Concept , ont:EntrepreneurTrait ;
+    skos:inScheme rec:actor-trait ; skos:topConceptOf rec:actor-trait ;
+    skos:prefLabel "Small business"@en , "Kleinunternehmer"@de ;
+    skos:definition
+        "The entrepreneur applies the small business rule of § 19 UStG: the turnover is exempt from VAT."@en ,
+        "Der Unternehmer wendet die Kleinunternehmerregelung nach § 19 UStG an: Seine Umsätze sind von der Umsatzsteuer befreit."@de ;
+    skos:scopeNote
+        "Held by the person (legal entity), not by a single activity: the enterprise of one person comprises all their activities (§ 2 para. 1 UStG). Changes are dated; the earlier status stays. Not: a trade or freelance activity (Trade, Freelance)."@en ,
+        "Gehört zur Person (Rechtsträger), nicht zu einer einzelnen Tätigkeit: Das Unternehmen einer Person umfasst alle ihre Tätigkeiten (§ 2 Abs. 1 UStG). Ein Wechsel hat ein Datum; der frühere Status bleibt erhalten. Nicht: Gewerbe oder freiberufliche Tätigkeit (Gewerbe, Freiberuflich)."@de .
+
+at:standard-vat
+    a skos:Concept , ont:EntrepreneurTrait ;
+    skos:inScheme rec:actor-trait ; skos:topConceptOf rec:actor-trait ;
+    skos:prefLabel "Standard VAT taxation"@en , "Regelbesteuerung"@de ;
+    skos:definition
+        "The entrepreneur does not apply the small business rule of § 19 UStG: the turnover is taxed under the general VAT provisions."@en ,
+        "Der Unternehmer wendet die Kleinunternehmerregelung nach § 19 UStG nicht an: Seine Umsätze unterliegen der Umsatzsteuer nach den allgemeinen Vorschriften."@de ;
+    skos:scopeNote
+        "E.g. after the limits of § 19 UStG are exceeded or after a waiver. Held by the person (legal entity), like the small business status; the two never overlap in time. Not: tax exemption of single turnovers."@en ,
+        "Z. B. nach Überschreiten der Grenzen des § 19 UStG oder nach einem Verzicht. Gehört wie der Kleinunternehmerstatus zur Person (Rechtsträger); beide überlappen zeitlich nie. Nicht: Steuerbefreiung einzelner Umsätze."@de .

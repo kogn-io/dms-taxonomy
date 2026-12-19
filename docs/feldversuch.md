@@ -22,7 +22,9 @@ Repository; **Lauf, Unterlagen und Protokolle bleiben privat beim Anwender.**
    haushalt: Haushalt Mustermann/Muster (Erika Mustermann, Max Muster)
    fiesta: Gegenstand, Fahrzeug, Ford Fiesta, Kennzeichen AB-CD 123, Eigentümerin Erika, Stamm haushalt
    police-vertrag: Verhältnis, Kfz-Versicherung, Beispiel-Versicherung AG, Police VS-0000-000, am Gegenstand fiesta
+   stapel: Jahr
    ```
+   (Die Zeile `stapel:` ist optional und beantwortet die Frage nach der Gliederung der Belegstapel.)
 
    Ohne diese Datei findet der Agent keinen Stamm und fragt bei jeder Unterlage danach.
 4. **Rechte des Agenten begrenzen:** lesen darf er den Klon (`vocab/` und `docs/`) und `unterlagen/`, schreiben nur
@@ -106,12 +108,13 @@ Bestimme nur, was im Dokument steht oder aus den bekannten Einzelfällen folgt:
   ({"kind": IRI der Art, "known": Kennung aus den bekannten Einzelfällen oder null, "nameFeature":
   Wert des benennenden Merkmals oder null}) oder null, wenn die Ebene nicht vorkommt. Ein Record
   hat höchstens einen Ort (E11); er liegt bei dem Verhältnis, das er begründet oder erfüllt
-  (E15). Die Art muss in der Art-Datei stehen; wähle die engste passende Art (eine mit skos:broader auf die allgemeinere).
+  (E15). Die Art muss in der Art-Datei stehen; gibt es eine engere Art (skos:broader auf die
+  allgemeinere), wähle die engste passende.
 - effect: "establishes", "amends", "terminates" (der Record begründet, ändert oder beendet das
   Verhältnis aus attachedTo.relationship) oder null. Eine Rechnung begründet eine Zahlungspflicht
   (Leistung); die Leistung führt dieses Protokoll nicht.
 - retention.suggested: IRIs aus vocab/retention-category.ttl. Quellen, die du zusammenführst:
-  ont:suggestedRetentionCategory der Verhältnisart (oder Leistungsart) aus attachedTo, dann die
+  ont:suggestedRetentionCategory der Verhältnisart aus attachedTo, dann die
   scopeNote der Kategorien (eine oder mehrere, auch warranty o. Ä., wenn sie nach scopeNote
   passen); nichts passt: leeres Array. Das ist ein Vorschlag (E29): Ob eine
   gesetzliche Pflicht gilt, hängt von der Verwendung ab (E13); schreib das in "note".
@@ -133,23 +136,26 @@ Vorgang › Zeit. Je Ebene gilt:
 3. Verhältnis (attachedTo.relationship): Hat die Art ont:hasOwnFolder true, liegt dort ein Ordner
    unter dem Ordner des Gegenstands (ont:appliesTo der Art; Bereich folgt dann aus dessen Art)
    oder, ohne ont:appliesTo, im Bereich ont:folderArea der Art; Name nach ihrem
-   ont:folderNameFeature. Bei hasOwnFolder false liegt der Record im Ordner des Gegenstands, im
+   ont:folderNameFeature (der Name ist der Wert des Merkmals, nicht der Name der Art). Bei hasOwnFolder false liegt der Record im Ordner des Gegenstands, im
    Bereich oder, ohne beides, im Belegstapel.
 4. Vorgang (attachedTo.proceeding): Ordner unter dem Verhältnis (ont:appliesToRelationship) oder
    Gegenstand (ont:appliesTo) der Vorgangsart, benannt nach ihrem ont:folderNameFeature. Unter
    einem Vorgang gibt es keinen Zeitordner (E12, E16).
 5. Einzelgeschäft ohne Laufzeit (Tanken, Kassenbon, Werkstattbeleg): kein eigener Ordner, sondern
-   der Belegstapel am Ding, sonst am Stamm (E17). Die Art nennt es in ihrer scopeNote.
+   der Belegstapel am Ding, sonst am Stamm (E17); er gilt auch für ein Einzelgeschäft ganz ohne Ding.
+   Die Art nennt es in ihrer scopeNote.
 6. Zeit: Das Vokabular nennt (Stand 0.1.0) keine Zeitgliederung je Dokumenttyp und legt nicht
    fest, ob ein Belegstapel nach Jahr oder Monat gegliedert wird (E12, E17). "timeFolder" ist
    deshalb null, außer bei einem Record im Belegstapel, dessen Gliederung der Mensch beantwortet
    hat: dann das Jahr ("2026") oder der Monat ("2026-11") des Belegdatums, wie er gewählt hat.
    Liegt der Record im Belegstapel, fragst du den Menschen nach Jahr oder Monat (Empfehlung null,
    weil das Vokabular keine gibt) und schreibst einmal je Lauf eine Feedback-Zeile "rule-fails"
-   mit dem concept der Art, an der der Stapel hängt; sonst fragst du nicht. Ohne Antwort bleibt
+   mit dem concept der Art, an der der Stapel hängt (am Stamm: null); sonst fragst du nicht. Steht
+   in den bekannten Einzelfällen eine Zeile "stapel: Jahr" oder "stapel: Monat", gilt sie und du
+   fragst nicht. Ohne Antwort bleibt
    "timeFolder" null und "human" null. Leite die Zeit nie aus deiner Erfahrung mit anderen
    Ablagesystemen ab. Der Belegstapel heißt "Belege" (E17).
-7. Record ohne Ding (attachedTo ganz null): er liegt direkt im Bereich (E11), den die scopeNote
+7. Sonstiger Record ohne Ding (attachedTo ganz null, kein Einzelgeschäft, etwa ein Ausweis): er liegt direkt im Bereich (E11), den die scopeNote
    eines Bereichs in vocab/private.ttl oder vocab/business.ttl eindeutig nennt. Nennt keiner ihn
    eindeutig: Frage an den Menschen und Feedback "missing"; den Belegstapel des Stamms nimmst du
    nur, wenn der Mensch es sagt.
@@ -175,7 +181,7 @@ REGELN FÜR NULL
   bekannten Einzelfällen gefunden hast.
 
 AUSGABE
-Datei <PROTOKOLL_ORDNER>/einordnung-<Unterlagenname>.json: ein JSON-Objekt, UTF-8, in genau
+Datei <PROTOKOLL_ORDNER>/einordnung-<Unterlagenname ohne Endung>.json: ein JSON-Objekt, UTF-8, in genau
 diesem Aufbau (Schlüssel nicht umbenennen, nichts weglassen, was für isRecord true gilt). Du
 schreibst die Datei erst, nachdem der Mensch die Fragen beantwortet hat (oder ohne Antworten,
 wenn er nicht antwortet), einmal und vollständig; was die Antworten ändern, ist schon eingearbeitet.
@@ -209,8 +215,8 @@ beschreiben die Kette dorthin. Ein Eintrag hat die Form {"kind": "<IRI>", "known
 "name" der Ordnername, "because" die Eigenschaft der Art, aus der die Stufe folgt (etwa
 "ont:folderArea der Art Fahrzeug"), nicht ein Freitext. "complete" ist true, wenn jede Stufe bis
 zum Ort des Records einen Namen hat; die Zeit zählt nicht dazu. "receivedDate" ist das
-Eingangsdatum der Mail aus ihrem Kopf, sonst null; es ersetzt nie ein Belegdatum. Den Dateinamen
-bildest du aus dem Namen der Unterlage ohne Endung plus ".json".
+Eingangsdatum der Mail aus ihrem Kopf, sonst null; es ersetzt nie ein Belegdatum. Den Der Ordnername von Stamm und Bereich ist die Bezeichnung aus den bekannten Einzelfällen
+bzw. das skos:prefLabel@de des Bereichs.
 
 FEEDBACK
 Schreib Feedback-Zeilen (JSON Lines) nach <VOKABULAR_ORDNER>/docs/feedback.md in die Datei
@@ -237,7 +243,7 @@ VERBOTEN
 
 ABSCHLUSS
 Gib dem Menschen eine kurze Tabelle: je Bestandteil Record ja/nein, Dokumenttyp, abgeleiteter
-Pfad, offene Fragen. Danach die Fragen aus needsHuman. Nenne die geschriebenen Dateien.
+Pfad, offene Fragen. Danach die Fragen aus needsHuman. Warte dann auf die Antworten, arbeite sie ein, schreibe erst danach die Dateien und nenne sie.
 ````
 
 ## Durchspiel mit erfundenen Daten
@@ -309,7 +315,8 @@ Brief der Beispiel-Versicherung AG vom 30.11.2026: Beitragsrechnung für die Kfz
 
 Der Brief liegt in einem Verhältnis mit eigenem Ordner; deshalb kein Belegstapel, also kein
 Zeitordner-Problem, und nichts gibt Anlass zu einer Frage. Der Pfad lautet
-Haushalt Mustermann/Muster › Mobilität › Ford Fiesta › Kfz-Versicherung: Beispiel-Versicherung AG.
+Haushalt Mustermann/Muster › Mobilität › Ford Fiesta › Beispiel-Versicherung AG (Ordner der Art
+Kfz-Versicherung; der Ordnername ist der Versicherer).
 
 ### Unterlage 2: E-Mail (`mail-0001.eml`) mit zwei Anhängen
 
@@ -395,9 +402,9 @@ ableitbar war (kein Name, kein Betrag, keine Nummer im Fall):
 {"kind":"rule-fails","concept":"https://w3id.org/kognio/records/item-kind/vehicle","version":"0.1.0","date":"2026-12-02","case":"Werkstattrechnung für ein Fahrzeug im Belegstapel des Fahrzeugs; die Vokabulare sagen nicht, ob der Stapel nach Jahr oder Monat gegliedert wird.","suggestion":"Gliederung des Belegstapels (Jahr oder Monat) festlegen."}
 ```
 
-Abweichen dürfen Formulierungen von `reason`, `because` und `note`, `label`, `recommendation`,
-die Reihenfolge der Bestandteile sowie `retention.suggested` (die Werkstattrechnung darf zusätzlich
+Abweichen dürfen Formulierungen von `reason`, `because` (auch Freitext bei Stamm und Stapel) und `note`, `label`, `recommendation`,
+die Reihenfolge der Bestandteile, `recommendation` (null), `identifiers`, `effect` sowie `retention.suggested` (die Werkstattrechnung darf zusätzlich
 `warranty` tragen) und `actorCategories` (der Versicherer darf zusätzlich `company` tragen). Auch `part`, `source.medium` und `identifiers.other[].kind` dürfen abweichen. Nicht
 abweichen dürfen: `isRecord`, `documentType`, `documentDate`, `attachedTo.*.kind`, die Pfadstufen
-und ihre Namen, `timeFolder` (immer `null`) sowie die Frage nach dem Stapel nur bei der
-Werkstattrechnung.
+und ihre Namen, `timeFolder` (`null` beim Brief, `"2026"` bei der Werkstattrechnung nach Antwort A) sowie die
+Frage nach dem Stapel nur bei der Werkstattrechnung.

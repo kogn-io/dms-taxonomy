@@ -35,10 +35,10 @@ pk:claim
     skos:prefLabel "Insurance claim"@en , "Schadensfall"@de ;
     skos:definition "The settlement of a loss under an insurance policy."@en ,
         "Die Regulierung eines Schadens aus einer Versicherung."@de ;
-    skos:scopeNote "E.g. claim report, expert opinion, settlement. Lies below an insurance relationship."@en ,
-        "Z. B. Schadensmeldung, Gutachten, Regulierung. Liegt unter einem Versicherungsverhältnis."@de ;
+    skos:scopeNote "E.g. claim report, expert opinion, settlement. Lies below an insurance relationship; not below health insurance, whose reimbursement runs through the treatment case. Includes term life insurance (benefit for surviving dependants)."@en ,
+        "Z. B. Schadensmeldung, Gutachten, Regulierung. Liegt unter einem Versicherungsverhältnis; nicht unter Kranken- und Zusatzversicherung, deren Erstattung über den Behandlungsfall läuft. Auch Risikolebensversicherung (Leistungsfall der Hinterbliebenen)."@de ;
     ont:appliesToRelationship rk:building-insurance , rk:contents-insurance , rk:liability-insurance , rk:legal-protection-insurance ,
-        rk:accident-insurance , rk:disability-insurance , rk:car-insurance , rk:device-insurance , rk:pet-insurance ,
+        rk:accident-insurance , rk:term-life-insurance , rk:disability-insurance , rk:car-insurance , rk:device-insurance , rk:pet-insurance ,
         rk:business-contents-insurance , rk:professional-liability ;
     ont:folderNameFeature "Datum und Anlass"@de , "date and cause"@en .
 

@@ -354,6 +354,8 @@ def validate_ontology(g):
             if not (count(c, ONT.appliesTo) + count(c, ONT.appliesToRelationship)):
                 errors.append(f"{local(str(c))}: {term_name(cls)} needs ont:appliesToRelationship or "
                               "ont:appliesTo (E35)")
+    for c in sorted(set(g.subjects(ONT.appliesTo, None)) & set(g.subjects(ONT.appliesToRelationship, None))):
+        errors.append(f"{local(str(c))}: states ont:appliesTo or ont:appliesToRelationship, not both (E35)")
     for c in sorted(g.subjects(RDF.type, ONT.ProceedingKind)):
         feature_ok(c, local(str(c)))
     # Module (E35): every kind names exactly one module.

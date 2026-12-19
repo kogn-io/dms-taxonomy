@@ -476,8 +476,8 @@ ont:appliesToRelationship
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "applies to relationship"@en , "gilt für Verhältnisart"@de ;
     rdfs:comment
-        "Relationship kind below which a proceeding kind or term kind lies (service charge statement below tenancy, income tax return below income tax). Several values are allowed; each target has its own folder. Applies along skos:broader downwards. Which concrete relationship a proceeding hangs on is instance data and not yet modelled (E35)."@en ,
-        "Verhältnisart, unter der eine Vorgangsart oder Terminart liegt (Nebenkostenabrechnung unter Mietverhältnis, Einkommensteuererklärung unter Einkommensteuer). Mehrere Werte sind erlaubt; jedes Ziel hat einen eigenen Ordner. Gilt entlang skos:broader abwärts. Welches konkrete Verhältnis ein Vorgang trägt, ist Instanzdatum und noch nicht modelliert (E35)."@de ;
+        "Relationship kind below which a proceeding kind or term kind lies (service charge statement below tenancy, income tax return below income tax). A kind states either this or ont:appliesTo, never both. Several values are allowed; each target has its own folder. Applies along skos:broader downwards. Which concrete relationship a proceeding hangs on is instance data and not yet modelled (E35)."@en ,
+        "Verhältnisart, unter der eine Vorgangsart oder Terminart liegt (Nebenkostenabrechnung unter Mietverhältnis, Einkommensteuererklärung unter Einkommensteuer). Eine Art nennt entweder diese Eigenschaft oder ont:appliesTo, nie beide. Mehrere Werte sind erlaubt; jedes Ziel hat einen eigenen Ordner. Gilt entlang skos:broader abwärts. Welches konkrete Verhältnis ein Vorgang trägt, ist Instanzdatum und noch nicht modelliert (E35)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ProceedingKind ont:TermKind ) ] ;
     rdfs:range ont:RelationshipKind .
 

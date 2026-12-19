@@ -631,7 +631,7 @@ rk:artists-social-insurance
     skos:scopeNote "E.g. notice of insurance obligation, contribution notice, annual income estimate (due 1 December). Not: the levy a business pays as a user of artistic work (Artists' social levy)."@en ,
         "Z. B. Feststellungsbescheid, Beitragsbescheid, jährliche Einkommensmeldung (zum 1. Dezember). Nicht: die Abgabe, die ein Betrieb als Verwerter künstlerischer Leistungen zahlt (Künstlersozialabgabe)."@de ;
     ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Träger"@de , "institution"@en .
+    ont:folderNameFeature "Künstlersozialkasse (Versicherung)"@de , "Künstlersozialkasse (insurance)"@en .
 
 rk:artists-social-levy
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;
@@ -642,7 +642,7 @@ rk:artists-social-levy
     skos:scopeNote "E.g. registration as a user, annual report of the fees (due 31 March), levy notice. Affects any business that commissions artistic work, also a later company. Not: the insurance of the artist (Artists' social insurance)."@en ,
         "Z. B. Anmeldung als Verwerter, jährliche Meldung der Honorare (zum 31. März), Abgabebescheid. Trifft jede Geschäftstätigkeit, die künstlerische Leistungen beauftragt, auch eine spätere Gesellschaft. Nicht: die Versicherung des Künstlers (Künstlersozialversicherung)."@de ;
     ont:ground lg:statute ; ont:folderArea prv:work-income ; ont:hasOwnFolder true ;
-    ont:folderNameFeature "Träger"@de , "institution"@en .
+    ont:folderNameFeature "Künstlersozialabgabe"@de , "artists' social levy"@en .
 
 rk:occupational-accident-insurance
     a skos:Concept , ont:RelationshipKind ; skos:inScheme rec:relationship-kind ; skos:topConceptOf rec:relationship-kind ;

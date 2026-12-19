@@ -147,7 +147,8 @@ def version_errors(g, node, name, what):
     vs = list(g.objects(node, OWL.versionInfo))
     if len(vs) != 1:
         return [f"{name}: {what} needs exactly one owl:versionInfo"]
-    if not VERSION_RE.match(str(vs[0])):
+    v = vs[0]
+    if not isinstance(v, Literal) or v.language or v.datatype or not VERSION_RE.fullmatch(str(v)):
         return [f"{name}: owl:versionInfo {str(vs[0])!r} is not a version like 0.1.0"]
     return []
 

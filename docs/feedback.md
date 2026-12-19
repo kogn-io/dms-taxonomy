@@ -50,7 +50,7 @@ Der Satz sagt, was für ein Ding oder Dokument es war, nie wessen.
 ### Beispiele
 
 ```jsonl
-{"kind":"human-corrected","concept":"https://w3id.org/kognio/records/doctype/invoice","other":"https://w3id.org/kognio/records/doctype/reminder","version":"0.1.0","date":"2026-12-20","case":"Zahlungserinnerung eines Stromanbieters, die Anwendung hielt sie für eine Mahnung.","suggestion":"Scope note der Mahnung gegen die Zahlungserinnerung abgrenzen."}
+{"kind":"human-corrected","concept":"https://w3id.org/kognio/records/doctype/invoice","other":"https://w3id.org/kognio/records/doctype/reminder","version":"0.1.0","date":"2026-12-20","case":"Rechnung mit Hinweis auf einen offenen Vorbetrag, die Anwendung hielt sie für eine Mahnung.","suggestion":"Scope note der Mahnung gegen die Rechnung mit Vorbetrag abgrenzen."}
 {"kind":"missing","concept":null,"version":"0.1.0","date":"2026-12-20","case":"Bescheid über die Befreiung vom Rundfunkbeitrag; kein Dokumenttyp passt.","suggestion":"Neuer Dokumenttyp unter Verwaltung, Beleg einer Befreiung."}
 {"kind":"rule-fails","concept":"https://w3id.org/kognio/records/retention-category/warranty","version":"0.1.0","case":"Kaufbeleg für ein Gerät ohne Lieferdatum; das Startereignis der Gewährleistung ist nicht ableitbar.","suggestion":null}
 ```
@@ -62,5 +62,4 @@ Der Satz sagt, was für ein Ding oder Dokument es war, nie wessen.
 Jedes Schema und die Ontologie tragen `owl:versionInfo`; der Viewer zeigt sie an (Fußzeile und
 unter der Definition des Schemas), die Prüfung in `tools/build.py` verlangt genau einen Wert der
 Form `MAJOR.MINOR.PATCH`. Alle Dateien eines Stands tragen dieselbe Version. Bis 1.0
-(Feldversuch) ist das `0.1.0`; sie wird erhöht, wenn Konzepte umbenannt, verschoben oder
-gelöscht werden, damit Einträge einer Version zugeordnet werden können.
+(Feldversuch) ist das `0.1.0`; ab wann und wie sie erhöht wird, ist noch nicht festgelegt.

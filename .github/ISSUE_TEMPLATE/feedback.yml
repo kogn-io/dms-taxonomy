@@ -21,9 +21,12 @@ body:
   - type: input
     id: concept
     attributes:
-      label: Betroffenes Konzept (IRI) oder „fehlt“
-    validations:
-      required: true
+      label: Betroffenes Konzept (IRI), bei „missing“ das nächstliegende oder leer
+  - type: input
+    id: other
+    attributes:
+      label: Zweites Konzept (IRI), falls vorhanden
+      description: Bei human-corrected der ursprüngliche Vorschlag, bei ambiguous das zweite passende Konzept.
   - type: input
     id: version
     attributes:

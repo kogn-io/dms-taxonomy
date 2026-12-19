@@ -23,7 +23,7 @@ Checks (build fails on any error):
     performance kinds cycle and/or duration with start event (E25), values come from the right
     vocabulary
   - proceeding and term kinds state where they lie (ont:appliesToRelationship to a relationship kind with
-    own folder, or ont:appliesTo), a proceeding kind names its folder; every kind has exactly one ont:module (E35)
+    own folder, or ont:appliesTo), a proceeding kind names its folder; every item, relationship, proceeding and term kind has exactly one ont:module (E35)
   - domains and ranges are stated only in vocab/ontology.ttl; vocab/alignment.ttl holds only
     rdfs:subClassOf and rdfs:subPropertyOf
   - instances (only in docs/entwurf/beispiele/) match their kind
@@ -334,9 +334,10 @@ def validate_ontology(g):
     for c, o in g.subject_objects(ONT.appliesTo):
         if (o, RDF.type, ONT.ItemKind) not in g:
             errors.append(f"{local(str(c))}: ont:appliesTo must point to an item kind, not {local(str(o))}")
-        elif (c, RDF.type, ONT.RelationshipKind) in g and (o, ONT.hasOwnFolder, Literal(True)) not in g:
+        elif ({ONT.RelationshipKind, ONT.ProceedingKind} & set(g.objects(c, RDF.type))
+              and (o, ONT.hasOwnFolder, Literal(True)) not in g):
             # Its folder or, without own folder, its records lie in the folder of the item (E23).
-            errors.append(f"{local(str(c))}: ont:appliesTo of a relationship kind must point to an item kind "
+            errors.append(f"{local(str(c))}: ont:appliesTo of a relationship or proceeding kind must point to an item kind "
                           f"with own folder, {local(str(o))} has none")
     # Places of proceeding and term kinds (E35): below a relationship kind (ont:appliesToRelationship, with
     # own folder) or at an item kind (ont:appliesTo); a proceeding kind also names its folder.

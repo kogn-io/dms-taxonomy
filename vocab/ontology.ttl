@@ -485,7 +485,7 @@ ont:module
     a owl:ObjectProperty ; rdfs:isDefinedBy rec:ontology ;
     rdfs:label "module"@en , "Modul"@de ;
     rdfs:comment
-        "Module of the taxonomy that first needs this kind: private household, business core or sole activity extension; concept of the module vocabulary. Exactly one per kind; a later module that also uses it does not change it (E35)."@en ,
+        "Module of the taxonomy that first needs this kind: private household, business core or extension sole activity; concept of the module vocabulary. Exactly one per kind; a later module that also uses it does not change it (E35)."@en ,
         "Modul der Taxonomie, das diese Art als erstes braucht: Privathaushalt, Geschäft-Kern oder Erweiterung Einzeltätigkeit; Konzept aus dem Vokabular Modul. Genau eines je Art; ein späteres Modul, das sie ebenfalls nutzt, ändert es nicht (E35)."@de ;
     rdfs:domain [ a owl:Class ; owl:unionOf ( ont:ItemKind ont:RelationshipKind ont:ProceedingKind ont:TermKind ) ] ;
     rdfs:range skos:Concept .

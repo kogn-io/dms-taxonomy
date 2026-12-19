@@ -44,7 +44,7 @@ geschäftlich ist kein Ordner, sondern die Facette Verwendung.
 Die Module sagen, welche Arten für wen relevant sind, nicht, wo ein Ordner liegt. Die Arten
 selbst stehen in je einem Vokabular je Artklasse (E31): `vocab/item-kind.ttl` (Gegenstände),
 `vocab/relationship-kind.ttl` (Verhältnisse), `vocab/proceeding-kind.ttl` (Vorgänge) und
-`vocab/term-kind.ttl` (Leistungen und Stichtage). Jede Art nennt ihr Modul selbst (`ont:module`, Wert aus
+`vocab/term-kind.ttl` (Leistungen und Stichtage). Jede Gegenstands-, Verhältnis-, Termin- und Vorgangsart nennt ihr Modul selbst (`ont:module`, Wert aus
 `vocab/module.ttl`, E35); Vorgangs- und Terminarten nennen die Verhältnisart, unter der sie liegen.
 
 ## Zielmodell (Entwurf)
@@ -69,7 +69,7 @@ Als Turtle umgesetzt (Entwurf):
   Akteur, Gegenstand, Verhältnis, Termin mit Leistung, Gestaltungsfrist und Stichtag, Vorgang, Dokument);
   HTML-Darstellung mit Ankern unter `ontology/` im Viewer.
 - [`vocab/alignment.ttl`](vocab/alignment.ttl): Verknüpfung zu RiC-O, PROV-O und DCTERMS.
-- Vokabulare `usage`, `start-event`, `legal-ground`, `retention-category`.
+- Vokabulare `usage`, `start-event`, `legal-ground`, `retention-category`, `module`.
 - Artvokabulare `item-kind`, `relationship-kind`, `proceeding-kind`, `term-kind` für den
   Feldversuch; Fälle, die das Modell noch nicht abbildet:
   [`docs/entwurf/offene-faelle.md`](docs/entwurf/offene-faelle.md).

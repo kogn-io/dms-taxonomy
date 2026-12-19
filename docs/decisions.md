@@ -418,7 +418,7 @@ benennt. Beispiel: Die Nebenkostenabrechnung liegt unter Wohnraum- und Gewerbemi
 dem Abrechnungsjahr; die Abgabe der Einkommensteuererklärung liegt unter dem Verhältnis Einkommensteuer.
 `tools/build.py` verlangt für jede Vorgangs- und Terminart einen Platz, für jede Vorgangsart genau ein
 Merkmal je Sprache und für jedes Ziel einen eigenen Ordner. Welches konkrete Verhältnis ein einzelner
-Vorgang trägt, ist Instanzdatum und noch nicht modelliert (eigenes Issue).
+Vorgang trägt, ist Instanzdatum und noch nicht modelliert (#28).
 
 Das Modul einer Art sagt `ont:module` (Wert aus `vocab/module.ttl`: `private`, `business-core`,
 `sole-activity`), genau eines je Art: das erste Modul, das sie braucht. Eine Art, die auch ein Betrieb

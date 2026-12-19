@@ -15,7 +15,7 @@ und geplante Arbeit sind GitHub-Issues, nicht Markdown-Listen.
   zweiten Schicht, `alignment.ttl` die Verknüpfung zu RiC-O, PROV-O und DCTERMS; `ontology`,
   `alignment` und `vocab` sind als Schema-Slug gesperrt.
 - `vocab/module.ttl`: die Module als Wertebereich von `ont:module` (E35); `module` ist als Schema-Slug
-  belegt. Jede Art trägt genau ein Modul, das erste, das sie braucht.
+  belegt. Jede Gegenstands-, Verhältnis-, Termin- und Vorgangsart trägt genau ein Modul, das erste, das sie braucht.
 - `tools/build.py`: prüft die Vokabulare und die Beispiele und erzeugt `_site/` (Viewer,
   `data.json`, eine Seite je Konzept unter seinem IRI-Pfad, `ontology/` mit Ankern je Klasse und
   Eigenschaft, Kopie der Turtle-Dateien).

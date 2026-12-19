@@ -1,0 +1,115 @@
+@prefix owl:     <http://www.w3.org/2002/07/owl#> .
+@prefix rdfs:    <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd:     <http://www.w3.org/2001/XMLSchema#> .
+@prefix ont:     <https://w3id.org/kognio/records/ontology#> .
+@prefix dt:      <https://w3id.org/kognio/records/doctype/> .
+@prefix rk:      <https://w3id.org/kognio/records/relationship-kind/> .
+@prefix use:     <https://w3id.org/kognio/records/usage/> .
+@prefix at:      <https://w3id.org/kognio/records/actor-trait/> .
+@prefix ac:      <https://w3id.org/kognio/records/actor-category/> .
+@prefix ex:      <https://example.org/records/einzeltaetigkeit/> .
+
+# Beispiel Einzeltätigkeit: Erika betreibt einen Keramikshop (Gewerbe) und gibt Töpferkurse
+# (freiberuflich). Erfundene Daten; die Ableitung steht in einzeltaetigkeit.md. Die Merkmale stehen in
+# vocab/actor-trait.ttl, die Kategorien in vocab/actor-category.ttl; "python3 tools/build.py" prüft die
+# Instanzen gegen sie. Instanzen legt ein Ablagesystem an, nie das öffentliche Repo (E10).
+
+# --- Instanzen (erfunden) ---
+
+ex:haushalt a ont:Household ; rdfs:label "Haushalt Mustermann" .
+ex:erika a ont:LegalEntity ; rdfs:label "Erika Mustermann" ; ont:memberOfHousehold ex:haushalt ;
+    # Kleinunternehmerin bis 31.12.2026, ab 01.01.2027 Regelbesteuerung: zwei Zuordnungen am Rechtsträger,
+    # weil es ein Unternehmen je Person gibt (§ 2 Abs. 1 UStG; E36). Der Wechsel überschreibt nichts.
+    ont:hasTrait ex:status-kleinunternehmer , ex:status-regelbesteuerung .
+
+ex:finanzamt a ont:Actor ; rdfs:label "Finanzamt Musterstadt" ; ont:actorCategory ac:authority .
+ex:gewerbeamt a ont:Actor ; rdfs:label "Gewerbeamt Musterstadt" ; ont:actorCategory ac:authority .
+ex:gemeinde a ont:Actor ; rdfs:label "Stadt Musterstadt" ; ont:actorCategory ac:authority .
+ex:toepferschule a ont:Actor ; rdfs:label "Töpferschule Musterstadt GmbH" ; ont:actorCategory ac:company .
+
+ex:status-kleinunternehmer
+    a ont:TraitAssignment ; ont:trait at:small-business ;
+    ont:validFrom "2024-05-02"^^xsd:date ; ont:validUntil "2026-12-31"^^xsd:date .
+ex:status-regelbesteuerung
+    a ont:TraitAssignment ; ont:trait at:standard-vat ;
+    ont:validFrom "2027-01-01"^^xsd:date .
+
+# Die Tätigkeiten sind keine neuen Dinge, sondern Verhältnisse der Art "Selbstständige Tätigkeit"
+# (Ordner "Arbeit & Einkommen / Keramikshop"). Gewerbe und freiberuflich hängen dort, weil das Recht
+# sie je Tätigkeit festmacht (§ 15, § 18 Abs. 1 Nr. 1 EStG; § 2 GewStG; E36).
+ex:keramikshop
+    a ont:Relationship ; ont:kind rk:self-employment ;
+    rdfs:label "Keramikshop" ;
+    ont:party ex:erika ; ont:counterparty ex:gewerbeamt ;
+    ont:validFrom "2024-05-02"^^xsd:date ;
+    ont:hasTrait [ a ont:TraitAssignment ; ont:trait at:trade ; ont:validFrom "2024-05-02"^^xsd:date ] .
+
+ex:toepferkurse
+    a ont:Relationship ; ont:kind rk:self-employment ;
+    rdfs:label "Töpferkurse" ;
+    ont:party ex:erika ; ont:counterparty ex:finanzamt ;
+    ont:validFrom "2025-09-01"^^xsd:date ;
+    ont:hasTrait [ a ont:TraitAssignment ; ont:trait at:freelance ; ont:validFrom "2025-09-01"^^xsd:date ] .
+
+# Umsatzsteuer: eine je Person, nicht je Tätigkeit. Der Statuswechsel liegt als Beleg hier.
+ex:umsatzsteuer
+    a ont:Relationship ; ont:kind rk:vat ;
+    rdfs:label "Umsatzsteuer" ;
+    ont:party ex:erika ; ont:counterparty ex:finanzamt ;
+    ont:validFrom "2024-05-02"^^xsd:date .
+
+# Gewerbesteuer: nur der Keramikshop ist ein Gewerbebetrieb; die Töpferkurse sind freiberuflich.
+ex:gewerbesteuer
+    a ont:Relationship ; ont:kind rk:trade-tax ;
+    rdfs:label "Stadt Musterstadt" ;
+    ont:party ex:erika ; ont:counterparty ex:gemeinde ;
+    ont:validFrom "2024-05-02"^^xsd:date .
+
+ex:dok-gewerbeanmeldung
+    a ont:Record ;
+    ont:documentType dt:application ; ont:documentDate "2024-05-02"^^xsd:date ;
+    ont:sender ex:erika ;
+    ont:establishes ex:keramikshop ;
+    ont:attachedTo ex:keramikshop .
+
+# Der Fragebogen zur steuerlichen Erfassung begründet den Status Kleinunternehmerin.
+ex:dok-fragebogen
+    a ont:Record ;
+    ont:documentType dt:application ; ont:documentDate "2024-05-10"^^xsd:date ;
+    ont:sender ex:erika ;
+    ont:establishes ex:status-kleinunternehmer ;
+    ont:attachedTo ex:keramikshop .
+
+# Die Verzichtserklärung an das Finanzamt (§ 19 Abs. 3 UStG) begründet die Regelbesteuerung und beendet den
+# Kleinunternehmerstatus; sie liegt bei der Umsatzsteuer, die es nur einmal gibt.
+ex:dok-wechsel
+    a ont:Record ;
+    ont:documentType dt:correspondence ; ont:documentDate "2026-11-20"^^xsd:date ;
+    ont:sender ex:erika ;
+    ont:establishes ex:status-regelbesteuerung ;
+    ont:terminates ex:status-kleinunternehmer ;
+    ont:attachedTo ex:umsatzsteuer .
+
+# Der Gewerbesteuer-Messbescheid betrifft nur den Shop: Er liegt bei der Gewerbesteuer und verweist auf den Shop.
+ex:dok-messbescheid
+    a ont:Record ;
+    ont:documentType dt:notice ; ont:documentDate "2025-08-14"^^xsd:date ;
+    ont:sender ex:finanzamt ;
+    ont:attachedTo ex:gewerbesteuer ;
+    ont:refersTo ex:keramikshop .
+
+# Der Kursvertrag ist ein Geschäftsvorfall: Er liegt bei der Kundenbeziehung (Bereich Kunden), nicht im Ordner
+# der Tätigkeit. Die betriebliche Verwendung verweist auf die Töpferkurse (E19, E36).
+ex:kunde-toepferschule
+    a ont:Relationship ; ont:kind rk:client-relationship ;
+    rdfs:label "Töpferschule Musterstadt GmbH" ;
+    ont:party ex:erika ; ont:counterparty ex:toepferschule ;
+    ont:validFrom "2025-09-01"^^xsd:date ;
+    ont:hasUsage [ a ont:UsageAssignment ; ont:usage use:business ; ont:forActivity ex:toepferkurse ;
+                   ont:share 1 ; ont:validFrom "2025-09-01"^^xsd:date ] .
+
+ex:dok-kursvertrag
+    a ont:Record ;
+    ont:documentType dt:contract ; ont:documentDate "2025-09-01"^^xsd:date ;
+    ont:sender ex:toepferschule ;
+    ont:attachedTo ex:kunde-toepferschule .

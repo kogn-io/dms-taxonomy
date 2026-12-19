@@ -32,6 +32,15 @@ ex:max a ont:LegalEntity ; rdfs:label "Max Muster" ; ont:memberOfHousehold ex:ha
 ex:versicherer a ont:Actor ; rdfs:label "Beispiel-Versicherung AG" .
 ex:hauptzollamt a ont:Actor ; rdfs:label "Hauptzollamt (Kfz-Steuer)" .
 
+# Die Tätigkeit hinter der betrieblichen Verwendung ist das Verhältnis "Selbstständige Tätigkeit"
+# (Ordner "Arbeit & Einkommen / Keramikshop", E19, E36); die Verwendung verweist darauf.
+ex:gewerbeamt a ont:Actor ; rdfs:label "Gewerbeamt Musterstadt" .
+ex:keramikshop
+    a ont:Relationship ; ont:kind rk:self-employment ;
+    rdfs:label "Keramikshop" ;
+    ont:party ex:erika ; ont:counterparty ex:gewerbeamt ;
+    ont:validFrom "2024-05-02"^^xsd:date .
+
 # Das Auto wird zu 40 % privat und zu 60 % für den Keramikshop genutzt (E13, E19); über 50 %
 # betrieblich ist es notwendiges Betriebsvermögen. Es liegt trotzdem
 # einmal im Baum, unter Mobilität (E24). Die Verwendung erbt jedes Dokument von Gegenstand und Verhältnis.
@@ -42,7 +51,7 @@ ex:fiesta
     ont:ownedBy ex:erika ;
     ont:hasUsage
         [ a ont:UsageAssignment ; ont:usage use:private ; ont:share 0.4 ; ont:validFrom "2025-03-14"^^xsd:date ] ,
-        [ a ont:UsageAssignment ; ont:usage use:business ; ont:activity "Keramikshop" ;
+        [ a ont:UsageAssignment ; ont:usage use:business ; ont:forActivity ex:keramikshop ;
           ont:share 0.6 ; ont:validFrom "2025-03-14"^^xsd:date ] ;
     ont:term ex:hu-2025 , ex:hu-2027 .
 

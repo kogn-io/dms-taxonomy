@@ -139,7 +139,7 @@ Unter dem Stamm folgt der Bereich, abgeleitet aus der Art des Dings, darunter da
 die Verhältnisse, die daran hängen: Haushalt › Mobilität › Auto › Kfz-Versicherung. So liegt
 alles zu einem Ding an einer Stelle. Ein gemischt genutztes Fahrzeug liegt einmal im Baum; ob
 und zu welchem Anteil es betrieblich ist, sagt die Facette Verwendung (E13). Was Freiberufler und Gewerbetreibende unterscheidet (Gewerbeanmeldung,
-Buchführungspflicht), sind Pflichten, die von Merkmalen des Akteurs abhängen, kein eigener
+Buchführungspflicht), sind Pflichten, die von Merkmalen des Akteurs abhängen (E36), kein eigener
 Stamm. Die Module der Taxonomie (E2) bleiben: Sie sagen, welche Arten für wen relevant sind,
 nicht, wo ein Ordner liegt.
 
@@ -185,12 +185,12 @@ verbunden durch „Exemplar von“. Das gilt auch für zwei Haushalte: Schließt
 zusammen wohnt, einen gemeinsamen Vertrag, hält jeder Haushalt ein eigenes Exemplar. E11 bleibt
 gewahrt. Ob ein System gleiche Dateien zusammenführt, ist Ablauf.
 
-## E19 Die Tätigkeit einer natürlichen Person ist eine Verwendung
+## E19 Die Tätigkeit einer natürlichen Person ist ein Verhältnis, die Verwendung verweist darauf
 
-Ein Einzelunternehmen oder eine freiberufliche Tätigkeit bekommt keinen eigenen Ordner; die
-Tätigkeit ist ein Wert der Facette Verwendung („betrieblich: Keramikshop“). Kunden und
-Lieferanten liegen direkt unter dem Stamm; bei zwei Tätigkeiten trennt die Facette die
-Gewinnermittlungen. Nur die Anmeldung hat einen Ordner: Die Gewerbeanmeldung liegt in der
+Ein Einzelunternehmen oder eine freiberufliche Tätigkeit bekommt keinen eigenen Stamm; die
+Tätigkeit ist das Verhältnis der Art „Selbstständige Tätigkeit“; die Facette Verwendung nennt
+sie über `ont:forActivity` („betrieblich: Keramikshop“). Kunden und Lieferanten liegen direkt
+unter dem Stamm; bei zwei Tätigkeiten trennt die Facette die Gewinnermittlungen. Der Ordner der Tätigkeit enthält nur ihre Anmeldung: Die Gewerbeanmeldung liegt in der
 Verhältnisart „Selbstständige Tätigkeit“ unter „Arbeit & Einkommen“, benannt nach der Tätigkeit
 („Arbeit & Einkommen / Keramikshop“); Kammer, Künstlersozialkasse und Berufsgenossenschaft liegen
 daneben (E34). Die Geschäftsvorfälle liegen bei ihren Dingen, nicht in diesem Ordner.
@@ -320,7 +320,7 @@ Damit ein Agent „Allianz“ und „Allianz SE“ als denselben Versicherer erk
 Ontologie am Akteur eine Eigenschaft für externe Kennungen, vor allem Wikidata (CC0), wahlweise
 LEI. Die Werte sind Instanzdaten, Organisationen stehen nie im Repo (E3). Die Arten von
 Gegenparteien (Versicherer, Krankenkasse, Kammer) bekommen einen Verweis auf die passende
-Wikidata-Klasse, sobald es ein Vokabular der Akteurskategorien gibt (#22); welche Art eine
+Wikidata-Klasse (`skos:closeMatch` im Vokabular `actor-category`, E36); welche Art eine
 Organisation ist, bestimmt das eigene Vokabular, weil Wikidata darin uneinheitlich ist. Amtliche Listen (GKV-Spitzenverband, BaFin) sind nicht offen
 nachnutzbar, GLEIF kennt keine Kammern und Behörden. Recherche in #10.
 
@@ -406,8 +406,7 @@ Verwendung (E13).
 
 Grund: Ein Bereich nach der Verwendung („betrieblich“) trennt Gleiches und zwingt beim Wechsel der
 Nutzung zum Umzug, wie E24 für Eigentum zeigt. Gesellschaften und Personal regelt eine spätere
-Erweiterung; Akteurskategorien und -merkmale (Gewerbe, Kleinunternehmer) brauchen eine neue
-Eigenschaft der Ontologie und folgen mit #22.
+Erweiterung; Akteurskategorien und -merkmale (Gewerbe, Kleinunternehmer) regelt E36.
 
 ## E35 Platz der Vorgangsarten und Modul der Arten
 
@@ -433,6 +432,37 @@ Die Künstlersozialkasse ist deshalb in zwei Verhältnisarten geteilt: Die Versi
 (Geschäft-Kern; Meldung der Honorare zum 31. März) haben je einen eigenen Ordner. Ihre Fristen sind noch
 keine Terminarten. Verworfen: ein Modul je Schema (E31) und eine `skos:Collection` je Modul, weil die Art
 ihr Modul selbst nennen soll, wie sie ihren Bereich nennt (E23).
+
+## E36 Merkmale hängen dort, wo das Recht sie festmacht
+
+Akteurskategorien (Behörde, Versicherer, Kammer …) stehen im Vokabular `actor-category` und sind
+mehrwertig am Akteur (`ont:actorCategory`); Wikidata-Klassen sind nur ein Verweis (`skos:closeMatch`, E28).
+Steuerrechtliche Merkmale stehen im Vokabular `actor-trait` und hängen an der Stelle, an der das Recht sie
+festmacht. Beispiel: Erika führt einen Keramikshop und gibt Töpferkurse.
+
+- Kleinunternehmer (§ 19 UStG) und Regelbesteuerung gelten für das Unternehmen der Person, und es gibt eines je
+  Person (§ 2 Abs. 1 UStG): Sie hängen am Rechtsträger (`ont:EntrepreneurTrait`).
+- Gewerbe (§ 15 EStG; Gewerbesteuer je Betrieb, § 2 GewStG) und freiberuflich (§ 18 Abs. 1 Nr. 1 EStG) gelten je Tätigkeit: Sie
+  hängen am Verhältnis „Selbstständige Tätigkeit“ (`ont:ActivityTrait`). Die Tätigkeit ist kein neues Ding,
+  sondern dieses Verhältnis, das E19 schon als Ordner führt; die Verwendung verweist darauf
+  (`ont:forActivity`, ersetzt den Freitext `ont:activity`).
+
+Die Zuordnung ist ein eigenes Ding (`ont:TraitAssignment`, wie die Verwendungszuordnung) mit Merkmal,
+„gilt ab“ und „gilt bis“, damit ein Wechsel die Vergangenheit nicht überschreibt: Erika ist Kleinunternehmerin
+bis 31.12.2026, Regelbesteuerung gilt ab 01.01.2027 (`docs/entwurf/beispiele/einzeltaetigkeit.ttl`). Ein Beleg
+darf die Zuordnung begründen oder beenden (`ont:establishes`, `ont:terminates`): Die Verzichtserklärung an das Finanzamt
+begründet die Regelbesteuerung (§ 19 Abs. 3 UStG). „Gilt bis“ ist der letzte Tag, an dem das Merkmal gilt. `tools/build.py` prüft, dass ein Tätigkeitsmerkmal nur an einem Verhältnis der Art
+Selbstständige Tätigkeit und ein Unternehmermerkmal nur an einem Rechtsträger hängt, dass jede Zuordnung ein
+Merkmal und einen Beginn hat und dass Merkmale derselben Klasse am selben Träger zeitlich nicht überlappen. Das
+setzt voraus, dass sich die Merkmale einer Klasse ausschließen; kommt eines hinzu, das sich nicht ausschließt
+(Ist-Versteuerung, Buchführungspflicht), braucht der Ausschluss eine eigene Eigenschaft.
+
+Das Schema `actor-trait` hält beide Merkmalsklassen und ist damit die Ausnahme zu „ein Schema je Artklasse“
+(E31): Beide Klassen teilen die Zuordnung. Das Vokabular hält nur fest, welcher Status ab wann gilt. Es leitet daraus keine Pflichten und Termine ab
+(keine Umsatzsteuer-Voranmeldung als Terminart, kein „verlangt Merkmal“): Das ist Anwendungslogik. Bewusst
+offen: Gesellschaften und Abfärbung (#15), Buchführungspflicht und Gewinnermittlung (#4), Steuerbefreiung
+einzelner Umsätze, die Verknüpfung von Merkmal und Pflicht. Die Rechtsgrundlagen sind am Gesetzestext geprüft;
+die Grenzbeträge des § 19 UStG stehen bewusst nicht im Vokabular, weil sie sich ändern.
 
 ## Offene Fragen
 

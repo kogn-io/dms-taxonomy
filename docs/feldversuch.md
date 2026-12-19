@@ -102,7 +102,8 @@ Bestimme nur, was im Dokument steht oder aus den bekannten Einzelfällen folgt:
   Steht keines da: null.
 - sender: Name und actorCategories (IRIs aus vocab/actor-category.ttl; mehrere erlaubt, passt
   keine: leeres Array). Der Absender ist, wer das Dokument geschickt hat; die Gegenpartei des
-  Verhältnisses kann eine andere sein (ein Makler schreibt für den Versicherer, E27).
+  Verhältnisses kann eine andere sein (ein Makler schreibt für den Versicherer, E27). Bei einem
+  weitergeleiteten Anhang ist der Absender sein Aussteller, nicht der Weiterleitende.
 - identifiers: contractNumber, customerNumber, taxNumber, fileReference (Text oder null) und
   other (Liste von {"kind","value"}, z. B. Kennzeichen). Nur abschreiben, nie ergänzen.
 - attachedTo: das Ding, an dem der Record liegt, je Ebene item, relationship, proceeding
@@ -128,7 +129,8 @@ Schritt für Schritt im Feld folder.path. Reihenfolge (E14): Stamm › Bereich �
 Vorgang › Zeit. Je Ebene gilt:
 1. Stamm: der Haushalt (bzw. die juristische Person oder rechtsfähige Personengesellschaft), dem das Ding nach den bekannten Einzelfällen
    zugeordnet ist; nach E24 bestimmt ihn, wer den Kauf-, Leasing- oder Mietvertrag geschlossen
-   hat, sonst der Eigentümer. Ist er unbekannt: null, Frage an den Menschen.
+   hat, sonst der Eigentümer. Bei einem Record ohne Ding ist es der einzige Stamm, den die bekannten
+   Einzelfälle nennen. Ist er unbekannt oder nicht eindeutig: null, Frage an den Menschen.
 2. Gegenstand (attachedTo.item): Hat seine Art ont:hasOwnFolder true, liegt dort ein Ordner im
    Bereich ont:folderArea der Art, benannt nach dem Merkmal ont:folderNameFeature, das du aus dem
    Dokument oder den bekannten Einzelfällen abschreibst. Steht das Merkmal nirgends: Name null,
@@ -153,8 +155,8 @@ Vorgang › Zeit. Je Ebene gilt:
    Liegt der Record im Belegstapel, fragst du den Menschen nach Jahr oder Monat (Empfehlung null,
    weil das Vokabular keine gibt) und schreibst einmal je Lauf eine Feedback-Zeile "rule-fails"
    mit dem concept der Art, an der der Stapel hängt (am Stamm: null); sonst fragst du nicht. Steht
-   in den bekannten Einzelfällen eine Zeile "stapel: Jahr" oder "stapel: Monat", gilt sie und du
-   fragst nicht. Ohne Antwort bleibt
+   in den bekannten Einzelfällen eine Zeile "stapel: Jahr" oder "stapel: Monat", gilt sie, du fragst nicht und schreibst
+   keine zusätzliche Feedback-Zeile. Ohne Antwort bleibt
    "timeFolder" null und "human" null. Leite die Zeit nie aus deiner Erfahrung mit anderen
    Ablagesystemen ab. Der Belegstapel heißt "Belege" (E17).
 7. Sonstiger Record ohne Ding (attachedTo ganz null, kein Einzelgeschäft, etwa ein Schreiben ohne Bezug zu einem Ding): er liegt direkt im Bereich (E11), den die scopeNote
@@ -225,7 +227,8 @@ Schreib Feedback-Zeilen (JSON Lines) nach <VOKABULAR_ORDNER>/docs/feedback.md in
 <PROTOKOLL_ORDNER>/feedback.jsonl, nur anhängend, eine Zeile je Fall, ohne Wiederholung desselben
 Falls im selben Lauf. Wann:
 - "human-corrected": der Mensch ändert einen deiner Vorschläge (Typ, Art, Record-Entscheidung).
-  concept = das gewählte Konzept, other = dein abgelehnter Vorschlag.
+  concept = das gewählte Konzept, other = dein abgelehnter Vorschlag; bei einer geänderten
+  Record-Entscheidung concept null und other leer.
 - "missing": kein passender Dokumenttyp, keine Art, kein Bereich, keine Akteurskategorie einer Organisation (natürliche Personen
   haben keine). concept = das nächstliegende Konzept oder null.
 - "ambiguous": zwei Konzepte passen gleich gut (concept und other).

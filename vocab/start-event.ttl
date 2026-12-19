@@ -52,8 +52,8 @@ se:period-end
         "The end of the period (month, quarter, year) to which a recurring performance refers."@en ,
         "Das Ende des Zeitraums (Monat, Quartal, Jahr), auf den sich eine wiederkehrende Leistung bezieht."@de ;
     skos:scopeNote
-        "E.g. VAT pre-return: quarterly as a rule, monthly above 9,000 euros of tax in the previous year and, for someone who starts a business, in the year of the start and the following year, due ten days after the end of the period (§ 18 Abs. 1, 2 UStG); the deadline of each due date counts from the end of its own period (E31). Not the end of the calendar year of a document (end of the calendar year)."@en ,
-        "Z. B. Umsatzsteuer-Voranmeldung: in der Regel vierteljährlich, bei mehr als 9.000 € Steuer im Vorjahr und bei Aufnahme der Tätigkeit im laufenden und folgenden Kalenderjahr monatlich, fällig zehn Tage nach Ende des Zeitraums (§ 18 Abs. 1, 2 UStG); die Frist jeder Fälligkeit zählt ab dem Ende ihrer eigenen Periode (E31). Nicht das Jahresende eines Belegs (Ende des Kalenderjahres)."@de .
+        "E.g. VAT pre-return: quarterly as a rule, monthly above 9,000 euros of tax in the previous year and, from 2027, for someone who starts a business, in the year of the start and the following year, due ten days after the end of the period (§ 18 Abs. 1, 2 UStG); the deadline of each due date counts from the end of its own period (E31). Not the end of the calendar year of a document (end of the calendar year)."@en ,
+        "Z. B. Umsatzsteuer-Voranmeldung: in der Regel vierteljährlich, bei mehr als 9.000 € Steuer im Vorjahr und ab 2027 bei Aufnahme der Tätigkeit im laufenden und folgenden Kalenderjahr monatlich, fällig zehn Tage nach Ende des Zeitraums (§ 18 Abs. 1, 2 UStG); die Frist jeder Fälligkeit zählt ab dem Ende ihrer eigenen Periode (E31). Nicht das Jahresende eines Belegs (Ende des Kalenderjahres)."@de .
 
 se:notification
     a skos:Concept ;
